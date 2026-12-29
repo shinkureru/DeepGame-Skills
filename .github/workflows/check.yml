@@ -1,0 +1,23 @@
+name: DeepGame offline checks
+on:
+  push:
+    branches: ["main", "dev/**"]
+  pull_request:
+    branches: ["main", "dev/**"]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Offline Python catalog and tests
+        run: |
+          python3 scripts/build_catalog.py --check
+          python3 scripts/deepgame.py validate
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Node synthetic fixtures (requires Node 22.18+)
+        run: |
+          node --version
+          node --test examples/web-card-rpg/rules.test.mts examples/phaser-2d/simulation.test.mjs examples/threejs-3d/ownership.test.mjs examples/mobile-lifecycle/audio-ownership.test.mjs
