@@ -5,7 +5,7 @@ import argparse, hashlib, json, os, re, shutil, sys, tempfile
 from pathlib import Path
 from collections import Counter
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 MANIFEST = ".deepgame-skills-manifest.json"
 ENGINE_IDS = ("react-typescript","phaser","pixijs","threejs","godot","unity","unreal","bevy")
@@ -140,14 +140,14 @@ def contains(text, phrase):
 
 # A small, explicit bilingual bridge; this list is not a semantic model.
 ZH_HINTS = {
-  "game-engine-selector": ["引擎選型","選擇引擎","比較引擎","換引擎","引擎比較"],
+  "game-engine-selector": ["引擎選型","選擇引擎","比較引擎","換引擎","引擎比較","選哪個引擎","什麼框架","哪種框架","哪個框架","什麼引擎","哪種引擎"],
   "game-concept-design": ["遊戲企劃","遊戲概念","核心循環","核心玩法","原型驗證","遊戲設計文件"],
   "game-level-design": ["關卡設計","地圖設計","新手引導","遊戲難度"],
   "game-architecture": ["遊戲架構","狀態管理","狀態機","資料驅動","事件系統","架構重構","模組化"],
   "game-lifecycle": ["生命週期","固定時間步進","遊戲迴圈","場景切換","資源釋放"],
   "game-save-system": ["存檔","讀檔","存檔遷移"],
   "game-networking": ["多人連線","多人同步","網路延遲","斷線重連"],
-  "game-combat-system": ["戰鬥","技能系統","傷害計算","狀態效果","攻擊判定"],
+  "game-combat-system": ["戰鬥","卡牌技能","技能系統","傷害計算","狀態效果","攻擊判定"],
   "game-inventory": ["背包","裝備系統","物品管理","掉落物"],
   "game-balancing": ["數值平衡","數值模擬","遊戲經濟","成長曲線","掉落機率"],
   "game-procedural-generation": ["程序化生成","隨機種子","地圖生成"],
@@ -156,12 +156,12 @@ ZH_HINTS = {
   "game-asset-pipeline": ["美術管線","素材管線","素材授權","ai素材","圖像生成","ai 動畫生成","ai 音訊生成","ai 圖像生成"],
   "game-sprite-pipeline": ["精靈圖","像素素材","角色圖集","sprite sheet"],
   "game-animation-pipeline": ["動畫","骨架動畫","逐幀動畫","ai 動畫生成"],
-  "game-3d-asset-pipeline": ["3d素材","3d模型","材質紋理"],
+  "game-3d-asset-pipeline": ["3d素材","3d模型","3d 素材","3d 模型","材質紋理"],
   "game-rendering-feedback": ["渲染","著色器","粒子","打擊感","相機","光影"],
   "game-audio-system": ["音訊","音效","背景音樂","音樂系統","ai 音訊生成"],
   "game-ui-ux": ["介面","遊戲ui","遊戲ux","觸控","可及性"],
   "game-mobile-optimization": ["手機效能","行動裝置效能","手機卡頓","safari效能"],
-  "game-performance-profiling": ["效能分析","fps下降","幀率","記憶體洩漏","卡頓","profiling"],
+  "game-performance-profiling": ["效能分析","fps下降","fps 下降","掉幀","幀率","記憶體洩漏","卡頓","profiling"],
   "game-system-testing": ["回歸測試","單元測試","整合測試","數值測試"],
   "game-automated-playtest": ["自動化遊玩","視覺回歸","端對端測試"],
   "game-agent-collaboration": ["子代理","平行開發","交叉審查","交接文件","降低token"],
@@ -193,23 +193,96 @@ def version_compatible(engine,version,request=""):
     if not re.fullmatch(r"\d+(?:\.\d+){0,3}(?:[-+][\w.-]+)?",v): return False
     return any(v.startswith(p) if p.endswith(".") else v==p or v.startswith(p+".") for p in VERSION_PREFIX[engine])
 
-NEGATIVE = re.compile(r"\b(?:do not|don't|never|without|exclude|no deployment|no publishing)\b|禁止|不可|不要|不修改|不改|不部署|不發布|不發行|不進入|無需",re.I)
-def split_scope(request):
-    """Keep positive request clauses; honor explicit negations instead of matching their nouns."""
-    positive=[];negative=[]
-    for clause in re.split(r"[;；,，。\n]+",normalized(request)):
-        match=NEGATIVE.search(clause)
-        if match:
-            positive.append(clause[:match.start()])
-            negative.append(clause[match.start():])
-        else: positive.append(clause)
-    return " ".join(positive).strip(), " ".join(negative).strip()
+# Require both a subject and a symptom/action for short, ambiguous words.
+def contextual_matches(text):
+    hits = set()
+    if re.search(r"音樂|音訊|音效", text) and re.search(r"很卡|會卡|變卡|比較卡|卡頓|掉幀|掉格|不順|fps\s*下降", text):
+        hits.update(("game-audio-system", "game-performance-profiling"))
+    if re.search(r"(?:怪物|敵人|怪獸|npc).{0,8}追.{0,4}(?:玩家|主角|角色)", text):
+        hits.add("game-enemy-ai")
+    if re.search(r"卡牌|回合", text) and re.search(r"扣血|中毒|疊層|持續傷害", text):
+        hits.add("game-combat-system")
+    return hits
 
-def route(request, engine=None, engine_version=None, phase=None, platform=None, installed=None, conflict=(), unavailable_tool=(), language=None, genre=None, scope=None):
-    rows=load_catalog(); text,negative=split_scope(request); warnings=[]; ids=[]; status="ok"
+
+MOBILE = ("ios", "android", "mobile", "iphone", "ipad", "手機", "行動裝置")
+REACT = "react-typescript"
+WEB_RUNTIMES = {"phaser", "threejs"}
+# These identify a project, not a request to edit the React shell.
+HOST_CONTEXT = {"react game", "vite game", "typescript game", "react card rpg"}
+NEGATIVE = re.compile(
+    r"(?<![a-z0-9_])(?:do not|don't|never|without|exclude|no deploy(?:ment)?|no publishing)(?![a-z0-9_])"
+    r"|禁止|禁用|不可|不准|不要|不修改|不改|不動|不載入|不讀取|不使用|不部署|不發布|不發行|不進入|無需"
+)
+WRITE_LIMIT = re.compile(
+    r"^(?:(?:do not|don't|never|without)\s+(?:modify|modifying|edit|editing|change|changing|touch|touching|rewrite)\b"
+    r"|(?:禁止|不可|不准|不要|無需|不)\s*(?:修改|重寫|更改|改動|動到|改|動))"
+)
+
+
+def split_scope(request):
+    """Keep prohibitions out of positive triggers, including across newlines."""
+    positive, restrictions = [], []
+    for part in re.split(r"[;；,，。\n]+", request):
+        clause = normalized(part)
+        matches = list(NEGATIVE.finditer(clause))
+        if not matches:
+            positive.append(clause)
+            continue
+        positive.append(clause[:matches[0].start()])
+        for i, match in enumerate(matches):
+            end = matches[i+1].start() if i+1 < len(matches) else len(clause)
+            restrictions.append(clause[match.start():end].strip())
+    return normalized(" ".join(positive)), restrictions
+
+
+def skill_limits(rows, restrictions):
+    read_only, excluded = set(), set()
+    def match(clause, limited):
+        engines, _ = infer_engine(clause)
+        for key, row in rows.items():
+            terms = [key, *row["triggers"], *ZH_HINTS.get(key, [])]
+            if key == "game-lifecycle":
+                terms.extend(("lifecycle", "迴圈"))
+            if engines.intersection(row["engines"]) or any(contains(clause, t) for t in terms):
+                limited.add(key)
+        if any(x in clause for x in ("部署","發布","發行","上架","deploy","publish","release")):
+            excluded.add("game-release-management")
+
+    for clause in restrictions:
+        if WRITE_LIMIT.match(clause):
+            # A shared negation may cover two operations, e.g. "do not edit X or load Y".
+            parts = re.split(r"\b(?:and|or)\s+(?=(?:load|read|use)\b)|(?:或|以及|並)(?=讀取|載入|使用)",
+                             clause, maxsplit=1)
+            match(parts[0], read_only)
+            if len(parts) == 2:
+                match(parts[1], excluded)
+        else:
+            match(clause, excluded)
+    return read_only, excluded
+
+
+def route(request, engine=None, engine_version=None, phase=None, platform=None, installed=None,
+          conflict=(), unavailable_tool=(), language=None, genre=None, scope=None,
+          host=None, host_version=None):
+    rows = load_catalog()
+    text, restrictions = split_scope(request)
+    read_only, excluded = skill_limits(rows, restrictions)
+    warnings = []
+    host_id = canonical_engine(host) if host is not None else None
     def finish(status,ids,warnings,engine_id=None):
-        result=closure(ids,rows)
-        if scope and normalized(scope) in ("read-only","review","唯讀") and not any("read-only" in w for w in warnings):warnings=warnings+["Scope is read-only; route is advisory, do not modify files or deploy."]
+        result = closure(ids, rows)
+        if set(result) & excluded:
+            status, result = "blocked", []
+            warnings = warnings + ["An excluded skill is required. Clarify scope before continuing."]
+        if restrictions:
+            warnings = warnings + ["Respect restrictions even when consulting related skills."]
+        limited = sorted(set(result) & read_only)
+        if scope and normalized(scope) in ("read-only", "review", "唯讀"):
+            limited = sorted(result)
+            warnings = warnings + ["Scope is read-only. Do not modify files or deploy."]
+        elif limited:
+            warnings = warnings + ["Consult as read-only guidance only: " + ", ".join(limited)]
         clash=sorted(set(result)&set(conflict))
         if clash:
             status="blocked";warnings=warnings+["Third-party conflicting skill(s): "+", ".join(clash)]
@@ -221,7 +294,11 @@ def route(request, engine=None, engine_version=None, phase=None, platform=None, 
             for id in result:
                 if not no_symlink(p/id/"SKILL.md").is_file(): missing.append(id)
             if missing:warnings=warnings+["Some skills are not installed; review/install separately before using."]
-        return {"status":status,"skills":result,"warnings":warnings,"missing":missing,"engine":engine_id,"engineVersion":engine_version,"phase":phase,"platform":platform,"language":language,"genre":genre,"scope":scope}
+        return {"status": status, "skills": result, "warnings": warnings, "missing": missing,
+                "engine": engine_id, "engineVersion": engine_version,
+                "host": host_id, "hostVersion": host_version,
+                "restrictions": restrictions, "readOnlySkills": limited,
+                "phase": phase, "platform": platform, "language": language, "genre": genre, "scope": scope}
     if unavailable_tool:
         return finish("blocked",[],["Required tool unavailable: "+", ".join(unavailable_tool)+". Do not install automatically; use an explicit authorized alternative or mark NOT RUN."])
     found,other=infer_engine(text)
@@ -230,34 +307,66 @@ def route(request, engine=None, engine_version=None, phase=None, platform=None, 
     variant=normalized(engine or "")+" "+text
     if explicit and explicit not in ENGINE_IDS:
         return finish("clarify",["game-engine-selector"],["No dedicated adapter for selected engine. Use decision matrix, not another engine's API."])
-    if explicit and (found-{explicit} or other):
-        return finish("clarify",[],["Engine in request conflicts with explicit engine."])
-    if not explicit and (len(found)>1 or other):
-        if any(contains(text,x) for x in ("compare","choose engine","engine selection","比較","引擎選型","選擇引擎")):
-            return finish("ok",["game-engine-selector"],["Compare only the named engines against the explicit constraints; verify versions."])
-        return finish("clarify",["game-engine-selector"],["Ambiguous or reference-only engine; choose one after checking versions."])
-    engine=explicit or next(iter(found),None)
-    if engine and engine_version and not version_compatible(engine,engine_version,variant):
+    comparison = any(contains(text, word) for word in
+                     ("compare", "choose engine", "engine selection", "引擎選型", "選擇引擎"))
+    comparison = comparison or bool(re.search(r"比較(?=\s*(?:引擎|框架|[a-z]|$))", text))
+    if not explicit and (len(found) > 1 or other) and comparison:
+        return finish("ok", ["game-engine-selector"], ["Compare only the named engines and verify versions."])
+    # Only split a known web pair. "React or Phaser" asks for alternatives, but
+    # "React + Phaser music or SFX" names two tasks in the same project.
+    pair = REACT in found and len(found) == 2 and bool(found & WEB_RUNTIMES)
+    if not other and not comparison and REACT in found and (pair or explicit in WEB_RUNTIMES):
+        alternative = bool(re.search(
+            r"(?:\bor\b|或是?|還是|vs\.?)\s*(?:react|phaser|three\.?js|r3f)(?![a-z0-9_-])", text))
+        combined = re.search(r"[+＋]|搭配|結合|外殼|\b(?:host|with)\b", text)
+        if not alternative and (host_id == REACT or combined or (pair and explicit in WEB_RUNTIMES)):
+            if host_id is None:
+                host_id = REACT
+            found.remove(REACT)
+    if explicit and (found - {explicit} or other):
+        return finish("clarify", [], ["Engine in request conflicts with explicit engine."])
+    if not explicit and (len(found) > 1 or other):
+        return finish("clarify", ["game-engine-selector"], ["Ambiguous or reference-only engine. Confirm the runtime."])
+    engine = explicit or next(iter(found), None)
+    if host_version is not None and not host_id:
+        return finish("clarify", [], ["Specify a host for the host version."])
+    if host_id is not None:
+        if host_id != REACT or engine not in WEB_RUNTIMES:
+            return finish("clarify", [], ["Supported host combinations are React with Phaser or Three.js."])
+        if host_version is not None and not version_compatible(host_id, host_version):
+            return finish("clarify", [], ["React host version outside the documented family."])
+        if not host_version:
+            warnings.append("Check the React host version separately in the lockfile.")
+    if engine and engine_version is not None and not version_compatible(engine,engine_version,variant):
         return finish("clarify",["game-engine-selector"],["Engine version not within documented reference family; inspect installed version/docs before API work."])
     if engine and not engine_version: warnings.append("Engine version unknown; confirm manifest/lockfile before using adapter.")
     if engine=="threejs" and any(contains(variant,a) for a in ("react three fiber","r3f")):
         warnings.append("Check React, R3F and Three.js package versions separately; version guard does not establish a compatible pair.")
     if len(text)==0 or not any(ch.isalnum() for ch in text):
         return finish("clarify",[],["Specify the task and project context."])
-    if negative:warnings.append("Explicit excluded clauses were not used as positive triggers; respect the requested scope.")
-    generic=[]; engine_ids=[]; direct_engine=[]
-    for id,row in rows.items():
-        if id=="game-skill-router":continue
-        if row["engines"]:
-            if engine in row["engines"]:
-                engine_ids.append(id)
-                # bare engine aliases do not establish a task; a precise adapter trigger does.
-                matches=[t for t in row["triggers"] if contains(text,t) and canonical_engine(t)!=engine]
-                if matches:direct_engine.append(id)
+    generic, engine_ids, direct_engine = [], [], []
+    contextual = contextual_matches(text)
+    for id, row in rows.items():
+        if id == "game-skill-router":
             continue
-        if any(contains(text,e) for e in row["excludes"]):continue
-        matched=[t for t in row["triggers"]+ZH_HINTS.get(id,[]) if contains(text,t)]
-        if matched:generic.append((id,max(len(t) for t in matched)))
+        if any(contains(text, term) for term in row["excludes"]):
+            continue
+        if row["engines"]:
+            # A shell is context only unless its own work is explicitly requested.
+            for role in (engine, host_id):
+                if role not in row["engines"]:
+                    continue
+                if role == engine:
+                    engine_ids.append(id)
+                triggers = (t for t in row["triggers"] if role != host_id or t not in HOST_CONTEXT)
+                if any(contains(text, t) and canonical_engine(t) != role for t in triggers):
+                    direct_engine.append(id)
+            continue
+        if id in excluded:
+            continue
+        matched = [t for t in row["triggers"] + ZH_HINTS.get(id, []) if contains(text, t)]
+        if matched or id in contextual:
+            generic.append((id, max(map(len, matched), default=1)))
     generic.sort(key=lambda x:(-x[1],x[0]))
     ids=[id for id,_ in generic[:6]]
     if len(generic)>6:warnings.append("More than six direct matches; route a bounded subtask at a time.")
@@ -265,26 +374,28 @@ def route(request, engine=None, engine_version=None, phase=None, platform=None, 
         return finish("clarify",[],["No precise skill trigger; clarify goal without loading every skill."]+warnings,engine)
     ids+=direct_engine
     if engine and any(id not in ("game-engine-selector","game-concept-design","game-release-management") for id in ids): ids+=engine_ids
-    if platform and normalized(platform) in ("ios","android","mobile","safari","iphone","ipad") and set(ids)&{"game-audio-system","game-rendering-feedback","game-animation-pipeline","game-performance-profiling"} and "game-mobile-optimization" in rows:ids.append("game-mobile-optimization")
-    if scope and normalized(scope) in ("read-only","review","唯讀"):warnings.append("Scope is read-only; route is advisory, do not modify files or deploy.")
+    mobile = (normalized(platform) in (*MOBILE, "safari") if platform
+              else any(contains(text, hint) for hint in MOBILE))
+    if mobile and set(ids) & {"game-audio-system", "game-rendering-feedback",
+                              "game-animation-pipeline", "game-performance-profiling"}:
+        ids.append("game-mobile-optimization")
     needs_lifecycle=any(i in ids for i in ("game-enemy-ai","game-audio-system","game-animation-pipeline","game-rendering-feedback","game-mobile-optimization","game-networking","game-performance-profiling","game-3d-asset-pipeline"))
     need_test=any(i in ids for i in ("game-combat-system","game-balancing","game-enemy-ai","game-networking","game-save-system","game-procedural-generation"))
     if needs_lifecycle and "game-lifecycle" in rows:ids.append("game-lifecycle")
     if need_test and "game-system-testing" in rows:ids.append("game-system-testing")
     if phase in ("test","qa") and "game-system-testing" in rows:ids.append("game-system-testing")
-    # Scope does not supply extra permissions; excluded direct skill and mandatory dependencies conflict.
-    excluded={i for i,r in rows.items() if any(contains(negative,t) for t in r["triggers"]+ZH_HINTS.get(i,[]))}
-    if any(x in negative for x in ("部署","發布","發行","上架","deploy","publish","release")):
-        excluded.add("game-release-management")
-        if "game-release-management" in ids:warnings.append("Release skill omitted due to explicit no-deploy/publish scope; if local packaging is intended, manually confirm the packaging-only boundary.")
-    ids=[i for i in ids if i not in excluded]
-    result=closure(ids,rows)
-    if set(result)&excluded:
-        return finish("blocked",[],warnings+["An excluded skill is a required dependency; clarify scope."],engine)
-    if any(rows[i]["engines"] and engine not in rows[i]["engines"] for i in result):
-        return finish("blocked",[],warnings+["Incompatible dependency; inspect catalog."],engine)
-    if not result:return finish("clarify",[],warnings+["No authorized positive task remains."],engine)
-    return finish(status,result,warnings,engine)
+    if "game-release-management" in excluded:
+        warnings.append("No release action. Confirm local packaging separately if needed.")
+    if set(engine_ids) & excluded and set(ids) & set(engine_ids):
+        return finish("blocked", [], warnings + ["The selected runtime adapter was explicitly excluded."], engine)
+    # Drop optional exclusions, then let finish() reject forbidden mandatory dependencies.
+    ids = [i for i in ids if i not in excluded]
+    result = closure(ids, rows)
+    if any(rows[i]["engines"] and not set(rows[i]["engines"]) & {engine, host_id} for i in result):
+        return finish("blocked", [], warnings + ["Incompatible dependency. Inspect catalog."], engine)
+    if not result:
+        return finish("clarify", [], warnings + ["No authorized positive task remains."], engine)
+    return finish("ok", result, warnings, engine)
 
 def validate():
     rows=load_catalog()
@@ -446,14 +557,14 @@ def transact(target,ids,operation,version,dry_run):
             if stage is not None:shutil.rmtree(stage)
             lock.rmdir()
 
-def measure(request,engine=None,engine_version=None):
-    rows=load_catalog(); plan=route(request,engine,engine_version)
+def measure(request,engine=None,engine_version=None,**context):
+    rows=load_catalog(); plan=route(request,engine,engine_version,**context)
     all_paths=[ROOT/"skills"/id/"SKILL.md" for id in rows]
     routed=[ROOT/"skills"/id/"SKILL.md" for id in plan["skills"]]
     metadata=(ROOT/"catalog"/"skills-index.json").read_bytes()
-    return {"status":plan["status"],"no_library_bytes":0,"full_skill_entrypoint_bytes":sum(p.stat().st_size for p in all_paths),
+    return {**plan, "no_library_bytes":0,"full_skill_entrypoint_bytes":sum(p.stat().st_size for p in all_paths),
             "routed_skill_entrypoint_bytes":sum(p.stat().st_size for p in routed),"catalog_bytes":len(metadata),
-            "routed_total_bytes":len(metadata)+sum(p.stat().st_size for p in routed),"skills":plan["skills"],
+            "routed_total_bytes":len(metadata)+sum(p.stat().st_size for p in routed),
             "token_count":"NOT MEASURED","quality":"NOT MEASURED"}
 
 def main(argv=None):
@@ -463,8 +574,12 @@ def main(argv=None):
     ls=sub.add_parser("list");ls.add_argument("--category")
     for name in ("route","measure"):
         p=sub.add_parser(name);p.add_argument("--request",required=True);p.add_argument("--engine");p.add_argument("--engine-version")
-        if name=="route":
-            p.add_argument("--phase");p.add_argument("--platform");p.add_argument("--installed");p.add_argument("--conflict",action="append",default=[]);p.add_argument("--unavailable-tool",action="append",default=[]);p.add_argument("--language");p.add_argument("--genre");p.add_argument("--scope")
+        p.add_argument("--host", help="React shell for Phaser or Three.js")
+        p.add_argument("--host-version", help="React version, distinct from --engine-version")
+        for field in ("phase", "platform", "installed", "language", "genre", "scope"):
+            p.add_argument("--" + field)
+        p.add_argument("--conflict", action="append", default=[])
+        p.add_argument("--unavailable-tool", action="append", default=[])
     p=sub.add_parser("install");p.add_argument("--skill",action="append");p.add_argument("--engine-collection");p.add_argument("--workflow");p.add_argument("--target",required=True);p.add_argument("--version",required=True)
     m=p.add_mutually_exclusive_group();m.add_argument("--dry-run",action="store_true");m.add_argument("--apply",action="store_true")
     p=sub.add_parser("uninstall");p.add_argument("--skill",action="append",required=True);p.add_argument("--target",required=True)
@@ -474,8 +589,9 @@ def main(argv=None):
         if args.cmd=="validate": result=validate()
         elif args.cmd=="list":
             result={"version":VERSION,"skills":[r for r in load_catalog().values() if not args.category or r["category"]==args.category]}
-        elif args.cmd=="route": result=route(args.request,args.engine,args.engine_version,args.phase,args.platform,args.installed,args.conflict,args.unavailable_tool,args.language,args.genre,args.scope)
-        elif args.cmd=="measure": result=measure(args.request,args.engine,args.engine_version)
+        elif args.cmd in ("route", "measure"):
+            resolve = route if args.cmd == "route" else measure
+            result = resolve(**{k: v for k, v in vars(args).items() if k != "cmd"})
         elif args.cmd=="install": result=transact(target_path(args.target),candidates(args,load_catalog()),"install",args.version,not args.apply)
         else: result=transact(target_path(args.target),list(dict.fromkeys(args.skill)),"uninstall",VERSION,not args.apply)
         print(json.dumps(result,ensure_ascii=False,indent=2)); return 0 if result.get("status") not in ("blocked","clarify") else 2

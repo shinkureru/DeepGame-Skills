@@ -1,7 +1,9 @@
 {
-  "version":"1.0.0",
+  "version":"1.0.1",
   "priority":["user-approved scope","existing project and explicit engine compatibility","exact bounded skill trigger","required dependency","narrow lifecycle/testing additions"],
   "selection":"deterministic keyword matching; maximum six direct matches, then relevant exact-engine adapter and bounded dependencies",
+  "host":"React shell with Phaser or Three.js only. Verify runtime and host versions separately. Apply excludes to all adapters.",
+  "scope":"Respect restrictions and readOnlySkills. A write limit allows consultation. Explicitly excluded mandatory dependencies block the plan.",
   "unknown":"clarify; no all-skill fallback",
   "conflict":"blocked; do not overwrite existing third-party skills",
   "versionPolicy":"major-family coarse reference guard; explicit installed API and upstream docs still required",

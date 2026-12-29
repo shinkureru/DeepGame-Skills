@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "skills": [
     {
       "id": "game-3d-asset-pipeline",
@@ -135,7 +135,9 @@
         "audio lifecycle",
         "background music",
         "game music",
-        "ai audio generation"
+        "ai audio generation",
+        "audio performance",
+        "audio stutter"
       ],
       "excludes": [
         "voice cloning",
@@ -465,7 +467,8 @@
         "audio stutter",
         "gpu profiling",
         "loading bottleneck",
-        "slow mobile game"
+        "slow mobile game",
+        "audio performance"
       ],
       "excludes": [
         "concept only"
@@ -570,10 +573,17 @@
         "vite game",
         "typescript game",
         "react render",
-        "react card rpg"
+        "react card rpg",
+        "react mount",
+        "react unmount",
+        "React 掛載",
+        "React 卸載",
+        "React 渲染"
       ],
       "excludes": [
-        "backend only"
+        "backend only",
+        "只改後端",
+        "純後端"
       ],
       "dependencies": [],
       "description": "Implement or debug a React, Vite, and TypeScript game shell with deterministic game rules, input, render projections, and lifecycle-safe effects.",

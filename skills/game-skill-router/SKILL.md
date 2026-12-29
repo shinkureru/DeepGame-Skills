@@ -10,9 +10,9 @@ description: "Choose the smallest relevant DeepGame game-development skills for 
 
 ## 執行步驟
 1. 先讀專案交接文件及需求，確認 engine/version、language、genre、platform、phase、scope、已具備工具。辨識 package/lockfile/project marker；不要猜版本。
-2. 若已取得整份 DeepGame Skills 專案，從 catalog/skills-index.json 只讀 metadata，執行 `python3 scripts/deepgame.py route --request "<需求>" --engine <id> --engine-version <version>`。單獨安裝本技能時，若 CLI 不在可用工作區，依 [手動路由](references/manual-routing.md) 選技能。勿自動抓取任何遠端資料。
-3. `clarify` 表示引擎／版本／範圍不明或缺乏精確觸發；向使用者釐清或從已授權專案辨認，不將所有技能載入。 `blocked` 代表依賴、工具／技能衝突等不可安全執行。
-4. 按順序只載入結果中已安裝技能的 SKILL.md；依該文件再選必要 reference。若未安裝，只提出明確的安裝需求，不能偷偷安裝、提升權限或下載。專案現有規範與使用者授權優先。
+2. 在完整技能庫根目錄可執行 `python3 scripts/deepgame.py route --request "<需求>" --engine <id> --engine-version <version>`。React 外殼包 Phaser 或 Three.js 時，以遊戲引擎為主，另傳 `--host react --host-version <React版本>`。只有掛載、渲染等外殼工作才需 React 技能。缺少 CLI 時用[手動路由](references/manual-routing.md)。
+3. 先看 status、warnings 與 missing。遇到 clarify 就查已授權的專案資料或釐清，不把猜測當成已確認的版本或需求。blocked 時先處理技能、工具或依賴衝突。
+4. 只讀已安裝或獲授權固定版本的對應 SKILL.md，再按需查 references。保留原始限制與 restrictions，readOnlySkills 僅供參考。「不改迴圈」可查其規範，「禁止載入」則不可讀，若屬必要依賴就停止。不得擅自下載、安裝或提升權限。
 5. 每次只做核准的垂直切片。改動時依影響重選，避免提高發行、外部連線、支付、權限或部署範圍。
 
 ## 常見錯誤
