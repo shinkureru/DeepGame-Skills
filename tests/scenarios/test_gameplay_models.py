@@ -8,7 +8,7 @@ import unittest
 
 @dataclass(frozen=True)
 class CardState:
-    hand: tuple[str, ...] = ("jab", "guard")
+    hand: tuple[str, ...] = ("jab#1", "guard#1")
     discard: tuple[str, ...] = ()
     energy: int = 2
     shield: int = 0
@@ -23,9 +23,10 @@ def play(s, command_id, card_id):
     if command_id in past:
         return s, "REPLAY"
     cards = {"jab": (2, 4, 0), "guard": (1, 0, 3)}
-    if card_id not in s.hand or card_id not in cards or s.hp == 0:
+    definition, sep, instance = card_id.partition("#")
+    if not sep or not instance or s.hand.count(card_id)!=1 or definition not in cards or s.hp==0:
         return s, "REFUSED"
-    cost, damage, guard = cards[card_id]
+    cost, damage, guard = cards[definition]
     if s.energy < cost:
         return s, "REFUSED"
     return replace(
@@ -84,6 +85,7 @@ def reachable_with_key(edges, pickup, start, goal):
 @dataclass(frozen=True)
 class Quest:
     active: bool = True
+    objective_ready: bool = False
     complete: bool = False
     reward: int = 0
     used: frozenset[str] = frozenset()
@@ -95,29 +97,40 @@ def turn_in(state, event_id, tick, deadline):
         return state
     if tick >= deadline:
         return replace(state, active=False)
-    return Quest(active=False, complete=True, reward=state.reward + 5, used=state.used | {event_id})
+    if not state.objective_ready:return state
+    return Quest(active=False, objective_ready=True, complete=True, reward=state.reward + 5, used=state.used | {event_id})
 
 
 class GameplayContracts(unittest.TestCase):
     def test_card_rejection_atomic(self):
         before = CardState(energy=1)
-        after, receipt = play(before, "act-0", "jab")
+        after, receipt = play(before, "act-0", "jab#1")
         self.assertEqual(receipt, "REFUSED")
         self.assertIs(before, after)
 
     def test_card_order_and_unique_zones(self):
         initial = CardState()
-        guarded, result = play(initial, "act-1", "guard")
+        guarded, result = play(initial, "act-1", "guard#1")
         self.assertEqual(("APPLIED", 1, 3), (result, guarded.energy, guarded.shield))
         self.assertEqual(sorted(initial.hand), sorted(guarded.hand + guarded.discard))
         self.assertEqual(len(set(guarded.hand + guarded.discard)), 2)
-        self.assertEqual(play(guarded, "act-2", "jab"), (guarded, "REFUSED"))
+        self.assertEqual(play(guarded, "act-2", "jab#1"), (guarded, "REFUSED"))
 
     def test_card_receipt_replay_and_conflict(self):
-        applied, _ = play(CardState(), "act-1", "jab")
+        applied, _ = play(CardState(), "act-1", "jab#1")
         self.assertEqual(5, applied.hp)
-        self.assertEqual((applied, "REPLAY"), play(applied, "act-1", "jab"))
-        self.assertEqual((applied, "REFUSED"), play(applied, "act-1", "guard"))
+        self.assertEqual((applied, "REPLAY"), play(applied, "act-1", "jab#1"))
+        self.assertEqual((applied, "REFUSED"), play(applied, "act-1", "guard#1"))
+
+    def test_card_instances_share_definition_not_identity(self):
+        initial=CardState(hand=("jab#1","jab#2","guard#1"))
+        after,result=play(initial,"act-duplicate-def","jab#1")
+        self.assertEqual(result,"APPLIED")
+        self.assertEqual(after.hand,("jab#2","guard#1"))
+        self.assertEqual(after.discard,("jab#1",))
+        self.assertEqual(sorted(initial.hand),sorted(after.hand+after.discard))
+        corrupt=CardState(hand=("jab#1","jab#1"))
+        self.assertEqual(play(corrupt,"act-invalid","jab#1"),(corrupt,"REFUSED"))
 
     def test_inventory_refusal_and_partial_conserve(self):
         self.assertEqual((7, 4, 0), move(7, 4, 2, 5))
@@ -143,13 +156,15 @@ class GameplayContracts(unittest.TestCase):
         self.assertFalse(reachable_with_key(edges, "K", "S", "E"))
 
     def test_quest_deadline_boundary_and_no_double_reward(self):
-        initial = Quest()
+        incomplete = Quest()
+        self.assertIs(turn_in(incomplete, "e-1", 9, 10),incomplete)
+        initial = Quest(objective_ready=True)
         paid = turn_in(initial, "e-1", 9, 10)
         self.assertTrue(paid.complete)
         self.assertEqual(5, paid.reward)
         self.assertEqual(paid, turn_in(paid, "e-1", 9, 10))
         self.assertEqual(paid, turn_in(paid, "e-2", 9, 10))
-        self.assertEqual(Quest(active=False), turn_in(initial, "e-1", 10, 10))
+        self.assertEqual(Quest(active=False,objective_ready=True), turn_in(initial, "e-1", 10, 10))
 
 
 if __name__ == "__main__":

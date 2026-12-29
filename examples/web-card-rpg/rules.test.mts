@@ -19,3 +19,12 @@ test('A2 synthetic persistence bytes readback and unknown version fail closed',(
  assert.deepEqual(parseSave(readFileSync(file,"utf8")),s);assert.throws(()=>parseSave('{"version":2}'));assert.equal(readFileSync(file,"utf8"),json);
  }finally{rmSync(dir,{recursive:true,force:true})}
 });
+test('A3 runtime malformed inputs, prototype keys, and revision ceiling fail closed',()=>{
+ const initial:State={version:1,revision:0,hp:4,energy:2,log:[]};
+ for(const command of [{type:"cast",card:"__proto__"},{type:"cast",card:"constructor"},{type:"unknown",card:"strike"},null]){
+  assert.strictEqual(step(initial,command as any),initial);
+ }
+ const ceiling={...initial,revision:Number.MAX_SAFE_INTEGER};
+ assert.strictEqual(step(ceiling,{type:"turn"}),ceiling);
+ assert.throws(()=>parseSave("null"));
+});

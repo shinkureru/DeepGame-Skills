@@ -54,6 +54,49 @@ class Routing(unittest.TestCase):
     def test_no_release(self):
         r=dg.route("enemy AI, do not deploy","phaser","3.90.0")
         self.assertNotIn("game-release-management",r["skills"])
+    def test_engine_specific_prompt(self):
+        for engine,version,request,skill in [
+            ("godot","4.8.0","fix Godot scene","game-godot"),
+            ("phaser","3.90.0","fix Phaser scene","game-phaser"),
+            ("unity","6000.0.24f1","Unity ScriptableObject","game-unity"),
+            ("pixijs","8.0","pixi ticker","game-pixijs"),
+            ("threejs","r188","Three renderer","game-threejs"),
+            ("godot","4.8.stable.official.6b1d9928d","Godot scene","game-godot")]:
+            r=dg.route(request,engine,version)
+            self.assertEqual(r["status"],"ok",r);self.assertIn(skill,r["skills"])
+        self.assertEqual(dg.route("Godot")["status"],"clarify")
+    def test_cjk_version_and_adapter_conflict(self):
+        r=dg.route("Godot遊戲架構",engine_version="4.8.0")
+        self.assertIn("game-godot",r["skills"]); self.assertIn("game-architecture",r["skills"])
+        self.assertEqual(dg.route("修復Unity動畫",engine="godot",engine_version="4.8.0")["status"],"clarify")
+    def test_r3f_version_kind(self):
+        r=dg.route("React Three Fiber scene lifecycle",engine_version="9.8.2")
+        self.assertEqual(r["status"],"ok");self.assertIn("game-threejs",r["skills"])
+        self.assertNotIn("game-react-typescript",r["skills"])
+    def test_comparison_checks_conflict_and_missing(self):
+        with tempfile.TemporaryDirectory() as d:
+            r=dg.route("compare Unity and Godot",conflict=["game-engine-selector"],installed=str(pathlib.Path(d)/"missing"),scope="read-only")
+            self.assertEqual(r["status"],"blocked");self.assertEqual(r["missing"],["game-engine-selector"]);self.assertTrue(any("read-only" in w for w in r["warnings"]))
+    def test_negative_scope_cjk_and_en(self):
+        r=dg.route("Phaser enemy AI only; do not modify combat system or inventory",engine_version="3.90.0")
+        self.assertEqual(r["status"],"ok"); self.assertIn("game-enemy-ai",r["skills"])
+        self.assertFalse({"game-combat-system","game-inventory"}&set(r["skills"]))
+        r=dg.route("修復遊戲架構，不部署，不發布或上架")
+        self.assertEqual(r["status"],"ok");self.assertNotIn("game-release-management",r["skills"])
+    def test_ai_asset_routes(self):
+        for request,expected in [
+            ("AI image generation",{"game-asset-pipeline"}),
+            ("AI animation generation",{"game-asset-pipeline","game-animation-pipeline"}),
+            ("AI audio generation",{"game-asset-pipeline","game-audio-system"}),
+            ("background music",{"game-audio-system"}),
+            ("sprite animation",{"game-animation-pipeline"}),
+            ("Create AI-generated sprites and game music",{"game-asset-pipeline","game-sprite-pipeline","game-audio-system"})]:
+            r=dg.route(request);self.assertEqual(r["status"],"ok",r);self.assertTrue(expected<=set(r["skills"]),r)
+    def test_data_driven(self):
+        r=dg.route("React card battle data driven",engine_version="19.2.0")
+        self.assertIn("game-architecture",r["skills"])
+    def test_unavailable_tool(self):
+        self.assertEqual(dg.route("Phaser enemy AI",unavailable_tool=["Phaser"])["status"],"blocked")
     def test_size(self):
         r=dg.measure("Phaser enemy AI","phaser","3.90.0")
         self.assertLess(r["routed_skill_entrypoint_bytes"],r["full_skill_entrypoint_bytes"])
@@ -117,6 +160,36 @@ class Install(unittest.TestCase):
     def test_unrelated_settings(self):
         self.target.mkdir(parents=True);p=self.target/"unrelated.txt";p.write_text("keep")
         self.install();self.remove();self.assertEqual(p.read_text(),"keep")
+    def test_forged_non_skill_manifest(self):
+        p=self.target/"unrelated-data";p.mkdir(parents=True);f=p/"notes.txt";f.write_text("keep")
+        (self.target/dg.MANIFEST).write_text(json.dumps({"format":1,"skills":{"unrelated-data":{"version":dg.VERSION,"files":{"notes.txt":dg.hash_file(f)}}}}))
+        with self.assertRaises(dg.DGError):dg.transact(dg.target_path(str(self.target)),["unrelated-data"],"uninstall",dg.VERSION,False)
+        self.assertEqual(f.read_text(),"keep")
+    def test_forged_known_missing_skill(self):
+        p=self.target/self.id;p.mkdir(parents=True);f=p/"notes.txt";f.write_text("keep")
+        (self.target/dg.MANIFEST).write_text(json.dumps({"format":1,"skills":{self.id:{"version":dg.VERSION,"files":{"notes.txt":dg.hash_file(f)}}}}))
+        with self.assertRaises(dg.DGError):self.remove()
+        self.assertEqual(f.read_text(),"keep")
+    def test_source_symlink_refused_before_read(self):
+        with tempfile.TemporaryDirectory() as d:
+            fake=pathlib.Path(d);f=fake/"unrelated";f.write_text("not a skill")
+            skill=fake/"skills"/self.id;skill.mkdir(parents=True);(skill/"SKILL.md").symlink_to(f)
+            with patch.object(dg,"ROOT",fake):
+                with self.assertRaisesRegex(dg.DGError,"Symlink refused"):dg.skill_header(self.id)
+    def test_stage_failure_unlocks(self):
+        with patch.object(dg.tempfile,"mkdtemp",side_effect=OSError("injected stage failure")):
+            with self.assertRaises(OSError):self.install()
+        self.assertFalse((self.target/".deepgame-lock").exists())
+    def test_source_header_validation_before_install(self):
+        with tempfile.TemporaryDirectory() as d:
+            fake=pathlib.Path(d)
+            (fake/"skills"/self.id).mkdir(parents=True);(fake/"skills"/self.id/"SKILL.md").write_text("missing metadata")
+            with patch.object(dg,"ROOT",fake):
+                with self.assertRaises(dg.DGError):dg.source_snapshot(self.id)
+    def test_manifest_fifo_refusal(self):
+        if not hasattr(dg.os,"mkfifo"): self.skipTest("FIFO unavailable")
+        self.target.mkdir(parents=True);dg.os.mkfifo(self.target/dg.MANIFEST)
+        with self.assertRaises(dg.DGError):self.install()
     def test_rollback_manifest_failure(self):
         self.install()
         before=dg.snapshot(self.target/self.id)

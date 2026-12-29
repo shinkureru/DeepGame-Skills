@@ -28,7 +28,9 @@
       "ecs design",
       "game state",
       "event system",
-      "resource ownership"
+      "resource ownership",
+      "data driven",
+      "card state management"
     ],
     "excludes": [
       "purely visual change"

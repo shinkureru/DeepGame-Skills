@@ -15,7 +15,7 @@ description: "Implement and verify game animation states, blend transitions, fra
 2. **定權威。** 優先用 simulation tick 處理傷害、消耗及判定；動畫 marker 送聲光。若既有引擎綁定 hit window 至 marker，明確轉成有序、可去重、可重播的 gameplay 事件；測掉幀、快轉、切狀態不漏不重。畫面回呼不可偷改 domain state。
 3. **定位移來源。** In-place：movement controller 唯一寫位置，動畫取速度／朝向。Root motion：在選定更新階段擷取位移，由權威移動與碰撞套用；不重複加速度，考慮重定位、replay、多人同步。保留已核准的 movement model。
 4. **匯出接觸點。** 對齊 bind pose、骨骼映射、比例、局部旋轉、取樣率；IK/FK 決定執行端解算或烘焙，再驗證足／手接觸幀。動作補幀需畫面比對，不形成新的數值判定。
-5. **調度與清理。** 共享 clip 不重複建立；管理每角色 mixer、listener、timer。離場停播放及 RAF/Ticker，釋放自有引用，不拆共享 clips。測手機背景化、暫停、重入。
+5. **調度與清理。** 共享 clip 不重複建立；管理每角色 mixer、listener、timer。離場停播放，取消自有 RAF；共用 Ticker 僅移除本 owner callback，最後 owner 才停止排程，並拒絕過期結果，釋放自有引用，不拆共享 clips。測手機背景化、暫停、重入。
 
 ## 驗證與完成
 

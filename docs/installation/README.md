@@ -6,3 +6,5 @@
 4. 再次同版本 dry-run 會顯示 unchanged；新版以明確版本套件與 hash 檢查 update。未被本工具安裝、被修改、符號連結、未知版本、鎖定中的目錄拒絕，不自動合併。
 5. 移除 `python3 scripts/deepgame.py uninstall --skill game-skill-router --target /path/to/project/.agents/skills --dry-run`，檢查後才 --apply。僅移除本工具 manifest 登記且所有文件仍原樣的技能；其他不動。
 6. 不會直接重啟代理、不更改全域設定、不自動裝外部工具。多檔操作有一般故障回滾與鎖，但不是斷電交易；若 lock 殘留請保留備份、先查明程序與變更狀態，不直接刪檔。
+
+**安全限制**：目標必須是已授權、專用、暫停同步與其他 writer 的 skills 目錄。協作鎖不能阻擋不合作的程序或惡意同帳號操作；manifest/hash 是本機所有權記錄與內容變更檢查，並非身分或授權憑證。被竄改的 manifest、系統強制終止、重命名競態與斷電不提供強交易保證。無法驗證、已退役 ID、缺 SKILL.md、內容變更及非一般檔案均 fail closed；保留備份供人工判斷，不強制覆寫。

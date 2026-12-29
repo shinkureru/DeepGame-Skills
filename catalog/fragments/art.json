@@ -9,7 +9,13 @@
       "asset license",
       "ai asset pipeline",
       "asset handoff",
-      "asset attribution"
+      "asset attribution",
+      "ai image generation",
+      "ai animation generation",
+      "ai audio generation",
+      "ai-generated assets",
+      "ai-generated sprites",
+      "ai generated sprites"
     ],
     "excludes": [
       "gameplay rules",
@@ -29,7 +35,10 @@
       "pixel art",
       "directional sprite",
       "sprite pipeline",
-      "2.5d sprite"
+      "2.5d sprite",
+      "sprite animation",
+      "ai-generated sprites",
+      "ai generated sprites"
     ],
     "excludes": [
       "skeletal animation",
@@ -50,7 +59,9 @@
       "root motion",
       "skeletal animation",
       "ik rig",
-      "animation event"
+      "animation event",
+      "sprite animation",
+      "ai animation generation"
     ],
     "excludes": [
       "ui transition only",
@@ -114,7 +125,10 @@
       "audio mixer",
       "music loop",
       "audio unlock",
-      "audio lifecycle"
+      "audio lifecycle",
+      "background music",
+      "game music",
+      "ai audio generation"
     ],
     "excludes": [
       "voice cloning",

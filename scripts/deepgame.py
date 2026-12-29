@@ -10,7 +10,7 @@ NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 MANIFEST = ".deepgame-skills-manifest.json"
 ENGINE_IDS = ("react-typescript","phaser","pixijs","threejs","godot","unity","unreal","bevy")
 ALIASES = {"react":"react-typescript","react typescript":"react-typescript","react + typescript":"react-typescript",
-           "react three fiber":"threejs","r3f":"threejs","three.js":"threejs","pixi.js":"pixijs",
+           "react three fiber":"threejs","r3f":"threejs","three.js":"threejs","pixi.js":"pixijs","pixi":"pixijs",
            "unreal engine":"unreal","ue":"unreal","godot engine":"godot"}
 OTHER_ENGINES = ("babylon.js","babylonjs","playcanvas","defold","cocos creator","gamemaker","monogame","libgdx","lÖve","raylib","sdl","pygame","ren'py","roblox","roblox studio")
 WORKFLOWS = {"planning":["game-concept-design","game-engine-selector","game-level-design"],
@@ -31,6 +31,8 @@ def no_duplicate_pairs(pairs):
 
 def read_json(path: Path):
     try:
+        no_symlink(path)
+        if not path.is_file() or path.stat().st_size>2*1024*1024:raise DGError(f"JSON file is not regular or exceeds 2 MiB: {path.name}")
         return json.loads(path.read_text(encoding="utf-8"),object_pairs_hook=no_duplicate_pairs)
     except (OSError, ValueError) as e: raise DGError(f"Cannot read {path.name}: {e}") from e
 
@@ -71,7 +73,8 @@ def source_files(skill_id):
     return files
 
 def skill_header(skill_id):
-    p = ROOT/"skills"/skill_id/"SKILL.md"
+    p = no_symlink(ROOT/"skills"/skill_id/"SKILL.md")
+    if not p.is_file() or p.stat().st_size>12288:raise DGError(f"{skill_id}: invalid or oversized SKILL.md")
     raw = p.read_bytes()
     s = raw.decode("utf-8")
     if len(raw)>12288 or len(s.splitlines())>200: raise DGError(f"{skill_id}: SKILL.md exceeds local cap")
@@ -132,7 +135,7 @@ def normalized(s): return re.sub(r"\s+"," ",s.casefold()).strip()
 def contains(text, phrase):
     phrase=normalized(phrase)
     if not phrase: return False
-    if phrase.isascii(): return re.search(r"(?<![\w-])"+re.escape(phrase)+r"(?![\w-])", text) is not None
+    if phrase.isascii(): return re.search(r"(?<![A-Za-z0-9_-])"+re.escape(phrase)+r"(?![A-Za-z0-9_-])", text) is not None
     return phrase in text
 
 # A small, explicit bilingual bridge; this list is not a semantic model.
@@ -150,12 +153,12 @@ ZH_HINTS = {
   "game-procedural-generation": ["程序化生成","隨機種子","地圖生成"],
   "game-enemy-ai": ["敵人ai","敵人 AI","敵人行為","尋路","行為樹","npc行為"],
   "game-quest-system": ["任務系統","分支劇情","npc記憶","世界時間","對話系統"],
-  "game-asset-pipeline": ["美術管線","素材管線","素材授權","ai素材","圖像生成"],
+  "game-asset-pipeline": ["美術管線","素材管線","素材授權","ai素材","圖像生成","ai 動畫生成","ai 音訊生成","ai 圖像生成"],
   "game-sprite-pipeline": ["精靈圖","像素素材","角色圖集","sprite sheet"],
-  "game-animation-pipeline": ["動畫","骨架動畫","逐幀動畫"],
+  "game-animation-pipeline": ["動畫","骨架動畫","逐幀動畫","ai 動畫生成"],
   "game-3d-asset-pipeline": ["3d素材","3d模型","材質紋理"],
   "game-rendering-feedback": ["渲染","著色器","粒子","打擊感","相機","光影"],
-  "game-audio-system": ["音訊","音效","背景音樂","音樂系統"],
+  "game-audio-system": ["音訊","音效","背景音樂","音樂系統","ai 音訊生成"],
   "game-ui-ux": ["介面","遊戲ui","遊戲ux","觸控","可及性"],
   "game-mobile-optimization": ["手機效能","行動裝置效能","手機卡頓","safari效能"],
   "game-performance-profiling": ["效能分析","fps下降","幀率","記憶體洩漏","卡頓","profiling"],
@@ -177,79 +180,111 @@ def canonical_engine(value):
     value=normalized(value)
     return ALIASES.get(value,value)
 
-def version_compatible(engine,version):
+def version_compatible(engine,version,request=""):
     if not version or not engine: return None
     v=version.strip().lstrip("vV")
+    text=normalized(request)
+    if engine=="threejs":
+        # rNNN means Three revision; R3F 8/9 is a separate package major.
+        if re.fullmatch(r"r[0-9]+",v,re.I):return int(v[1:]) in (181,188)
+        if any(contains(text,a) for a in ("react three fiber","r3f")) and re.fullmatch(r"[89]\.[0-9]+(?:\.[0-9]+)?",v):return True
+    if engine=="unity" and re.fullmatch(r"6000\.\d+\.\d+[abfp]\d+",v):return True
+    if engine=="godot" and re.fullmatch(r"4\.\d+(?:\.\d+)?\.stable\.official\.[a-f0-9]+",v):return True
     if not re.fullmatch(r"\d+(?:\.\d+){0,3}(?:[-+][\w.-]+)?",v): return False
     return any(v.startswith(p) if p.endswith(".") else v==p or v.startswith(p+".") for p in VERSION_PREFIX[engine])
 
+NEGATIVE = re.compile(r"\b(?:do not|don't|never|without|exclude|no deployment|no publishing)\b|禁止|不可|不要|不修改|不改|不部署|不發布|不發行|不進入|無需",re.I)
+def split_scope(request):
+    """Keep positive request clauses; honor explicit negations instead of matching their nouns."""
+    positive=[];negative=[]
+    for clause in re.split(r"[;；,，。\n]+",normalized(request)):
+        match=NEGATIVE.search(clause)
+        if match:
+            positive.append(clause[:match.start()])
+            negative.append(clause[match.start():])
+        else: positive.append(clause)
+    return " ".join(positive).strip(), " ".join(negative).strip()
+
 def route(request, engine=None, engine_version=None, phase=None, platform=None, installed=None, conflict=(), unavailable_tool=(), language=None, genre=None, scope=None):
-    rows=load_catalog(); text=normalized(request); warnings=[]; ids=[]; status="ok"
+    rows=load_catalog(); text,negative=split_scope(request); warnings=[]; ids=[]; status="ok"
+    def finish(status,ids,warnings,engine_id=None):
+        result=closure(ids,rows)
+        if scope and normalized(scope) in ("read-only","review","唯讀") and not any("read-only" in w for w in warnings):warnings=warnings+["Scope is read-only; route is advisory, do not modify files or deploy."]
+        clash=sorted(set(result)&set(conflict))
+        if clash:
+            status="blocked";warnings=warnings+["Third-party conflicting skill(s): "+", ".join(clash)]
+        missing=[]
+        if installed:
+            p=Path(installed).expanduser().absolute()
+            if ".." in p.parts: raise DGError("Path traversal refused")
+            no_symlink(p)
+            for id in result:
+                if not no_symlink(p/id/"SKILL.md").is_file(): missing.append(id)
+            if missing:warnings=warnings+["Some skills are not installed; review/install separately before using."]
+        return {"status":status,"skills":result,"warnings":warnings,"missing":missing,"engine":engine_id,"engineVersion":engine_version,"phase":phase,"platform":platform,"language":language,"genre":genre,"scope":scope}
     if unavailable_tool:
-        return {"status":"blocked","skills":[],"missing":[],"warnings":["Required tool unavailable: "+", ".join(unavailable_tool)+". Do not install automatically; use an explicit authorized alternative or mark NOT RUN."]}
-    found,other=infer_engine(request)
+        return finish("blocked",[],["Required tool unavailable: "+", ".join(unavailable_tool)+". Do not install automatically; use an explicit authorized alternative or mark NOT RUN."])
+    found,other=infer_engine(text)
     explicit=canonical_engine(engine) if engine else None
+    # Exact R3F is a distinct version kind when supplied explicitly.
+    variant=normalized(engine or "")+" "+text
     if explicit and explicit not in ENGINE_IDS:
-        return {"status":"clarify","skills":["game-engine-selector"],"warnings":["No dedicated adapter for selected engine. Use decision matrix, not another engine's API."],"missing":[]}
+        return finish("clarify",["game-engine-selector"],["No dedicated adapter for selected engine. Use decision matrix, not another engine's API."])
     if explicit and (found-{explicit} or other):
-        return {"status":"clarify","skills":[],"warnings":["Engine in request conflicts with explicit engine."],"missing":[]}
+        return finish("clarify",[],["Engine in request conflicts with explicit engine."])
     if not explicit and (len(found)>1 or other):
         if any(contains(text,x) for x in ("compare","choose engine","engine selection","比較","引擎選型","選擇引擎")):
-            return {"status":"ok","skills":["game-engine-selector"],"warnings":["Compare only the named engines against the explicit constraints; verify versions."],"missing":[]}
-        return {"status":"clarify","skills":["game-engine-selector"],"warnings":["Ambiguous or reference-only engine; choose one after checking versions."],"missing":[]}
+            return finish("ok",["game-engine-selector"],["Compare only the named engines against the explicit constraints; verify versions."])
+        return finish("clarify",["game-engine-selector"],["Ambiguous or reference-only engine; choose one after checking versions."])
     engine=explicit or next(iter(found),None)
-    if engine and engine_version and not version_compatible(engine,engine_version):
-        return {"status":"clarify","skills":["game-engine-selector"],"warnings":["Engine version not within documented major family; inspect installed version/docs before API work."],"missing":[]}
+    if engine and engine_version and not version_compatible(engine,engine_version,variant):
+        return finish("clarify",["game-engine-selector"],["Engine version not within documented reference family; inspect installed version/docs before API work."])
     if engine and not engine_version: warnings.append("Engine version unknown; confirm manifest/lockfile before using adapter.")
+    if engine=="threejs" and any(contains(variant,a) for a in ("react three fiber","r3f")):
+        warnings.append("Check React, R3F and Three.js package versions separately; version guard does not establish a compatible pair.")
     if len(text)==0 or not any(ch.isalnum() for ch in text):
-        return {"status":"clarify","skills":[],"warnings":["Specify the task and project context."],"missing":[]}
-    generic=[]; engine_ids=[]
+        return finish("clarify",[],["Specify the task and project context."])
+    if negative:warnings.append("Explicit excluded clauses were not used as positive triggers; respect the requested scope.")
+    generic=[]; engine_ids=[]; direct_engine=[]
     for id,row in rows.items():
-        if id=="game-skill-router": continue
+        if id=="game-skill-router":continue
         if row["engines"]:
-            if engine in row["engines"]: engine_ids.append(id)
+            if engine in row["engines"]:
+                engine_ids.append(id)
+                # bare engine aliases do not establish a task; a precise adapter trigger does.
+                matches=[t for t in row["triggers"] if contains(text,t) and canonical_engine(t)!=engine]
+                if matches:direct_engine.append(id)
             continue
-        if any(contains(text,e) for e in row["excludes"]): continue
+        if any(contains(text,e) for e in row["excludes"]):continue
         matched=[t for t in row["triggers"]+ZH_HINTS.get(id,[]) if contains(text,t)]
-        if matched: generic.append((id,max(len(t) for t in matched)))
-    # Select only relevant matches (at most six direct); architecture/lifecycle/test
-    # prerequisites included separately for implementation/risk tasks.
+        if matched:generic.append((id,max(len(t) for t in matched)))
     generic.sort(key=lambda x:(-x[1],x[0]))
     ids=[id for id,_ in generic[:6]]
-    if len(generic)>6: warnings.append("More than six direct matches; route a bounded subtask at a time.")
-    if any(contains(text,x) for x in ("do not deploy","no deployment","do not publish","不可部署","禁止部署","不發行")):
-        ids=[i for i in ids if i!="game-release-management"]
-    if not ids:
-        return {"status":"clarify","skills":[],"warnings":["No precise skill trigger; clarify goal without loading every skill."],"missing":[]}
-    if engine and any(id not in ("game-engine-selector","game-concept-design","game-release-management") for id in ids):
-        ids+=engine_ids
-    # Mobile context affects routing only for presentation/performance tasks.
-    if platform and normalized(platform) in ("ios","android","mobile","safari","iphone","ipad") and set(ids)&{"game-audio-system","game-rendering-feedback","game-animation-pipeline","game-performance-profiling"} and "game-mobile-optimization" in rows:
-        ids.append("game-mobile-optimization")
-    if scope and normalized(scope) in ("read-only","review","唯讀"):
-        warnings.append("Scope is read-only; route is advisory, do not modify files or deploy.")
-    # Hard-coded essentials based on explicit task terms, not platform alone.
+    if len(generic)>6:warnings.append("More than six direct matches; route a bounded subtask at a time.")
+    if not ids and not direct_engine:
+        return finish("clarify",[],["No precise skill trigger; clarify goal without loading every skill."]+warnings,engine)
+    ids+=direct_engine
+    if engine and any(id not in ("game-engine-selector","game-concept-design","game-release-management") for id in ids): ids+=engine_ids
+    if platform and normalized(platform) in ("ios","android","mobile","safari","iphone","ipad") and set(ids)&{"game-audio-system","game-rendering-feedback","game-animation-pipeline","game-performance-profiling"} and "game-mobile-optimization" in rows:ids.append("game-mobile-optimization")
+    if scope and normalized(scope) in ("read-only","review","唯讀"):warnings.append("Scope is read-only; route is advisory, do not modify files or deploy.")
     needs_lifecycle=any(i in ids for i in ("game-enemy-ai","game-audio-system","game-animation-pipeline","game-rendering-feedback","game-mobile-optimization","game-networking","game-performance-profiling","game-3d-asset-pipeline"))
     need_test=any(i in ids for i in ("game-combat-system","game-balancing","game-enemy-ai","game-networking","game-save-system","game-procedural-generation"))
-    if needs_lifecycle and "game-lifecycle" in rows: ids.append("game-lifecycle")
-    if need_test and "game-system-testing" in rows: ids.append("game-system-testing")
-    if phase in ("test","qa") and "game-system-testing" in rows: ids.append("game-system-testing")
+    if needs_lifecycle and "game-lifecycle" in rows:ids.append("game-lifecycle")
+    if need_test and "game-system-testing" in rows:ids.append("game-system-testing")
+    if phase in ("test","qa") and "game-system-testing" in rows:ids.append("game-system-testing")
+    # Scope does not supply extra permissions; excluded direct skill and mandatory dependencies conflict.
+    excluded={i for i,r in rows.items() if any(contains(negative,t) for t in r["triggers"]+ZH_HINTS.get(i,[]))}
+    if any(x in negative for x in ("部署","發布","發行","上架","deploy","publish","release")):
+        excluded.add("game-release-management")
+        if "game-release-management" in ids:warnings.append("Release skill omitted due to explicit no-deploy/publish scope; if local packaging is intended, manually confirm the packaging-only boundary.")
+    ids=[i for i in ids if i not in excluded]
     result=closure(ids,rows)
-    # A dependency may not introduce an incompatible engine.
+    if set(result)&excluded:
+        return finish("blocked",[],warnings+["An excluded skill is a required dependency; clarify scope."],engine)
     if any(rows[i]["engines"] and engine not in rows[i]["engines"] for i in result):
-        return {"status":"blocked","skills":[],"warnings":["Incompatible dependency; inspect catalog."],"missing":[]}
-    clash=sorted(set(result)&set(conflict))
-    if clash:
-        return {"status":"blocked","skills":result,"warnings":["Third-party conflicting skill(s): "+", ".join(clash)],"missing":[]}
-    missing=[]
-    if installed:
-        p=Path(installed).expanduser().absolute()
-        if ".." in p.parts: raise DGError("Path traversal refused")
-        no_symlink(p)
-        for id in result:
-            if not no_symlink(p/id/"SKILL.md").is_file(): missing.append(id)
-        if missing: warnings.append("Some skills are not installed; review/install separately before using.")
-    return {"status":status,"skills":result,"warnings":warnings,"missing":missing,"engine":engine,"engineVersion":engine_version,"phase":phase,"platform":platform,"language":language,"genre":genre,"scope":scope}
+        return finish("blocked",[],warnings+["Incompatible dependency; inspect catalog."],engine)
+    if not result:return finish("clarify",[],warnings+["No authorized positive task remains."],engine)
+    return finish(status,result,warnings,engine)
 
 def validate():
     rows=load_catalog()
@@ -275,17 +310,23 @@ def snapshot(folder):
     return result
 
 def source_snapshot(id):
+    header,_=skill_header(id)
+    row=load_catalog().get(id)
+    if not row or header["description"]!=row.get("description"):raise DGError(f"{id}: source metadata drift")
     return {rel.as_posix():hash_file(p) for rel,p in source_files(id)}
 
 def load_manifest(target):
     p=no_symlink(target/MANIFEST)
     if not p.exists(): return {"format":1,"skills":{}}
+    if not p.is_file() or p.stat().st_size>2*1024*1024:raise DGError("Manifest must be a bounded regular file")
     m=read_json(p)
     if not isinstance(m,dict) or m.get("format")!=1 or not isinstance(m.get("skills"),dict):
         raise DGError("Manifest format not recognized")
+    known=load_catalog()
     for id,rec in m["skills"].items():
-        if not valid_id(id) or not isinstance(rec,dict) or not isinstance(rec.get("version"),str) or not isinstance(rec.get("files"),dict):
-            raise DGError("Manifest record invalid")
+        if id not in known or not valid_id(id) or not isinstance(rec,dict) or not isinstance(rec.get("version"),str) or not isinstance(rec.get("files"),dict):
+            raise DGError("Manifest record invalid or unknown skill")
+        if "SKILL.md" not in rec["files"]:raise DGError("Manifest lacks the required owned SKILL.md")
         for name,digest in rec["files"].items():
             if not isinstance(name,str) or not isinstance(digest,str) or not re.fullmatch(r"[a-f0-9]{64}",digest) or not name or Path(name).is_absolute() or ".." in Path(name).parts or any(part.startswith(".") for part in Path(name).parts):
                 raise DGError("Manifest contains unsafe entry")
@@ -305,14 +346,15 @@ def candidates(args,rows):
 
 def build_plan(target,ids,operation,version):
     manifest=load_manifest(target); rows=manifest["skills"]; plan=[]
+    catalog=load_catalog()
     if version!=VERSION and operation=="install": raise DGError(f"Exact version {version} unavailable; this package is {VERSION}")
     if operation=="uninstall":
-        catalog=load_catalog()
         for remain in set(rows)-set(ids):
             if remain in catalog and set(closure([remain],catalog))&set(ids): raise DGError(f"Remaining owned skill depends on requested removal: {remain}")
     for id in ids:
-        if not valid_id(id): raise DGError("Invalid skill ID")
+        if not valid_id(id) or id not in catalog: raise DGError("Invalid or unknown skill ID")
         current=no_symlink(target/id); owned=rows.get(id)
+        if owned and "SKILL.md" not in owned["files"]:raise DGError("Invalid owned skill marker")
         if operation=="install":
             expected=source_snapshot(id)
             if current.exists():
@@ -334,6 +376,7 @@ def transact(target,ids,operation,version,dry_run):
     # All conflicts preflighted before writes. Dry run never mkdir or alter target.
     if target.exists() and not target.is_dir(): raise DGError("Target is not a directory")
     old,plan=build_plan(target,ids,operation,version)
+    if dry_run and no_symlink(target/".deepgame-lock").exists():raise DGError("Target locked; dry-run cannot promise current state")
     if dry_run: return {"status":"dry-run","target":str(target),"plan":[{"id":p["id"],"action":p["action"]} for p in plan]}
     # Target creation only for explicitly authorized --apply.
     target.mkdir(parents=True,exist_ok=True)
@@ -342,7 +385,7 @@ def transact(target,ids,operation,version,dry_run):
     lock=target/".deepgame-lock"
     try: lock.mkdir()
     except FileExistsError as e: raise DGError("Target locked; check another install or interrupted transaction before manual recovery") from e
-    stage=None; moves=[]; created=[]; committed=False
+    stage=None; moves=[]; created=[]; committed=False; rollback_incomplete=False
     try:
         # Rebuild plan under cooperative lock to detect changes since preflight.
         old,plan=build_plan(target,ids,operation,version)
@@ -395,13 +438,13 @@ def transact(target,ids,operation,version,dry_run):
                 backup.rename(live)
             except OSError: rollback_ok=False
         if not rollback_ok:
-            stage=None  # preserve recovery files
+            rollback_incomplete=True  # preserve recovery files
             raise DGError("Rollback incomplete; preserved stage and lock for manual recovery")
         raise
     finally:
-        if stage is not None: shutil.rmtree(stage)
-        # If a rollback failure set stage=None, leave lock and backup untouched.
-        if stage is not None or committed: lock.rmdir()
+        if not rollback_incomplete:
+            if stage is not None:shutil.rmtree(stage)
+            lock.rmdir()
 
 def measure(request,engine=None,engine_version=None):
     rows=load_catalog(); plan=route(request,engine,engine_version)

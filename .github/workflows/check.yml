@@ -19,6 +19,9 @@ jobs:
           python3 scripts/build_catalog.py --check
           python3 scripts/deepgame.py validate
           python3 -m unittest discover -s tests -p 'test_*.py' -v
+          python3 tests/scenarios/test_gameplay_models.py
+          python3 tests/scenarios/qa_routes.py
+          python3 skills/game-balancing/scripts/balance_probe.py --self-test
       - name: Node synthetic fixtures (requires Node 22.18+)
         run: |
           node --version

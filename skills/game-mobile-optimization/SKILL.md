@@ -15,7 +15,7 @@ description: "Diagnose mobile game presentation performance, including audio-on 
 2. 一次只改一個因素：完全未建 audio graph、建 graph 無播放、播放但 gain=0、真實播放；再分首解碼／暖機、單音／同時多音。另做動畫取消、DPR 或後處理單項 A/B。分別記 p50/p95/p99 frame time、有效 sample count、dropped frames、主執行緒或 GPU 事件、context count、voice count。
 3. 用 CPU／GPU 對照定位。CPU 看 long task、decode、GC、JS framework renders、style/layout；GPU 查 overdraw、shadow、RT、shader compile、draw calls 與 upload。音訊「看起來卡」不等於 mixer 或 GPU 有病，顯示資料請註明有或沒有設備 trace。
 4. 檢查 10 次進入／離開：RAF／ticker 數、有主控 listener、resize observer、timer、pending load、mixer/context/voice、GPU geometry/texture/render-target counts。合理快取可能不回零，但不能每輪攀升；關閉後沒有前一代 callback 寫回視圖。快速背景→回前景、切換手機橫豎、靜音→解鎖、暫停→恢復分開測。
-5. 對實證原因做最小修正，如重用 context、限流 voice、停止離場 RAF、memo 只有量測證明重算、提高可見性策略或降低高 DPR。使用 ABBA 或其他明確順序，記錄有解釋的變異；測最差裝置和功能不退化。
+5. 對實證原因做最小修正，如重用 context、限流 voice、停止此場景擁有的 RAF／ticker callback（不停止共享 scheduler）、memo 只有量測證明重算、提高可見性策略或降低高 DPR。使用 ABBA 或其他明確順序，記錄有解釋的變異；測最差裝置和功能不退化。
 
 ## 驗證與完成
 
