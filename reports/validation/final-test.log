@@ -1,0 +1,157 @@
+DeepGame Skills local validation
+Code baseline: 20647b7cbea2a2da2abf8fe73657792fe360aec1
+2026-12-29T12:20:28Z
+Python 3.12.16
+v24.24.0
+git version 2.56.1
+PASS catalog is byte-identical
+{
+  "status": "PASS",
+  "count": 36,
+  "categories": {
+    "presentation": 8,
+    "collaboration": 1,
+    "architecture": 4,
+    "qa": 3,
+    "gameplay": 6,
+    "engines": 8,
+    "design": 2,
+    "planning": 1,
+    "performance": 1,
+    "release": 1,
+    "routing": 1
+  }
+}
+test_cycle (test_deepgame.Catalog.test_cycle) ... ok
+test_duplicate_json (test_deepgame.Catalog.test_duplicate_json) ... ok
+test_unknown (test_deepgame.Catalog.test_unknown) ... ok
+test_validate (test_deepgame.Catalog.test_validate) ... ok
+test_conflict_unowned (test_deepgame.Install.test_conflict_unowned) ... ok
+test_dry_default (test_deepgame.Install.test_dry_default) ... ok
+test_empty_directory_owned_change (test_deepgame.Install.test_empty_directory_owned_change) ... ok
+test_forged_known_missing_skill (test_deepgame.Install.test_forged_known_missing_skill) ... ok
+test_forged_non_skill_manifest (test_deepgame.Install.test_forged_non_skill_manifest) ... ok
+test_install_reinstall_uninstall (test_deepgame.Install.test_install_reinstall_uninstall) ... ok
+test_lock (test_deepgame.Install.test_lock) ... ok
+test_manifest_fifo_refusal (test_deepgame.Install.test_manifest_fifo_refusal) ... ok
+test_modified_refusal (test_deepgame.Install.test_modified_refusal) ... ok
+test_owned_update (test_deepgame.Install.test_owned_update) ... ok
+test_rollback_manifest_failure (test_deepgame.Install.test_rollback_manifest_failure) ... ok
+test_source_header_validation_before_install (test_deepgame.Install.test_source_header_validation_before_install) ... ok
+test_source_symlink_refused_before_read (test_deepgame.Install.test_source_symlink_refused_before_read) ... ok
+test_stage_failure_unlocks (test_deepgame.Install.test_stage_failure_unlocks) ... ok
+test_symlink_inside_installed (test_deepgame.Install.test_symlink_inside_installed) ... ok
+test_symlink_path (test_deepgame.Install.test_symlink_path) ... ok
+test_unrelated_settings (test_deepgame.Install.test_unrelated_settings) ... ok
+test_wrong_version (test_deepgame.Install.test_wrong_version) ... ok
+test_ai_asset_routes (test_deepgame.Routing.test_ai_asset_routes) ... ok
+test_ambiguous (test_deepgame.Routing.test_ambiguous) ... ok
+test_chinese (test_deepgame.Routing.test_chinese) ... ok
+test_cjk_version_and_adapter_conflict (test_deepgame.Routing.test_cjk_version_and_adapter_conflict) ... ok
+test_compare (test_deepgame.Routing.test_compare) ... ok
+test_comparison_checks_conflict_and_missing (test_deepgame.Routing.test_comparison_checks_conflict_and_missing) ... ok
+test_conflict (test_deepgame.Routing.test_conflict) ... ok
+test_data_driven (test_deepgame.Routing.test_data_driven) ... ok
+test_engine_specific_prompt (test_deepgame.Routing.test_engine_specific_prompt) ... ok
+test_explicit_mismatch (test_deepgame.Routing.test_explicit_mismatch) ... ok
+test_missing (test_deepgame.Routing.test_missing) ... ok
+test_negative_scope_cjk_and_en (test_deepgame.Routing.test_negative_scope_cjk_and_en) ... ok
+test_no_release (test_deepgame.Routing.test_no_release) ... ok
+test_phaser_ai (test_deepgame.Routing.test_phaser_ai) ... ok
+test_r3f_version_kind (test_deepgame.Routing.test_r3f_version_kind) ... ok
+test_size (test_deepgame.Routing.test_size) ... ok
+test_unavailable_tool (test_deepgame.Routing.test_unavailable_tool) ... ok
+test_version (test_deepgame.Routing.test_version) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.426s
+
+OK
+PASS A_web_card_rpg
+PASS B_phaser_action
+PASS C_threejs_scene
+PASS D_native_godot
+PASS E_mobile_audio
+PASS F_parallel
+PASS G_precise
+PASS G_incompatible_version
+PASS G_ambiguous_engine
+PASS G_comparison
+PASS G_no_task
+PASS G_scope_change_no_deploy
+PASS G_missing_install
+PASS G_third_party_conflict
+PASS G_known_other_engine_no_wrong_adapter
+15 routing cases; PASS; no gameplay or host execution
+test_card_instances_share_definition_not_identity (__main__.GameplayContracts.test_card_instances_share_definition_not_identity) ... ok
+test_card_order_and_unique_zones (__main__.GameplayContracts.test_card_order_and_unique_zones) ... ok
+test_card_receipt_replay_and_conflict (__main__.GameplayContracts.test_card_receipt_replay_and_conflict) ... ok
+test_card_rejection_atomic (__main__.GameplayContracts.test_card_rejection_atomic) ... ok
+test_inventory_refusal_and_partial_conserve (__main__.GameplayContracts.test_inventory_refusal_and_partial_conserve) ... ok
+test_pcg_bounded_seeded_replay_and_route (__main__.GameplayContracts.test_pcg_bounded_seeded_replay_and_route) ... ok
+test_pcg_key_is_one_use_and_behind_gate_is_unreachable (__main__.GameplayContracts.test_pcg_key_is_one_use_and_behind_gate_is_unreachable) ... ok
+test_quest_deadline_boundary_and_no_double_reward (__main__.GameplayContracts.test_quest_deadline_boundary_and_no_double_reward) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.003s
+
+OK
+{"checks": 8, "python": "3.12.16", "scope": "synthetic, offline only", "status": "PASS"}
+{"analytic_rate": 0.59132440363008, "at_least_one_count": 603, "draws_per_trial": 7, "model": "toy-independent-drops-v1", "observed_rate": 0.603, "per_draw_chance": 0.12, "python": "3.12.16", "rng": "Python stdlib Random for synthetic, non-security simulation", "seed": 73, "trials": 1000, "wilson95": [0.572336273352678, 0.6328754143992976]}
+✔ E1 synthetic A/B injected duplicate audio, RAF, event, render and GPU ownership leak (4.185805ms)
+✔ E2 isolated factor comparison: no audio context when disabled vs one vs duplicated (0.431008ms)
+✔ E3 explicit model phases distinguish idle, muted graph, playback, disabled and stale callback (0.255639ms)
+✔ B1 headless rules: animation marker dedup, state and collision (1.396767ms)
+✔ B2 headless fixed-tick AI and camera clamping (2.079948ms)
+✔ C1 abstract scene resource ownership (not WebGL or Three.js) (1.95266ms)
+✔ A1 card costs, guards, deterministic command replay and no-op (2.089623ms)
+✔ A2 synthetic persistence bytes readback and unknown version fail closed (1.168289ms)
+✔ A3 runtime malformed inputs, prototype keys, and revision ceiling fail closed (0.282458ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 333.055694
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS 10 actual native Godot scene enter/exit cycles
+skills/game-3d-asset-pipeline: Skill is valid!
+skills/game-agent-collaboration: Skill is valid!
+skills/game-animation-pipeline: Skill is valid!
+skills/game-architecture: Skill is valid!
+skills/game-asset-pipeline: Skill is valid!
+skills/game-audio-system: Skill is valid!
+skills/game-automated-playtest: Skill is valid!
+skills/game-balancing: Skill is valid!
+skills/game-bevy: Skill is valid!
+skills/game-combat-system: Skill is valid!
+skills/game-concept-design: Skill is valid!
+skills/game-enemy-ai: Skill is valid!
+skills/game-engine-selector: Skill is valid!
+skills/game-godot: Skill is valid!
+skills/game-independent-audit: Skill is valid!
+skills/game-inventory: Skill is valid!
+skills/game-level-design: Skill is valid!
+skills/game-lifecycle: Skill is valid!
+skills/game-mobile-optimization: Skill is valid!
+skills/game-networking: Skill is valid!
+skills/game-performance-profiling: Skill is valid!
+skills/game-phaser: Skill is valid!
+skills/game-pixijs: Skill is valid!
+skills/game-procedural-generation: Skill is valid!
+skills/game-quest-system: Skill is valid!
+skills/game-react-typescript: Skill is valid!
+skills/game-release-management: Skill is valid!
+skills/game-rendering-feedback: Skill is valid!
+skills/game-save-system: Skill is valid!
+skills/game-skill-router: Skill is valid!
+skills/game-sprite-pipeline: Skill is valid!
+skills/game-system-testing: Skill is valid!
+skills/game-threejs: Skill is valid!
+skills/game-ui-ux: Skill is valid!
+skills/game-unity: Skill is valid!
+skills/game-unreal: Skill is valid!
+PASS local validation; full host/CI/device tests NOT RUN

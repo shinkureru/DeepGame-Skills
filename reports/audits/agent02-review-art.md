@@ -29,10 +29,10 @@
 
 ## 實際執行證據
 
-`python3 -B scripts/deepgame.py validate`: PASS / 36 skills / presentation 8。  
-`python3 -B tests/scenarios/qa_routes.py`: 全 15/15 route PASS；工具輸出自稱 no gameplay or host execution。  
-`node --test examples/mobile-lifecycle/audio-ownership.test.mjs`: 1/1 PASS，caption 明確 not physical audio。  
-`node --test examples/threejs-3d/ownership.test.mjs`: 1/1 PASS，caption 明確 not WebGL or Three.js。  
+`python3 -B scripts/deepgame.py validate`: PASS / 36 skills / presentation 8。
+`python3 -B tests/scenarios/qa_routes.py`: 全 15/15 route PASS；工具輸出自稱 no gameplay or host execution。
+`node --test examples/mobile-lifecycle/audio-ownership.test.mjs`: 1/1 PASS，caption 明確 not physical audio。
+`node --test examples/threejs-3d/ownership.test.mjs`: 1/1 PASS，caption 明確 not WebGL or Three.js。
 
 額外路由輸入及實際輸出：
 
