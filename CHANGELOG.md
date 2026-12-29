@@ -5,4 +5,4 @@
 - 離線索引、路由、版本、衝突、缺失、收斂、safe install/dry-run/uninstall。
 - 初版交叉審查發現 CJK 引擎漏匹配、selector gate、版本／否定／特定操作、來源/manifest 及 stage lock、卡牌輸入與 instance 及行動診斷缺口；限範圍修復，四組複驗 GO。
 - 合成模型、Godot 4.8 headless 及安裝器回歸；實機和 AI client 未宣稱通過。
-- 遠端尚無可存取 repo，正式 GitHub Release、CI、merge 未完成。
+- 原 RC 交付後，使用者建立 Private repo；22 個提交與相同樹已匯入。正式 GitHub Release 以 tag 與 release 實際記錄為準，手動 CI 未跑。

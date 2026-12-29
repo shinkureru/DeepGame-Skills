@@ -1,5 +1,5 @@
 # DeepGame Skills 1.0
-跨遊戲引擎、跨 AI 開發代理的專業技能庫。**36 個可獨立安裝 Skills**、離線 Skill Router、安全安裝器、研究及交叉審查證據。版本目標 1.0.0；目前本地 Release Candidate，尚未完成遠端 GitHub Release。
+跨遊戲引擎、跨 AI 開發代理的專業技能庫。**36 個可獨立安裝 Skills**、離線 Skill Router、安全安裝器、研究及交叉審查證據。版本 1.0.0，來源已匯入 [Private GitHub Repository](https://github.com/shinkureru/DeepGame-Skills)。正式 GitHub Release 需以實際 tag / release 頁面為準；本文件不將來源整合視為已發布。
 
 ## 快速開始
 1. 下載並解壓 ZIP 至新資料夾。驗證 SHA256；使用 Python 3.10+，不需 npm 或第三方套件。
@@ -17,5 +17,5 @@
 - Router：1 個，獨立安裝或手動讀取；完整方案以 catalog 與 CLI 篩選。
 
 ## 驗收與證據
-[完整技能索引](catalog/skills-index.json)、[路由規則](catalog/routing-rules.json)、[研究來源](reports/research/README.md)、[驗收與限制](reports/validation/README.md)、[四份交叉審查與複驗](reports/audits/README.md)、[上下文讀取量比較](reports/validation/token-efficiency.md)。
+[完整技能索引](catalog/skills-index.json)、[路由規則](catalog/routing-rules.json)、[研究來源](reports/research/README.md)、[驗收與限制](reports/validation/README.md)、[四份交叉審查與複驗](reports/audits/README.md)、[上下文讀取量比較](reports/validation/token-efficiency.md)、[GitHub 匯入收據](reports/GITHUB_IMPORT.md)。
 實際測試為 Linux 本機、純規則與合成場景、Godot headless 及 CLI；不宣稱整個遊戲引擎、真實 iOS/Safari、GPU 或各 AI 客戶端已實測。本站為私有開發成果；公開與正式發布由使用者決定。

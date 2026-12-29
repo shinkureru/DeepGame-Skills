@@ -1,5 +1,5 @@
 # DeepGame Skills 1.0 — 本機 Release Candidate 交付
-2026-12-29（台灣）。Repository 目標 shinkureru/DeepGame-Skills，預設 Private。連接器查詢 404，GitHub 新建介面要求登入，未獲可用遠端權限，因此尚未建立或驗證遠端 repo、PR、正式 v1.0.0 tag/release 或公開、部署。保留本機 Git bundle 與可攜 ZIP；禁止宣稱正式穩定 release 已發布。
+2026-12-29（台灣）。Repository 目標 shinkureru/DeepGame-Skills，預設 Private。原 RC 交付時連接器 404；使用者隨後建立指定 Private repo，連接器存取已核對，22 個提交維持 parent 拓撲且 tree 完全相符。詳見 [GitHub 匯入收據](GITHUB_IMPORT.md)。正式 v1.0.0 tag/release 必須另外驗證；禁止以來源匯入或本機 GO 聲稱已發布。保留本機 Git bundle 與可攜 ZIP。
 
 ## 使用模型與分工實際結果
 四個原生子代理均指定 GPT-6.2 Sol Extra High（xhigh）；平台可驗證的是配置與實際工作結果，實際後端降級／Token telemetry 不可驗證。各代理獨立研究和原創 handoff，唯讀雲端限制由 Dot 將文件逐一寫入對應 worktree、Git 提交；沒有擅改外部 repo。
@@ -16,4 +16,4 @@
 
 ## 驗收與待辦
 [驗收總表](validation/README.md)；[四份交叉審查及重驗](audits/README.md)；[來源](research/README.md)；[Token 成本比較](validation/token-efficiency.md)。本地 GO：36 個格式、40 核心、15 路由、8 玩法、8 balance、9 JS/TS、Godot headless 10 cycles、4 獨立複驗。真實宿主或正式部署的 NOT RUN 不混為通過。Actual model tokens/model-quality comparison NOT MEASURED。
-後續：使用者先建立指定 Private GitHub repo 並授權連接器，才可核對最新分支與私有狀態、考慮匯入本機歷史並依原授權完成 GitHub 交付。不須重做此階段開發。若 GitHub release 工具仍不支援，等待可用授權；不可繞過。正式 v1.0.0 Release 尚未發布，本包為可獨立使用的本機 RC；不開往 v1.1。
+後續：來源已匯入；GitHub PR、merge、tag、release 需依實際記錄確認。若 release 工具不支援，不繞過；不重做本階段開發，不開往 v1.1。
