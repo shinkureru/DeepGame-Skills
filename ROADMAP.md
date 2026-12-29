@@ -6,5 +6,5 @@
 - Phase 4：交叉審查完成，初版 NO-GO/條件 GO，有可重現缺陷。
 - Phase 5：單輪界定修復，四組獨立複驗 GO（限本機可驗證範圍）。
 - Phase 6：A–G 本機合成、真實 Godot headless、CLI、安全測試 PASS／PARTIAL（實機環境缺失）。
-- Phase 7：本機 Release Candidate、ZIP/Git bundle、SHA256；遠端 Merge/Tag/Release/CΙ 執行 BLOCKED／NOT RUN。
+- Phase 7：本機 Release Candidate、ZIP/Git bundle、SHA256；遠端 Merge/Tag/Release/CI 執行 BLOCKED／NOT RUN。
 停止後只在明確新任務或遠端授權恢復時執行相應維護；不無限延伸。

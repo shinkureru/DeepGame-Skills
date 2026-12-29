@@ -3,7 +3,7 @@
 - 無技能庫：技能額外上下文 0 bytes，非「總 Token 為零」，沒有由技能庫提供的專案流程或 gate。
 - 全部 entrypoint：36 個 SKILL.md 共 80,250 bytes。若全部 references 一併讀取，再增加 44,668 bytes；原創腳本 4,183 bytes 可由工具按需執行，而非當作預載指令。
 - 按需：整份 catalog metadata 24,779 bytes（這是保守估計；真正宿主可能只載入 name/description/filter），加上選中 entrypoint，不含 references；references 僅實際流程要求時另讀。
- 
+
 | 相同情境 | 無庫額外 bytes | 全部 entrypoints bytes | 路由數 | 選中 entrypoints bytes | metadata + 選中 bytes |
 |---|---:|---:|---:|---:|---:|
 | Phaser enemy AI，3.90.0 | 0 | 80,250 | 4 | 8,140 | 32,919 |
