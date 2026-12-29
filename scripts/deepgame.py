@@ -183,8 +183,10 @@ def version_compatible(engine,version):
     if not re.fullmatch(r"\d+(?:\.\d+){0,3}(?:[-+][\w.-]+)?",v): return False
     return any(v.startswith(p) if p.endswith(".") else v==p or v.startswith(p+".") for p in VERSION_PREFIX[engine])
 
-def route(request, engine=None, engine_version=None, phase=None, platform=None, installed=None, conflict=()):
+def route(request, engine=None, engine_version=None, phase=None, platform=None, installed=None, conflict=(), unavailable_tool=(), language=None, genre=None, scope=None):
     rows=load_catalog(); text=normalized(request); warnings=[]; ids=[]; status="ok"
+    if unavailable_tool:
+        return {"status":"blocked","skills":[],"missing":[],"warnings":["Required tool unavailable: "+", ".join(unavailable_tool)+". Do not install automatically; use an explicit authorized alternative or mark NOT RUN."]}
     found,other=infer_engine(request)
     explicit=canonical_engine(engine) if engine else None
     if explicit and explicit not in ENGINE_IDS:
@@ -221,6 +223,11 @@ def route(request, engine=None, engine_version=None, phase=None, platform=None, 
         return {"status":"clarify","skills":[],"warnings":["No precise skill trigger; clarify goal without loading every skill."],"missing":[]}
     if engine and any(id not in ("game-engine-selector","game-concept-design","game-release-management") for id in ids):
         ids+=engine_ids
+    # Mobile context affects routing only for presentation/performance tasks.
+    if platform and normalized(platform) in ("ios","android","mobile","safari","iphone","ipad") and set(ids)&{"game-audio-system","game-rendering-feedback","game-animation-pipeline","game-performance-profiling"} and "game-mobile-optimization" in rows:
+        ids.append("game-mobile-optimization")
+    if scope and normalized(scope) in ("read-only","review","唯讀"):
+        warnings.append("Scope is read-only; route is advisory, do not modify files or deploy.")
     # Hard-coded essentials based on explicit task terms, not platform alone.
     needs_lifecycle=any(i in ids for i in ("game-enemy-ai","game-audio-system","game-animation-pipeline","game-rendering-feedback","game-mobile-optimization","game-networking","game-performance-profiling","game-3d-asset-pipeline"))
     need_test=any(i in ids for i in ("game-combat-system","game-balancing","game-enemy-ai","game-networking","game-save-system","game-procedural-generation"))
@@ -236,11 +243,13 @@ def route(request, engine=None, engine_version=None, phase=None, platform=None, 
         return {"status":"blocked","skills":result,"warnings":["Third-party conflicting skill(s): "+", ".join(clash)],"missing":[]}
     missing=[]
     if installed:
-        p=target_path(installed)
+        p=Path(installed).expanduser().absolute()
+        if ".." in p.parts: raise DGError("Path traversal refused")
+        no_symlink(p)
         for id in result:
             if not no_symlink(p/id/"SKILL.md").is_file(): missing.append(id)
         if missing: warnings.append("Some skills are not installed; review/install separately before using.")
-    return {"status":status,"skills":result,"warnings":warnings,"missing":missing,"engine":engine,"engineVersion":engine_version,"phase":phase,"platform":platform}
+    return {"status":status,"skills":result,"warnings":warnings,"missing":missing,"engine":engine,"engineVersion":engine_version,"phase":phase,"platform":platform,"language":language,"genre":genre,"scope":scope}
 
 def validate():
     rows=load_catalog()
@@ -412,7 +421,7 @@ def main(argv=None):
     for name in ("route","measure"):
         p=sub.add_parser(name);p.add_argument("--request",required=True);p.add_argument("--engine");p.add_argument("--engine-version")
         if name=="route":
-            p.add_argument("--phase");p.add_argument("--platform");p.add_argument("--installed");p.add_argument("--conflict",action="append",default=[])
+            p.add_argument("--phase");p.add_argument("--platform");p.add_argument("--installed");p.add_argument("--conflict",action="append",default=[]);p.add_argument("--unavailable-tool",action="append",default=[]);p.add_argument("--language");p.add_argument("--genre");p.add_argument("--scope")
     p=sub.add_parser("install");p.add_argument("--skill",action="append");p.add_argument("--engine-collection");p.add_argument("--workflow");p.add_argument("--target",required=True);p.add_argument("--version",required=True)
     m=p.add_mutually_exclusive_group();m.add_argument("--dry-run",action="store_true");m.add_argument("--apply",action="store_true")
     p=sub.add_parser("uninstall");p.add_argument("--skill",action="append",required=True);p.add_argument("--target",required=True)
@@ -422,7 +431,7 @@ def main(argv=None):
         if args.cmd=="validate": result=validate()
         elif args.cmd=="list":
             result={"version":VERSION,"skills":[r for r in load_catalog().values() if not args.category or r["category"]==args.category]}
-        elif args.cmd=="route": result=route(args.request,args.engine,args.engine_version,args.phase,args.platform,args.installed,args.conflict)
+        elif args.cmd=="route": result=route(args.request,args.engine,args.engine_version,args.phase,args.platform,args.installed,args.conflict,args.unavailable_tool,args.language,args.genre,args.scope)
         elif args.cmd=="measure": result=measure(args.request,args.engine,args.engine_version)
         elif args.cmd=="install": result=transact(target_path(args.target),candidates(args,load_catalog()),"install",args.version,not args.apply)
         else: result=transact(target_path(args.target),list(dict.fromkeys(args.skill)),"uninstall",VERSION,not args.apply)
