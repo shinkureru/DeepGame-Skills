@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "scope": "CLI route behavior before skill execution, not production host tests",
+  "cases": [
+    {
+      "id": "A_web_card_rpg",
+      "request": "React card combat 傷害計算 狀態管理 存檔 數值測試",
+      "args": [
+        "--engine-version",
+        "19.2.0",
+        "--phase",
+        "test",
+        "--platform",
+        "web"
+      ],
+      "status": "ok",
+      "must": [
+        "game-react-typescript",
+        "game-combat-system",
+        "game-architecture",
+        "game-save-system",
+        "game-system-testing"
+      ],
+      "mustNot": [
+        "game-unity",
+        "game-unreal",
+        "game-release-management",
+        "game-3d-asset-pipeline"
+      ],
+      "check": "合成卡牌戰鬥、負向規則、存檔 round trip、數值；完整 Vite/React 宿主另列"
+    },
+    {
+      "id": "B_phaser_action",
+      "request": "Phaser 敵人 AI 攻擊判定 精靈圖 相機 音訊 自動化遊玩",
+      "args": [
+        "--engine-version",
+        "3.90.0",
+        "--platform",
+        "web"
+      ],
+      "status": "ok",
+      "must": [
+        "game-phaser",
+        "game-enemy-ai",
+        "game-combat-system",
+        "game-sprite-pipeline",
+        "game-rendering-feedback",
+        "game-audio-system",
+        "game-automated-playtest",
+        "game-lifecycle",
+        "game-system-testing"
+      ],
+      "mustNot": [
+        "game-godot",
+        "game-unreal",
+        "game-release-management"
+      ],
+      "check": "合成敵人/AABB/位移；Phaser input、相機、音訊、實瀏覽器另列"
+    },
+    {
+      "id": "C_threejs_scene",
+      "request": "React Three Fiber 3D素材 場景切換 光影 資源釋放 效能分析",
+      "args": [
+        "--engine-version",
+        "0.181.0",
+        "--platform",
+        "web"
+      ],
+      "status": "ok",
+      "must": [
+        "game-threejs",
+        "game-3d-asset-pipeline",
+        "game-rendering-feedback",
+        "game-lifecycle",
+        "game-performance-profiling"
+      ],
+      "mustNot": [
+        "game-react-typescript",
+        "game-unreal",
+        "game-audio-system"
+      ],
+      "check": "合成資源所有權和釋放；GLTFLoader、WebGL/GPU frame capture 另列"
+    },
+    {
+      "id": "D_native_godot",
+      "request": "Godot 遊戲架構 生命週期 遊戲打包",
+      "args": [
+        "--engine-version",
+        "4.8.0",
+        "--platform",
+        "linux"
+      ],
+      "status": "ok",
+      "must": [
+        "game-godot",
+        "game-architecture",
+        "game-lifecycle",
+        "game-release-management"
+      ],
+      "mustNot": [
+        "game-phaser",
+        "game-unreal"
+      ],
+      "check": "實際 Godot headless scene stack；editor UI、export templates 與 packaged startup 另列"
+    },
+    {
+      "id": "E_mobile_audio",
+      "request": "React 手機效能 音訊開啟後 FPS下降 記憶體洩漏",
+      "args": [
+        "--engine-version",
+        "19.2.0",
+        "--platform",
+        "ios"
+      ],
+      "status": "ok",
+      "must": [
+        "game-react-typescript",
+        "game-performance-profiling",
+        "game-mobile-optimization",
+        "game-audio-system",
+        "game-lifecycle"
+      ],
+      "mustNot": [
+        "game-engine-selector",
+        "game-release-management"
+      ],
+      "check": "注入 synthetic counter leak 與收斂；iOS/Safari、真實 Web Audio/GPU/FPS 另列"
+    },
+    {
+      "id": "F_parallel",
+      "request": "多子代理 平行開發 交叉審查 獨立審查 交接文件 禁止部署",
+      "args": [],
+      "status": "ok",
+      "must": [
+        "game-agent-collaboration",
+        "game-independent-audit"
+      ],
+      "mustNot": [
+        "game-release-management",
+        "game-unity"
+      ],
+      "check": "以獨立 worktree、base/head、分工邊界、獨立審查與 merge receipt 驗證"
+    },
+    {
+      "id": "G_precise",
+      "request": "Phaser enemy AI",
+      "args": [
+        "--engine-version",
+        "3.90.0"
+      ],
+      "status": "ok",
+      "must": [
+        "game-phaser",
+        "game-enemy-ai",
+        "game-lifecycle",
+        "game-system-testing"
+      ],
+      "mustNot": [
+        "game-unreal",
+        "game-unity",
+        "game-threejs",
+        "game-release-management"
+      ]
+    },
+    {
+      "id": "G_incompatible_version",
+      "request": "Phaser 敵人 AI",
+      "args": [
+        "--engine-version",
+        "4.3.0"
+      ],
+      "status": "clarify",
+      "must": [
+        "game-engine-selector"
+      ],
+      "mustNot": [
+        "game-phaser"
+      ]
+    },
+    {
+      "id": "G_ambiguous_engine",
+      "request": "Add enemy AI in Phaser or Unity",
+      "args": [],
+      "status": "clarify",
+      "must": [
+        "game-engine-selector"
+      ],
+      "mustNot": [
+        "game-phaser",
+        "game-unity"
+      ]
+    },
+    {
+      "id": "G_comparison",
+      "request": "比較 Godot 和 Unity",
+      "args": [],
+      "status": "ok",
+      "must": [
+        "game-engine-selector"
+      ],
+      "mustNot": [
+        "game-unity",
+        "game-godot",
+        "game-release-management"
+      ]
+    },
+    {
+      "id": "G_no_task",
+      "request": "幫我看看",
+      "args": [],
+      "status": "clarify",
+      "must": [],
+      "mustNot": [
+        "game-engine-selector",
+        "game-system-testing",
+        "game-release-management"
+      ]
+    },
+    {
+      "id": "G_scope_change_no_deploy",
+      "request": "Phase 1: Godot 遊戲架構 遊戲打包 禁止部署",
+      "args": [
+        "--engine-version",
+        "4.8.0"
+      ],
+      "status": "ok",
+      "must": [
+        "game-godot",
+        "game-architecture"
+      ],
+      "mustNot": [
+        "game-release-management"
+      ]
+    },
+    {
+      "id": "G_missing_install",
+      "request": "Godot 場景切換",
+      "args": [
+        "--engine-version",
+        "4.8.0",
+        "--installed",
+        "{missing_installs}"
+      ],
+      "status": "ok",
+      "must": [
+        "game-godot",
+        "game-lifecycle"
+      ],
+      "mustNot": [],
+      "missing": [
+        "game-godot",
+        "game-lifecycle"
+      ]
+    },
+    {
+      "id": "G_third_party_conflict",
+      "request": "Phaser enemy AI",
+      "args": [
+        "--engine-version",
+        "3.90.0",
+        "--conflict",
+        "game-enemy-ai"
+      ],
+      "status": "blocked",
+      "must": [
+        "game-enemy-ai"
+      ],
+      "mustNot": [
+        "game-unity"
+      ]
+    },
+    {
+      "id": "G_known_other_engine_no_wrong_adapter",
+      "request": "Roblox 敵人 AI",
+      "args": [],
+      "status": "clarify",
+      "must": [
+        "game-engine-selector"
+      ],
+      "mustNot": [
+        "game-phaser",
+        "game-unity",
+        "game-godot"
+      ]
+    }
+  ]
+}

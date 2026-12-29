@@ -1,0 +1,232 @@
+[
+  {
+    "id": "game-engine-selector",
+    "category": "planning",
+    "engines": [],
+    "triggers": [
+      "choose engine",
+      "engine selection",
+      "compare engines",
+      "choose framework",
+      "engine migration"
+    ],
+    "excludes": [
+      "already selected engine",
+      "version upgrade only"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "game-architecture",
+    "category": "architecture",
+    "engines": [],
+    "triggers": [
+      "game architecture",
+      "system boundaries",
+      "state machine",
+      "data-driven",
+      "ecs design",
+      "game state",
+      "event system",
+      "resource ownership",
+      "data driven",
+      "card state management"
+    ],
+    "excludes": [
+      "purely visual change"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "game-lifecycle",
+    "category": "architecture",
+    "engines": [],
+    "triggers": [
+      "game loop",
+      "fixed timestep",
+      "scene lifecycle",
+      "pause resume",
+      "asset cleanup",
+      "resource disposal",
+      "listener leak",
+      "double update"
+    ],
+    "excludes": [
+      "static design only"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "game-save-system",
+    "category": "architecture",
+    "engines": [],
+    "triggers": [
+      "save game",
+      "save system",
+      "save migration",
+      "checkpoint",
+      "corrupt save",
+      "save version",
+      "game save"
+    ],
+    "excludes": [
+      "account login",
+      "cloud storage setup"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "game-networking",
+    "category": "architecture",
+    "engines": [],
+    "triggers": [
+      "multiplayer",
+      "replication",
+      "network synchronization",
+      "authority",
+      "reconciliation",
+      "network latency"
+    ],
+    "excludes": [
+      "single-player only",
+      "cloud account setup"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "game-react-typescript",
+    "category": "engines",
+    "engines": [
+      "react-typescript"
+    ],
+    "triggers": [
+      "react game",
+      "vite game",
+      "typescript game",
+      "react render",
+      "react card rpg"
+    ],
+    "excludes": [
+      "backend only"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "game-phaser",
+    "category": "engines",
+    "engines": [
+      "phaser"
+    ],
+    "triggers": [
+      "phaser scene",
+      "phaser physics",
+      "phaser sprite",
+      "arcade physics",
+      "matter physics",
+      "phaser enemy",
+      "phaser"
+    ],
+    "excludes": [],
+    "dependencies": [
+      "game-lifecycle"
+    ]
+  },
+  {
+    "id": "game-pixijs",
+    "category": "engines",
+    "engines": [
+      "pixijs"
+    ],
+    "triggers": [
+      "pixijs",
+      "pixi ticker",
+      "pixi assets",
+      "pixi rendering"
+    ],
+    "excludes": [],
+    "dependencies": []
+  },
+  {
+    "id": "game-threejs",
+    "category": "engines",
+    "engines": [
+      "threejs"
+    ],
+    "triggers": [
+      "three.js",
+      "threejs",
+      "react three fiber",
+      "r3f",
+      "three renderer",
+      "three gltf"
+    ],
+    "excludes": [],
+    "dependencies": [
+      "game-lifecycle"
+    ]
+  },
+  {
+    "id": "game-godot",
+    "category": "engines",
+    "engines": [
+      "godot"
+    ],
+    "triggers": [
+      "godot",
+      "gdscript",
+      "godot scene",
+      "godot physics",
+      "godot export"
+    ],
+    "excludes": [],
+    "dependencies": []
+  },
+  {
+    "id": "game-unity",
+    "category": "engines",
+    "engines": [
+      "unity"
+    ],
+    "triggers": [
+      "unity",
+      "monobehaviour",
+      "scriptableobject",
+      "unity physics",
+      "unity build"
+    ],
+    "excludes": [],
+    "dependencies": []
+  },
+  {
+    "id": "game-unreal",
+    "category": "engines",
+    "engines": [
+      "unreal"
+    ],
+    "triggers": [
+      "unreal engine",
+      "unreal",
+      "unreal actor",
+      "blueprint gameplay",
+      "unreal replication",
+      "unreal map"
+    ],
+    "excludes": [],
+    "dependencies": []
+  },
+  {
+    "id": "game-bevy",
+    "category": "engines",
+    "engines": [
+      "bevy"
+    ],
+    "triggers": [
+      "bevy",
+      "bevy ecs",
+      "bevy schedule",
+      "bevy fixedupdate"
+    ],
+    "excludes": [],
+    "dependencies": []
+  }
+]

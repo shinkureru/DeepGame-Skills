@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "skillFields": ["id","category","engines","triggers","excludes","dependencies"],
+  "supportedEngines": ["react-typescript","phaser","pixijs","threejs","godot","unity","unreal","bevy"],
+  "alias": {"react":"react-typescript","r3f":"threejs","react three fiber":"threejs","three.js":"threejs","pixi.js":"pixijs","ue":"unreal","unreal engine":"unreal"},
+  "maxSkillBytes": 12288,
+  "maxSkillLines": 200,
+  "scope": "Docs, deterministic routing, safe local installation; no remote activation."
+}
