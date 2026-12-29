@@ -34,6 +34,13 @@ class RouterPatch(unittest.TestCase):
         result = self.cli("route", "--request", "fix mobile audio performance", "--platform", "ios")
         self.assertCountEqual(result["skills"], ["game-" + s for s in AUDIO])
 
+    def test_iphone_report_without_metadata(self):
+        result = self.cli("route", "--request", "我的 iPhone 一開音樂就很卡，關掉就超順。")
+        self.assertEqual(result["status"], "ok")
+        self.assertCountEqual(result["skills"], ["game-" + s for s in AUDIO])
+        self.assertFalse(result["warnings"])
+        self.assertIsNone(result["engine"])
+
     def test_zh_requests(self):
         # Each case checks the entire selection, including unwanted extra skills.
         for request, expected, params in [

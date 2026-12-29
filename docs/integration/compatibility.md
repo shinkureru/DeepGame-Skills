@@ -4,7 +4,7 @@
 
 | 工具／表面 | 支援分類 | 專案級位置及啟用方式 | 本庫驗證 |
 |---|---|---|---|
-| Codex CLI／IDE | Native Support | [`.agents/skills/<id>/SKILL.md`](https://learn.chatgpt.com/docs/build-skills)，由工作目錄沿 repo 根查閱；必要時顯式 `$game-skill-router` | 版本探測只確認本機 CLI 為 0.172.0-alpha.2；代理真正載入和執行 NOT RUN |
+| Codex CLI／IDE | Native Support | [`.agents/skills/<id>/SKILL.md`](https://learn.chatgpt.com/docs/build-skills)，由工作目錄沿 repo 根查閱；必要時顯式 `$game-skill-router` | Linux CLI 0.172.0-alpha.2 的 skills/list 辨識 36/36，模型執行 NOT RUN。[驗證範圍](../../reports/validation/router-1.0.1.md) |
 | ChatGPT 桌面／Web／手機的 skills | Native Support 或 Adapter Required（依表面） | [桌面 standalone；Web/手機以 plugin 分發](https://learn.chatgpt.com/docs/build-skills)；本 ZIP 不是已發布 plugin | NOT RUN；無 plugin 安裝或任何平台權限變更 |
 | Claude Code | Native Support | [`.claude/skills/<id>/SKILL.md`](https://code.claude.com/docs/en/skills)，顯式 `/game-skill-router`；cloud、monorepo、worktree 注意作用域 | NOT RUN；不要求 hooks、fork、動態命令 |
 | GitHub Copilot CLI／cloud／IDE | Native Support（各 surface 版本、政策有差） | [`.github/skills`、`.claude/skills` 或 `.agents/skills`](https://docs.github.com/en/copilot/concepts/customizations/agent-skills)；[CLI 支援 reload](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) | NOT RUN；不把本機技能宣稱可由雲端自動讀取 |
