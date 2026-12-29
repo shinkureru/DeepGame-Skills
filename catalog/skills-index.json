@@ -1,0 +1,774 @@
+{
+  "version": "1.0.0",
+  "skills": [
+    {
+      "id": "game-3d-asset-pipeline",
+      "category": "presentation",
+      "engines": [],
+      "triggers": [
+        "3d asset",
+        "gltf",
+        "glb",
+        "fbx",
+        "blender export",
+        "mesh lod",
+        "pbr import",
+        "model cleanup"
+      ],
+      "excludes": [
+        "2d sprites only",
+        "skin color ui",
+        "camera only"
+      ],
+      "dependencies": [],
+      "description": "Prepare, import, optimize, and verify 3D game assets from Blender or another authoring tool. Use for glTF, GLB, FBX, PBR maps, mesh LOD, rigged model delivery, import correctness, and resource disposal.",
+      "path": "skills/game-3d-asset-pipeline/SKILL.md"
+    },
+    {
+      "id": "game-agent-collaboration",
+      "category": "collaboration",
+      "engines": [],
+      "triggers": [
+        "parallel agents",
+        "multi agent",
+        "git worktree",
+        "project handoff",
+        "token efficient",
+        "agent division",
+        "context comparison"
+      ],
+      "excludes": [
+        "single file edit only"
+      ],
+      "dependencies": [],
+      "description": "Divide parallel game development work among authorized agents with Git branches or worktrees, bounded context, reviewable commits, and durable handoffs. Use for multi-agent changes and token-efficient ownership; not for unauthorized deployment or publishing.",
+      "path": "skills/game-agent-collaboration/SKILL.md"
+    },
+    {
+      "id": "game-animation-pipeline",
+      "category": "presentation",
+      "engines": [],
+      "triggers": [
+        "animation state",
+        "animation blend",
+        "animation cancel",
+        "animation retarget",
+        "root motion",
+        "skeletal animation",
+        "ik rig",
+        "animation event"
+      ],
+      "excludes": [
+        "ui transition only",
+        "sound cue only",
+        "cinematic editing only"
+      ],
+      "dependencies": [],
+      "description": "Implement and verify game animation states, blend transitions, frame events, cancel windows, root motion, retargeting, or IK. Use when animation playback, pose, timing, or rig import affects gameplay or presentation.",
+      "path": "skills/game-animation-pipeline/SKILL.md"
+    },
+    {
+      "id": "game-architecture",
+      "category": "architecture",
+      "engines": [],
+      "triggers": [
+        "game architecture",
+        "system boundaries",
+        "state machine",
+        "data-driven",
+        "ecs design",
+        "game state",
+        "event system",
+        "resource ownership"
+      ],
+      "excludes": [
+        "purely visual change"
+      ],
+      "dependencies": [],
+      "description": "Design or refactor game system boundaries, authoritative state, state machines, commands, events, data-driven rules, and optional ECS.",
+      "path": "skills/game-architecture/SKILL.md"
+    },
+    {
+      "id": "game-asset-pipeline",
+      "category": "presentation",
+      "engines": [],
+      "triggers": [
+        "art direction",
+        "asset provenance",
+        "asset license",
+        "ai asset pipeline",
+        "asset handoff",
+        "asset attribution"
+      ],
+      "excludes": [
+        "gameplay rules",
+        "engine selector",
+        "store release"
+      ],
+      "dependencies": [],
+      "description": "Plan and validate game art and asset delivery from authored, licensed, or AI-assisted sources. Use for art direction, provenance, asset approval, import handoff, and release attribution; not for engine-specific rendering.",
+      "path": "skills/game-asset-pipeline/SKILL.md"
+    },
+    {
+      "id": "game-audio-system",
+      "category": "presentation",
+      "engines": [],
+      "triggers": [
+        "game audio",
+        "sound effects",
+        "spatial audio",
+        "web audio",
+        "audiocontext",
+        "audio mixer",
+        "music loop",
+        "audio unlock",
+        "audio lifecycle"
+      ],
+      "excludes": [
+        "voice cloning",
+        "transcribe licensed music",
+        "image only"
+      ],
+      "dependencies": [],
+      "description": "Design, integrate, and profile game audio: sound effects, licensed or original music, mixing, spatial cues, Web Audio unlock, audio context lifetime, mobile interruption, and cleanup.",
+      "path": "skills/game-audio-system/SKILL.md"
+    },
+    {
+      "id": "game-automated-playtest",
+      "category": "qa",
+      "engines": [],
+      "triggers": [
+        "automated playtest",
+        "visual regression",
+        "browser playtest",
+        "canvas verification",
+        "e2e test",
+        "screen diff",
+        "playwright"
+      ],
+      "excludes": [
+        "unit test only",
+        "physical device certification"
+      ],
+      "dependencies": [],
+      "description": "Exercise game input, scenes, canvas and WebGL startup, and visual regression in a real test browser or engine harness. Use for repeatable player-path verification, screenshots, and trace evidence; not for balancing or physical-device certification.",
+      "path": "skills/game-automated-playtest/SKILL.md"
+    },
+    {
+      "id": "game-balancing",
+      "category": "gameplay",
+      "engines": [],
+      "triggers": [
+        "balance",
+        "balancing",
+        "game economy",
+        "drop rate",
+        "progression curve",
+        "resources and sinks",
+        "difficulty tuning",
+        "win rate",
+        "monte carlo"
+      ],
+      "excludes": [
+        "audio balance",
+        "white balance",
+        "financial advice",
+        "load balancing"
+      ],
+      "dependencies": [],
+      "description": "Measure and tune game balance, economy, drop rates, progression curves, difficulty, and resource sources or sinks using reproducible simulations. Not a combat engine or financial model.",
+      "path": "skills/game-balancing/SKILL.md"
+    },
+    {
+      "id": "game-bevy",
+      "category": "engines",
+      "engines": [
+        "bevy"
+      ],
+      "triggers": [
+        "bevy",
+        "bevy ecs",
+        "bevy schedule",
+        "bevy fixedupdate"
+      ],
+      "excludes": [],
+      "dependencies": [],
+      "description": "Implement or troubleshoot Bevy schedules, ECS ownership, fixed update, state transitions, and asset lifecycle in Rust games.",
+      "path": "skills/game-bevy/SKILL.md"
+    },
+    {
+      "id": "game-combat-system",
+      "category": "gameplay",
+      "engines": [],
+      "triggers": [
+        "combat system",
+        "attack hit detection",
+        "hit detection",
+        "ability cooldown",
+        "skill system",
+        "buff",
+        "debuff",
+        "status effect",
+        "damage calculation",
+        "card battle",
+        "turn based combat",
+        "real time combat",
+        "card effects"
+      ],
+      "excludes": [
+        "visual effect only",
+        "damage balance report",
+        "real-world tactics"
+      ],
+      "dependencies": [],
+      "description": "Implement or debug fictional game combat, damage resolution, ability cooldowns, buffs, card effects, hit detection, and turn or tick ordering. Not real-world tactics or numerical balance evaluation.",
+      "path": "skills/game-combat-system/SKILL.md"
+    },
+    {
+      "id": "game-concept-design",
+      "category": "design",
+      "engines": [],
+      "triggers": [
+        "game concept",
+        "game design document",
+        "gdd",
+        "core loop",
+        "meta loop",
+        "vertical slice",
+        "prototype scope",
+        "player promise",
+        "playtest plan"
+      ],
+      "excludes": [
+        "physics update loop",
+        "engine selection",
+        "render loop"
+      ],
+      "dependencies": [],
+      "description": "Plan a game concept, player promise, GDD, core loop, meta loop, or vertical slice with falsifiable playtest criteria. Not an engine selector or permission to implement the game.",
+      "path": "skills/game-concept-design/SKILL.md"
+    },
+    {
+      "id": "game-enemy-ai",
+      "category": "gameplay",
+      "engines": [],
+      "triggers": [
+        "enemy ai",
+        "npc behavior",
+        "behavior tree",
+        "behaviour tree",
+        "utility ai",
+        "goap",
+        "pathfinding",
+        "navmesh",
+        "navigation agent",
+        "npc perception"
+      ],
+      "excludes": [
+        "real-world surveillance",
+        "assistant model selection"
+      ],
+      "dependencies": [],
+      "description": "Build or debug fictional NPC behavior, enemy AI, perception, behavior trees, utility scores, GOAP, pathfinding, navigation, and readable encounter pacing. Not real-world surveillance or offensive automation.",
+      "path": "skills/game-enemy-ai/SKILL.md"
+    },
+    {
+      "id": "game-engine-selector",
+      "category": "planning",
+      "engines": [],
+      "triggers": [
+        "choose engine",
+        "engine selection",
+        "compare engines",
+        "choose framework",
+        "engine migration"
+      ],
+      "excludes": [
+        "already selected engine",
+        "version upgrade only"
+      ],
+      "dependencies": [],
+      "description": "Choose or compare game engines and frameworks for a new project or a requested migration using platform, tooling, licensing, and prototype evidence.",
+      "path": "skills/game-engine-selector/SKILL.md"
+    },
+    {
+      "id": "game-godot",
+      "category": "engines",
+      "engines": [
+        "godot"
+      ],
+      "triggers": [
+        "godot",
+        "gdscript",
+        "godot scene",
+        "godot physics",
+        "godot export"
+      ],
+      "excludes": [],
+      "dependencies": [],
+      "description": "Implement or debug Godot 4 scenes, nodes, signals, input and physics callbacks, scene lifetimes, and export readiness.",
+      "path": "skills/game-godot/SKILL.md"
+    },
+    {
+      "id": "game-independent-audit",
+      "category": "qa",
+      "engines": [],
+      "triggers": [
+        "independent audit",
+        "cross review",
+        "review candidate",
+        "scope audit",
+        "supply chain review",
+        "code review"
+      ],
+      "excludes": [
+        "self approval"
+      ],
+      "dependencies": [],
+      "description": "Independently review game changes and skills for scope, behavioral integrity, lifecycle, provenance, and security before integration. Use for code or package acceptance, not self-approval or intrusive security testing.",
+      "path": "skills/game-independent-audit/SKILL.md"
+    },
+    {
+      "id": "game-inventory",
+      "category": "gameplay",
+      "engines": [],
+      "triggers": [
+        "inventory",
+        "equipment",
+        "equipment slots",
+        "crafting",
+        "item stacking",
+        "loot ownership",
+        "item transaction",
+        "loot pickup"
+      ],
+      "excludes": [
+        "drop rate analysis",
+        "inventory ui styling",
+        "save migration"
+      ],
+      "dependencies": [],
+      "description": "Implement or repair game inventory, stacking, equipment, crafting, item generation, loot ownership, or atomic item transactions. Not UI styling or drop-rate balance analysis.",
+      "path": "skills/game-inventory/SKILL.md"
+    },
+    {
+      "id": "game-level-design",
+      "category": "design",
+      "engines": [],
+      "triggers": [
+        "level design",
+        "world design",
+        "greybox",
+        "graybox",
+        "level pacing",
+        "checkpoint placement",
+        "game onboarding",
+        "tutorial flow",
+        "accessible challenge"
+      ],
+      "excludes": [
+        "map generator",
+        "navigation agent",
+        "environment art"
+      ],
+      "dependencies": [],
+      "description": "Design, greybox, or validate game levels, onboarding, checkpoint placement, navigation flow, encounter pacing, and accessible challenge. Not a procedural generator or art pipeline.",
+      "path": "skills/game-level-design/SKILL.md"
+    },
+    {
+      "id": "game-lifecycle",
+      "category": "architecture",
+      "engines": [],
+      "triggers": [
+        "game loop",
+        "fixed timestep",
+        "scene lifecycle",
+        "pause resume",
+        "asset cleanup",
+        "resource disposal",
+        "listener leak",
+        "double update"
+      ],
+      "excludes": [
+        "static design only"
+      ],
+      "dependencies": [],
+      "description": "Fix or design game loops, fixed and variable timestep, scene lifecycle, pause and resume, and resource ownership and cleanup.",
+      "path": "skills/game-lifecycle/SKILL.md"
+    },
+    {
+      "id": "game-mobile-optimization",
+      "category": "presentation",
+      "engines": [],
+      "triggers": [
+        "mobile stutter",
+        "mobile optimization",
+        "ios safari performance",
+        "audio fps",
+        "frame drops",
+        "gpu resource leak",
+        "mobile render leak",
+        "high dpr",
+        "audio stutter"
+      ],
+      "excludes": [
+        "desktop packaging",
+        "layout only",
+        "unprofiled marketing"
+      ],
+      "dependencies": [],
+      "description": "Diagnose mobile game presentation performance, including audio-on stutter, duplicate AudioContexts, render or animation leaks, iOS Safari interruptions, high DPR, and GPU resource growth. Use for controlled device profiling and regression evidence.",
+      "path": "skills/game-mobile-optimization/SKILL.md"
+    },
+    {
+      "id": "game-networking",
+      "category": "architecture",
+      "engines": [],
+      "triggers": [
+        "multiplayer",
+        "replication",
+        "network synchronization",
+        "authority",
+        "reconciliation",
+        "network latency"
+      ],
+      "excludes": [
+        "single-player only",
+        "cloud account setup"
+      ],
+      "dependencies": [],
+      "description": "Design or test multiplayer game authority, replication, input sequencing, client reconciliation, and latency handling.",
+      "path": "skills/game-networking/SKILL.md"
+    },
+    {
+      "id": "game-performance-profiling",
+      "category": "performance",
+      "engines": [],
+      "triggers": [
+        "performance profiling",
+        "fps drop",
+        "frame time",
+        "memory leak",
+        "audio stutter",
+        "gpu profiling",
+        "loading bottleneck",
+        "slow mobile game"
+      ],
+      "excludes": [
+        "concept only"
+      ],
+      "dependencies": [],
+      "description": "Isolate game frame-time, memory leaks, rendering, input, loading, or audio performance regressions with reproducible traces and controlled experiments. Use when FPS drops, stutter, or repeated scene transitions are reported; not to guess optimizations.",
+      "path": "skills/game-performance-profiling/SKILL.md"
+    },
+    {
+      "id": "game-phaser",
+      "category": "engines",
+      "engines": [
+        "phaser"
+      ],
+      "triggers": [
+        "phaser scene",
+        "phaser physics",
+        "phaser sprite",
+        "arcade physics",
+        "matter physics",
+        "phaser enemy",
+        "phaser"
+      ],
+      "excludes": [],
+      "dependencies": [
+        "game-lifecycle"
+      ],
+      "description": "Implement or troubleshoot Phaser scenes, Arcade or Matter physics, sprite updates, input, and teardown in an existing Phaser project.",
+      "path": "skills/game-phaser/SKILL.md"
+    },
+    {
+      "id": "game-pixijs",
+      "category": "engines",
+      "engines": [
+        "pixijs"
+      ],
+      "triggers": [
+        "pixijs",
+        "pixi ticker",
+        "pixi assets",
+        "pixi rendering"
+      ],
+      "excludes": [],
+      "dependencies": [],
+      "description": "Implement or debug PixiJS applications, scene containers, assets, tickers, and graphics resource lifecycle in web games.",
+      "path": "skills/game-pixijs/SKILL.md"
+    },
+    {
+      "id": "game-procedural-generation",
+      "category": "gameplay",
+      "engines": [],
+      "triggers": [
+        "procedural generation",
+        "pcg",
+        "seeded dungeon",
+        "seeded map",
+        "random seed",
+        "dungeon generator",
+        "map generator",
+        "loot generation"
+      ],
+      "excludes": [
+        "cryptography",
+        "hand authored greybox"
+      ],
+      "dependencies": [],
+      "description": "Generate replayable fictional dungeons, terrain, levels, loot or runs with seeded procedural generation, invariants, and bounded fallback. Not hand-authored level design or cryptography.",
+      "path": "skills/game-procedural-generation/SKILL.md"
+    },
+    {
+      "id": "game-quest-system",
+      "category": "gameplay",
+      "engines": [],
+      "triggers": [
+        "quest system",
+        "quest",
+        "branching dialogue",
+        "dialogue system",
+        "npc memory",
+        "world time",
+        "world events",
+        "narrative state",
+        "visual novel branches"
+      ],
+      "excludes": [
+        "network event system",
+        "save format migration",
+        "game announcer audio"
+      ],
+      "dependencies": [],
+      "description": "Design or implement fictional quests, branching dialogue, objectives, world time and events, persistent NPC memory, and replayable narrative state. Not a save engine or localization pipeline.",
+      "path": "skills/game-quest-system/SKILL.md"
+    },
+    {
+      "id": "game-react-typescript",
+      "category": "engines",
+      "engines": [
+        "react-typescript"
+      ],
+      "triggers": [
+        "react game",
+        "vite game",
+        "typescript game",
+        "react render",
+        "react card rpg"
+      ],
+      "excludes": [
+        "backend only"
+      ],
+      "dependencies": [],
+      "description": "Implement or debug a React, Vite, and TypeScript game shell with deterministic game rules, input, render projections, and lifecycle-safe effects.",
+      "path": "skills/game-react-typescript/SKILL.md"
+    },
+    {
+      "id": "game-release-management",
+      "category": "release",
+      "engines": [],
+      "triggers": [
+        "release management",
+        "package game",
+        "build release",
+        "build export",
+        "release candidate",
+        "web deployment",
+        "store publishing",
+        "rollback build"
+      ],
+      "excludes": [
+        "concept only"
+      ],
+      "dependencies": [],
+      "description": "Prepare, validate, package, and document a game release candidate for web, desktop, or mobile with reproducible artifacts, rollout gates, and rollback checks. Use when building or packaging a release; no publishing without explicit authorization.",
+      "path": "skills/game-release-management/SKILL.md"
+    },
+    {
+      "id": "game-rendering-feedback",
+      "category": "presentation",
+      "engines": [],
+      "triggers": [
+        "shader",
+        "vfx",
+        "hit stop",
+        "screen shake",
+        "game feel",
+        "game camera",
+        "post processing",
+        "particle feedback"
+      ],
+      "excludes": [
+        "damage balance only",
+        "css only",
+        "audio only"
+      ],
+      "dependencies": [],
+      "description": "Design and validate rendering feedback for games: shader and lighting changes, VFX, camera, hit stop, screen shake, and game feel. Use for clear cues and measured presentation budgets without moving gameplay authority into graphics.",
+      "path": "skills/game-rendering-feedback/SKILL.md"
+    },
+    {
+      "id": "game-save-system",
+      "category": "architecture",
+      "engines": [],
+      "triggers": [
+        "save game",
+        "save system",
+        "save migration",
+        "checkpoint",
+        "corrupt save",
+        "save version",
+        "game save"
+      ],
+      "excludes": [
+        "account login",
+        "cloud storage setup"
+      ],
+      "dependencies": [],
+      "description": "Implement or review game saves, save schemas, checkpoint ownership, version migrations, corrupt-save recovery, and atomic persistence.",
+      "path": "skills/game-save-system/SKILL.md"
+    },
+    {
+      "id": "game-skill-router",
+      "category": "routing",
+      "engines": [],
+      "triggers": [
+        "skill routing",
+        "skill router",
+        "技能路由"
+      ],
+      "excludes": [],
+      "dependencies": [],
+      "description": "Choose the smallest relevant DeepGame game-development skills for an explicit task, engine, version, platform and risk. Use at the start of game development work or when scope changes; do not install or execute external skills automatically.",
+      "path": "skills/game-skill-router/SKILL.md"
+    },
+    {
+      "id": "game-sprite-pipeline",
+      "category": "presentation",
+      "engines": [],
+      "triggers": [
+        "sprite sheet",
+        "spritesheet",
+        "texture atlas",
+        "pixel art",
+        "directional sprite",
+        "sprite pipeline",
+        "2.5d sprite"
+      ],
+      "excludes": [
+        "skeletal animation",
+        "ui icon only",
+        "3d model only"
+      ],
+      "dependencies": [],
+      "description": "Build and validate 2D sprites, pixel art, directional sprite sheets, trimmed texture atlases, and 2.5D sprite exports. Use for frame metadata, pivot alignment, animation tags, atlas import, and visual checks.",
+      "path": "skills/game-sprite-pipeline/SKILL.md"
+    },
+    {
+      "id": "game-system-testing",
+      "category": "qa",
+      "engines": [],
+      "triggers": [
+        "game system testing",
+        "gameplay regression",
+        "deterministic test",
+        "seed regression",
+        "save migration test",
+        "multiplayer sync test",
+        "unit test",
+        "numeric simulation"
+      ],
+      "excludes": [
+        "visual regression only",
+        "device certification only"
+      ],
+      "dependencies": [],
+      "description": "Verify gameplay rules, deterministic seeds, game states, persistence, and multiplayer synchronization with focused unit, simulation, and integration tests. Use to test game mechanics or reproduce gameplay regressions; not for visual or device acceptance.",
+      "path": "skills/game-system-testing/SKILL.md"
+    },
+    {
+      "id": "game-threejs",
+      "category": "engines",
+      "engines": [
+        "threejs"
+      ],
+      "triggers": [
+        "three.js",
+        "threejs",
+        "react three fiber",
+        "r3f",
+        "three renderer",
+        "three gltf"
+      ],
+      "excludes": [],
+      "dependencies": [
+        "game-lifecycle"
+      ],
+      "description": "Develop or troubleshoot Three.js or React Three Fiber scenes, glTF loading, rendering loops, and GPU resource disposal.",
+      "path": "skills/game-threejs/SKILL.md"
+    },
+    {
+      "id": "game-ui-ux",
+      "category": "presentation",
+      "engines": [],
+      "triggers": [
+        "game hud",
+        "game menu",
+        "touch controls",
+        "ui ux",
+        "game ui",
+        "game accessibility",
+        "controller focus",
+        "responsive hud"
+      ],
+      "excludes": [
+        "website only",
+        "combat balancing",
+        "shader authoring"
+      ],
+      "dependencies": [],
+      "description": "Design and test in-game HUDs, menus, settings, UI motion, responsive layouts, touch interaction, keyboard and controller focus, and accessible multimodal cues.",
+      "path": "skills/game-ui-ux/SKILL.md"
+    },
+    {
+      "id": "game-unity",
+      "category": "engines",
+      "engines": [
+        "unity"
+      ],
+      "triggers": [
+        "unity",
+        "monobehaviour",
+        "scriptableobject",
+        "unity physics",
+        "unity build"
+      ],
+      "excludes": [],
+      "dependencies": [],
+      "description": "Implement or troubleshoot Unity 6 scenes, MonoBehaviour and physics lifecycles, ScriptableObject data, and editor or player validation.",
+      "path": "skills/game-unity/SKILL.md"
+    },
+    {
+      "id": "game-unreal",
+      "category": "engines",
+      "engines": [
+        "unreal"
+      ],
+      "triggers": [
+        "unreal engine",
+        "unreal",
+        "unreal actor",
+        "blueprint gameplay",
+        "unreal replication",
+        "unreal map"
+      ],
+      "excludes": [],
+      "dependencies": [],
+      "description": "Implement or review Unreal Engine 5 gameplay framework, actors and components, map lifecycle, replication, and editor or packaged checks.",
+      "path": "skills/game-unreal/SKILL.md"
+    }
+  ]
+}
