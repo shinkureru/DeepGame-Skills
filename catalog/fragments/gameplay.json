@@ -1,0 +1,180 @@
+[
+  {
+    "id": "game-concept-design",
+    "category": "design",
+    "engines": [],
+    "triggers": [
+      "game concept",
+      "game design document",
+      "gdd",
+      "core loop",
+      "meta loop",
+      "vertical slice",
+      "prototype scope",
+      "player promise",
+      "playtest plan"
+    ],
+    "excludes": [
+      "physics update loop",
+      "engine selection",
+      "render loop"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "game-level-design",
+    "category": "design",
+    "engines": [],
+    "triggers": [
+      "level design",
+      "world design",
+      "greybox",
+      "graybox",
+      "level pacing",
+      "checkpoint placement",
+      "game onboarding",
+      "tutorial flow",
+      "accessible challenge"
+    ],
+    "excludes": [
+      "map generator",
+      "navigation agent",
+      "environment art"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "game-combat-system",
+    "category": "gameplay",
+    "engines": [],
+    "triggers": [
+      "combat system",
+      "attack hit detection",
+      "hit detection",
+      "ability cooldown",
+      "skill system",
+      "buff",
+      "debuff",
+      "status effect",
+      "damage calculation",
+      "card battle",
+      "turn based combat",
+      "real time combat",
+      "card effects"
+    ],
+    "excludes": [
+      "visual effect only",
+      "damage balance report",
+      "real-world tactics"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "game-inventory",
+    "category": "gameplay",
+    "engines": [],
+    "triggers": [
+      "inventory",
+      "equipment",
+      "equipment slots",
+      "crafting",
+      "item stacking",
+      "loot ownership",
+      "item transaction",
+      "loot pickup"
+    ],
+    "excludes": [
+      "drop rate analysis",
+      "inventory ui styling",
+      "save migration"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "game-balancing",
+    "category": "gameplay",
+    "engines": [],
+    "triggers": [
+      "balance",
+      "balancing",
+      "game economy",
+      "drop rate",
+      "progression curve",
+      "resources and sinks",
+      "difficulty tuning",
+      "win rate",
+      "monte carlo"
+    ],
+    "excludes": [
+      "audio balance",
+      "white balance",
+      "financial advice",
+      "load balancing"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "game-procedural-generation",
+    "category": "gameplay",
+    "engines": [],
+    "triggers": [
+      "procedural generation",
+      "pcg",
+      "seeded dungeon",
+      "seeded map",
+      "random seed",
+      "dungeon generator",
+      "map generator",
+      "loot generation"
+    ],
+    "excludes": [
+      "cryptography",
+      "hand authored greybox"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "game-enemy-ai",
+    "category": "gameplay",
+    "engines": [],
+    "triggers": [
+      "enemy ai",
+      "npc behavior",
+      "behavior tree",
+      "behaviour tree",
+      "utility ai",
+      "goap",
+      "pathfinding",
+      "navmesh",
+      "navigation agent",
+      "npc perception"
+    ],
+    "excludes": [
+      "real-world surveillance",
+      "assistant model selection"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "game-quest-system",
+    "category": "gameplay",
+    "engines": [],
+    "triggers": [
+      "quest system",
+      "quest",
+      "branching dialogue",
+      "dialogue system",
+      "npc memory",
+      "world time",
+      "world events",
+      "narrative state",
+      "visual novel branches"
+    ],
+    "excludes": [
+      "network event system",
+      "save format migration",
+      "game announcer audio"
+    ],
+    "dependencies": []
+  }
+]
