@@ -8,3 +8,4 @@
 - ADR-007：採小型可重複模型，不為驗收另外製作四款遊戲；實際 Godot headless 只證明指定節點進出，React/Vite/Phaser/ThreeJS 工作流程仍 NOT RUN。
 - ADR-008：流水線 action pin、read-only permissions、workflow_dispatch 選擇性執行；未對雲端 CI 宣稱 PASS。未知遠端權限停止，不繞過。
 - ADR-009：路由保守處理 CJK 相鄰 engine 名、特定 adapter 觸發、版本字串、明確否定、比較 selector 的衝突/缺失 gate、必要工具不可用及 mobile context。它不是通用自然語言解析器，不能當作授權。
+- ADR-010：1.0.1 允許 React 作為 Phaser 或 Three.js 的外殼，分別核對版本，僅依外殼任務載入 React 規範。禁止修改的模組僅供參考，明確禁讀的必要依賴會阻擋作業。路由結果無法擴大授權。

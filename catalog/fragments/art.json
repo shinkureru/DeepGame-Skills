@@ -128,7 +128,9 @@
       "audio lifecycle",
       "background music",
       "game music",
-      "ai audio generation"
+      "ai audio generation",
+      "audio performance",
+      "audio stutter"
     ],
     "excludes": [
       "voice cloning",

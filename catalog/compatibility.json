@@ -1,5 +1,5 @@
 {
-  "version":"1.0.0",
+  "version":"1.0.1",
   "policy":"Documentation-supported discovery does not prove host execution. Confirm installed version and project markers; no automatic installation or access expansion.",
   "engines":[
     {"id":"react-typescript","routerFamily":"React 18/19","hostStatus":"NOT RUN","evidence":"Node pure TypeScript rule fixture only; Vite/React runtime absent"},
@@ -13,7 +13,7 @@
   ],
   "otherEngines":{"status":"REFERENCE","details":"skills/game-engine-selector/references/engine-matrix.md"},
   "agents":[
-    {"id":"codex","support":"Native Support","projectPath":".agents/skills","execution":"NOT RUN"},
+    {"id":"codex","support":"Native Support","projectPath":".agents/skills","discovery":"PASS Linux Codex CLI 0.172.0-alpha.2, skills/list 36/36 repo","execution":"NOT RUN"},
     {"id":"claude-code","support":"Native Support","projectPath":".claude/skills","execution":"NOT RUN"},
     {"id":"github-copilot","support":"Native Support (surface-dependent)","projectPath":".github/skills","execution":"NOT RUN"},
     {"id":"cursor","support":"Native Support (current docs; version-dependent)","projectPath":".cursor/skills","execution":"NOT RUN"},

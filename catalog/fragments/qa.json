@@ -50,7 +50,8 @@
       "audio stutter",
       "gpu profiling",
       "loading bottleneck",
-      "slow mobile game"
+      "slow mobile game",
+      "audio performance"
     ],
     "excludes": [
       "concept only"

@@ -104,10 +104,17 @@
       "vite game",
       "typescript game",
       "react render",
-      "react card rpg"
+      "react card rpg",
+      "react mount",
+      "react unmount",
+      "React 掛載",
+      "React 卸載",
+      "React 渲染"
     ],
     "excludes": [
-      "backend only"
+      "backend only",
+      "只改後端",
+      "純後端"
     ],
     "dependencies": []
   },
