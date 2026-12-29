@@ -1,0 +1,114 @@
+[
+  {
+    "id": "game-system-testing",
+    "category": "qa",
+    "engines": [],
+    "triggers": [
+      "game system testing",
+      "gameplay regression",
+      "deterministic test",
+      "seed regression",
+      "save migration test",
+      "multiplayer sync test",
+      "unit test",
+      "numeric simulation"
+    ],
+    "excludes": [
+      "visual regression only",
+      "device certification only"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "game-automated-playtest",
+    "category": "qa",
+    "engines": [],
+    "triggers": [
+      "automated playtest",
+      "visual regression",
+      "browser playtest",
+      "canvas verification",
+      "e2e test",
+      "screen diff",
+      "playwright"
+    ],
+    "excludes": [
+      "unit test only",
+      "physical device certification"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "game-performance-profiling",
+    "category": "performance",
+    "engines": [],
+    "triggers": [
+      "performance profiling",
+      "fps drop",
+      "frame time",
+      "memory leak",
+      "audio stutter",
+      "gpu profiling",
+      "loading bottleneck",
+      "slow mobile game"
+    ],
+    "excludes": [
+      "concept only"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "game-agent-collaboration",
+    "category": "collaboration",
+    "engines": [],
+    "triggers": [
+      "parallel agents",
+      "multi agent",
+      "git worktree",
+      "project handoff",
+      "token efficient",
+      "agent division",
+      "context comparison"
+    ],
+    "excludes": [
+      "single file edit only"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "game-independent-audit",
+    "category": "qa",
+    "engines": [],
+    "triggers": [
+      "independent audit",
+      "cross review",
+      "review candidate",
+      "scope audit",
+      "supply chain review",
+      "code review"
+    ],
+    "excludes": [
+      "self approval"
+    ],
+    "dependencies": []
+  },
+  {
+    "id": "game-release-management",
+    "category": "release",
+    "engines": [],
+    "triggers": [
+      "release management",
+      "package game",
+      "build release",
+      "build export",
+      "release candidate",
+      "web deployment",
+      "store publishing",
+      "rollback build"
+    ],
+    "excludes": [
+      "concept only"
+    ],
+    "dependencies": []
+  }
+]
