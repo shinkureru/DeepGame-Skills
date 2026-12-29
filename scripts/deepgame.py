@@ -22,9 +22,16 @@ WORKFLOWS = {"planning":["game-concept-design","game-engine-selector","game-leve
 VERSION_PREFIX = {"react-typescript":("18","19"),"phaser":("3",),"pixijs":("8",),"threejs":("0.",),"godot":("4",),"unity":("6","6000"),"unreal":("5",),"bevy":("0.",)}
 class DGError(Exception): pass
 
+def no_duplicate_pairs(pairs):
+    obj={}
+    for key,value in pairs:
+        if key in obj: raise ValueError(f"Duplicate JSON key: {key}")
+        obj[key]=value
+    return obj
+
 def read_json(path: Path):
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        return json.loads(path.read_text(encoding="utf-8"),object_pairs_hook=no_duplicate_pairs)
     except (OSError, ValueError) as e: raise DGError(f"Cannot read {path.name}: {e}") from e
 
 def hash_file(path: Path) -> str:
@@ -128,6 +135,36 @@ def contains(text, phrase):
     if phrase.isascii(): return re.search(r"(?<![\w-])"+re.escape(phrase)+r"(?![\w-])", text) is not None
     return phrase in text
 
+# A small, explicit bilingual bridge; this list is not a semantic model.
+ZH_HINTS = {
+  "game-engine-selector": ["引擎選型","選擇引擎","比較引擎","換引擎","引擎比較"],
+  "game-concept-design": ["遊戲企劃","遊戲概念","核心循環","核心玩法","原型驗證","遊戲設計文件"],
+  "game-level-design": ["關卡設計","地圖設計","新手引導","遊戲難度"],
+  "game-architecture": ["遊戲架構","狀態管理","狀態機","資料驅動","事件系統","架構重構","模組化"],
+  "game-lifecycle": ["生命週期","固定時間步進","遊戲迴圈","場景切換","資源釋放"],
+  "game-save-system": ["存檔","讀檔","存檔遷移"],
+  "game-networking": ["多人連線","多人同步","網路延遲","斷線重連"],
+  "game-combat-system": ["戰鬥","技能系統","傷害計算","狀態效果","攻擊判定"],
+  "game-inventory": ["背包","裝備系統","物品管理","掉落物"],
+  "game-balancing": ["數值平衡","數值模擬","遊戲經濟","成長曲線","掉落機率"],
+  "game-procedural-generation": ["程序化生成","隨機種子","地圖生成"],
+  "game-enemy-ai": ["敵人ai","敵人 AI","敵人行為","尋路","行為樹","npc行為"],
+  "game-quest-system": ["任務系統","分支劇情","npc記憶","世界時間","對話系統"],
+  "game-asset-pipeline": ["美術管線","素材管線","素材授權","ai素材","圖像生成"],
+  "game-sprite-pipeline": ["精靈圖","像素素材","角色圖集","sprite sheet"],
+  "game-animation-pipeline": ["動畫","骨架動畫","逐幀動畫"],
+  "game-3d-asset-pipeline": ["3d素材","3d模型","材質紋理"],
+  "game-rendering-feedback": ["渲染","著色器","粒子","打擊感","相機","光影"],
+  "game-audio-system": ["音訊","音效","背景音樂","音樂系統"],
+  "game-ui-ux": ["介面","遊戲ui","遊戲ux","觸控","可及性"],
+  "game-mobile-optimization": ["手機效能","行動裝置效能","手機卡頓","safari效能"],
+  "game-performance-profiling": ["效能分析","fps下降","幀率","記憶體洩漏","卡頓","profiling"],
+  "game-system-testing": ["回歸測試","單元測試","整合測試","數值測試"],
+  "game-automated-playtest": ["自動化遊玩","視覺回歸","端對端測試"],
+  "game-agent-collaboration": ["子代理","平行開發","交叉審查","交接文件","降低token"],
+  "game-independent-audit": ["獨立審查","程式碼審查","安全審查"],
+  "game-release-management": ["遊戲打包","版本發行","遊戲部署","上架","回滾"]
+}
 def infer_engine(request):
     text=normalized(request)
     if any(contains(text,a) for a in ("react three fiber","r3f")):
@@ -155,6 +192,8 @@ def route(request, engine=None, engine_version=None, phase=None, platform=None, 
     if explicit and (found-{explicit} or other):
         return {"status":"clarify","skills":[],"warnings":["Engine in request conflicts with explicit engine."],"missing":[]}
     if not explicit and (len(found)>1 or other):
+        if any(contains(text,x) for x in ("compare","choose engine","engine selection","比較","引擎選型","選擇引擎")):
+            return {"status":"ok","skills":["game-engine-selector"],"warnings":["Compare only the named engines against the explicit constraints; verify versions."],"missing":[]}
         return {"status":"clarify","skills":["game-engine-selector"],"warnings":["Ambiguous or reference-only engine; choose one after checking versions."],"missing":[]}
     engine=explicit or next(iter(found),None)
     if engine and engine_version and not version_compatible(engine,engine_version):
@@ -169,13 +208,15 @@ def route(request, engine=None, engine_version=None, phase=None, platform=None, 
             if engine in row["engines"]: engine_ids.append(id)
             continue
         if any(contains(text,e) for e in row["excludes"]): continue
-        matched=[t for t in row["triggers"] if contains(text,t)]
+        matched=[t for t in row["triggers"]+ZH_HINTS.get(id,[]) if contains(text,t)]
         if matched: generic.append((id,max(len(t) for t in matched)))
     # Select only relevant matches (at most six direct); architecture/lifecycle/test
     # prerequisites included separately for implementation/risk tasks.
     generic.sort(key=lambda x:(-x[1],x[0]))
     ids=[id for id,_ in generic[:6]]
     if len(generic)>6: warnings.append("More than six direct matches; route a bounded subtask at a time.")
+    if any(contains(text,x) for x in ("do not deploy","no deployment","do not publish","不可部署","禁止部署","不發行")):
+        ids=[i for i in ids if i!="game-release-management"]
     if not ids:
         return {"status":"clarify","skills":[],"warnings":["No precise skill trigger; clarify goal without loading every skill."],"missing":[]}
     if engine and any(id not in ("game-engine-selector","game-concept-design","game-release-management") for id in ids):
@@ -214,11 +255,14 @@ def snapshot(folder):
     no_symlink(folder)
     if not folder.is_dir(): raise DGError(f"Not a directory: {folder}")
     result={}
+    dirs=set()
     for p in sorted(folder.rglob("*")):
         no_symlink(p)
-        if p.is_dir(): continue
+        if p.is_dir(): dirs.add(p.relative_to(folder).as_posix()); continue
         if not p.is_file(): raise DGError(f"Nonregular entry: {p}")
         result[p.relative_to(folder).as_posix()] = hash_file(p)
+    recorded_dirs={parent.as_posix() for name in result for parent in Path(name).parents if parent!=Path(".")}
+    if dirs-recorded_dirs: raise DGError(f"Unexpected empty directory: {sorted(dirs-recorded_dirs)}")
     return result
 
 def source_snapshot(id):
@@ -253,6 +297,10 @@ def candidates(args,rows):
 def build_plan(target,ids,operation,version):
     manifest=load_manifest(target); rows=manifest["skills"]; plan=[]
     if version!=VERSION and operation=="install": raise DGError(f"Exact version {version} unavailable; this package is {VERSION}")
+    if operation=="uninstall":
+        catalog=load_catalog()
+        for remain in set(rows)-set(ids):
+            if remain in catalog and set(closure([remain],catalog))&set(ids): raise DGError(f"Remaining owned skill depends on requested removal: {remain}")
     for id in ids:
         if not valid_id(id): raise DGError("Invalid skill ID")
         current=no_symlink(target/id); owned=rows.get(id)
