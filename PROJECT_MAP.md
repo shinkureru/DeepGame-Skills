@@ -5,3 +5,4 @@
 - tests/: schema / routing / installer / scenarios，無真實帳號資料。
 - research/: 四個領域的來源、決策與限制；reports/: 審查與驗證。
 - docs/: 使用、安裝、作者、跨代理整合。
+- [美術分工](docs/usage/art-1.1.md)、[八方向實作](examples/fog-harbor/README.md)、[來源比較](research/art-animation-audio/visual-sources-1.1.md)、[驗收](reports/validation/art-1.1.md)。

@@ -4,7 +4,6 @@
     "category": "presentation",
     "engines": [],
     "triggers": [
-      "art direction",
       "asset provenance",
       "asset license",
       "ai asset pipeline",
@@ -15,7 +14,12 @@
       "ai audio generation",
       "ai-generated assets",
       "ai-generated sprites",
-      "ai generated sprites"
+      "ai generated sprites",
+      "AI 產圖",
+      "AI產圖",
+      "AI 繪圖",
+      "素材來源",
+      "素材清冊"
     ],
     "excludes": [
       "gameplay rules",
@@ -32,13 +36,16 @@
       "sprite sheet",
       "spritesheet",
       "texture atlas",
-      "pixel art",
       "directional sprite",
       "sprite pipeline",
       "2.5d sprite",
       "sprite animation",
       "ai-generated sprites",
-      "ai generated sprites"
+      "ai generated sprites",
+      "八方向圖集",
+      "圖集切片",
+      "腳點對齊",
+      "角色圖集匯入"
     ],
     "excludes": [
       "skeletal animation",
@@ -61,7 +68,16 @@
       "ik rig",
       "animation event",
       "sprite animation",
-      "ai animation generation"
+      "ai animation generation",
+      "動畫補幀",
+      "攻擊動作",
+      "骨架權重",
+      "拆件動畫",
+      "動作補幀",
+      "character animation",
+      "walk cycle",
+      "角色動作拆解",
+      "動作關鍵幀"
     ],
     "excludes": [
       "ui transition only",
@@ -103,7 +119,11 @@
       "game feel",
       "game camera",
       "post processing",
-      "particle feedback"
+      "particle feedback",
+      "技能特效",
+      "戰鬥特效",
+      "受擊特效",
+      "攻擊預警"
     ],
     "excludes": [
       "damage balance only",
@@ -151,7 +171,18 @@
       "game ui",
       "game accessibility",
       "controller focus",
-      "responsive hud"
+      "responsive hud",
+      "卡框介面",
+      "卡框設計",
+      "遊戲選單",
+      "九宮格介面",
+      "卡框",
+      "卡牌版面",
+      "卡片版面",
+      "介面美術",
+      "遊戲 UI",
+      "遊戲 HUD",
+      "card frame"
     ],
     "excludes": [
       "website only",

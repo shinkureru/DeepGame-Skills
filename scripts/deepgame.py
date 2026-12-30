@@ -5,7 +5,7 @@ import argparse, hashlib, json, os, re, shutil, sys, tempfile
 from pathlib import Path
 from collections import Counter
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.0.1"
+VERSION = "1.1.0"
 NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 MANIFEST = ".deepgame-skills-manifest.json"
 ENGINE_IDS = ("react-typescript","phaser","pixijs","threejs","godot","unity","unreal","bevy")
@@ -151,7 +151,7 @@ ZH_HINTS = {
   "game-inventory": ["背包","裝備系統","物品管理","掉落物"],
   "game-balancing": ["數值平衡","數值模擬","遊戲經濟","成長曲線","掉落機率"],
   "game-procedural-generation": ["程序化生成","隨機種子","地圖生成"],
-  "game-enemy-ai": ["敵人ai","敵人 AI","敵人行為","尋路","行為樹","npc行為"],
+  "game-enemy-ai": ["敵人ai","敵人 AI","怪物 AI","怪物ai","敵人行為","尋路","行為樹","npc行為"],
   "game-quest-system": ["任務系統","分支劇情","npc記憶","世界時間","對話系統"],
   "game-asset-pipeline": ["美術管線","素材管線","素材授權","ai素材","圖像生成","ai 動畫生成","ai 音訊生成","ai 圖像生成"],
   "game-sprite-pipeline": ["精靈圖","像素素材","角色圖集","sprite sheet"],
@@ -193,14 +193,37 @@ def version_compatible(engine,version,request=""):
     if not re.fullmatch(r"\d+(?:\.\d+){0,3}(?:[-+][\w.-]+)?",v): return False
     return any(v.startswith(p) if p.endswith(".") else v==p or v.startswith(p+".") for p in VERSION_PREFIX[engine])
 
+def gameplay_text(text):
+    """A pictured item or event does not itself request changes to its rules."""
+    text = re.sub(r"(?:戰鬥)?卡牌(?:技能)?(?:插畫|原畫|美術|技能圖|圖示|插圖)|戰鬥(?:特效|場景美術|背景音樂|場景圖|背景圖)|"
+                  r"(?:背包|技能|裝備|狀態效果)(?:圖示|圖標|圖案)|(?<![a-z])(?:inventory|equipment) icons(?![a-z])", " ", text)
+    text = re.sub(r"(?:繪製|畫)(?:一[張幅個])?戰鬥(?:場景|背景)(?!音樂|切換)", " ", text)
+    return normalized(text)
+
+
 # Require both a subject and a symptom/action for short, ambiguous words.
-def contextual_matches(text):
+def contextual_matches(text, rules):
     hits = set()
     if re.search(r"音樂|音訊|音效", text) and re.search(r"很卡|會卡|變卡|比較卡|卡頓|掉幀|掉格|不順|fps\s*下降", text):
         hits.update(("game-audio-system", "game-performance-profiling"))
     if re.search(r"(?:怪物|敵人|怪獸|npc).{0,8}追.{0,4}(?:玩家|主角|角色)", text):
         hits.add("game-enemy-ai")
-    if re.search(r"卡牌|回合", text) and re.search(r"扣血|中毒|疊層|持續傷害", text):
+    draw = r"(?:繪製|畫|設計)(?:一[位個名隻款套張幅組把])?(?:(?:俯視角|側視角|俯視|2[.]5d|原創|全新|像素風| )的?)*"
+    if re.search(r"(?:俯視角|俯視|像素風|側視角|等距視角)的?(?:遊戲)?(?:角色|怪物|主角)(?=$|[、和與及 ])", text):
+        hits.add("game-character-art")
+    if re.search(r"(?:只改|調整|改遊戲|重做|修改) *ui(?![a-z])", text):
+        hits.add("game-ui-ux")
+    if re.search(draw + r"(?:主角|遊戲角色|怪物|boss|角色)(?=$|[、和與及]|的?(?:立繪|外[型形觀]|形象|三視圖)| (?!ai\b|stats\b))", text):
+        hits.add("game-character-art")
+    if re.search(r"(?:繪製|畫)(?:一[張套幅個])?.{0,10}(?:場景|背景圖|背景)(?=$|[、和與及 ])", text):
+        hits.add("game-environment-art")
+    if re.search(r"設計(?:遊戲)?角色.{0,10}(?:和|與|及|、)場景", text):
+        hits.update(("game-character-art", "game-environment-art"))
+    if re.search(r"(?:繪製|畫)(?:一[張套組])?(?:遊戲)?卡牌(?=$|[、和與及 ])", text):
+        hits.add("game-card-art")
+    if re.search(draw + r"(?:劍|長劍|盾牌|弓箭|藥水|武器|盔甲)(?=$|[、和與及 ])|(?:武器|裝備|藥水)做成.{0,15}圖示", text):
+        hits.add("game-item-art")
+    if re.search(r"卡牌傷害|設計(?:遊戲)?角色技能(?!圖|樹)", rules) or (re.search(r"卡牌|回合", rules) and re.search(r"扣血|中毒|疊層|持續傷害", rules)):
         hits.add("game-combat-system")
     return hits
 
@@ -277,7 +300,7 @@ def route(request, engine=None, engine_version=None, phase=None, platform=None, 
             warnings = warnings + ["An excluded skill is required. Clarify scope before continuing."]
         if restrictions:
             warnings = warnings + ["Respect restrictions even when consulting related skills."]
-        limited = sorted(set(result) & read_only)
+        limited = sorted(set(result) & (read_only | {"game-art-review"}))
         if scope and normalized(scope) in ("read-only", "review", "唯讀"):
             limited = sorted(result)
             warnings = warnings + ["Scope is read-only. Do not modify files or deploy."]
@@ -291,8 +314,21 @@ def route(request, engine=None, engine_version=None, phase=None, platform=None, 
             p=Path(installed).expanduser().absolute()
             if ".." in p.parts: raise DGError("Path traversal refused")
             no_symlink(p)
+            mismatched = []
             for id in result:
-                if not no_symlink(p/id/"SKILL.md").is_file(): missing.append(id)
+                if not no_symlink(p/id/"SKILL.md").is_file():
+                    missing.append(id)
+                    continue
+                # Only compare files belonging to the selected skill. Never import installed code.
+                for rel, source in source_files(id):
+                    local = no_symlink(p/id/rel)
+                    if (not local.is_file() or local.stat().st_size != source.stat().st_size
+                            or hash_file(local) != hash_file(source)):
+                        mismatched.append(id)
+                        break
+            if mismatched:
+                status = "blocked"
+                warnings = warnings + ["Installed skill files differ from this version. Review without overwriting: " + ", ".join(mismatched)]
             if missing:warnings=warnings+["Some skills are not installed; review/install separately before using."]
         return {"status": status, "skills": result, "warnings": warnings, "missing": missing,
                 "engine": engine_id, "engineVersion": engine_version,
@@ -345,7 +381,16 @@ def route(request, engine=None, engine_version=None, phase=None, platform=None, 
     if len(text)==0 or not any(ch.isalnum() for ch in text):
         return finish("clarify",[],["Specify the task and project context."])
     generic, engine_ids, direct_engine = [], [], []
-    contextual = contextual_matches(text)
+    rules = gameplay_text(text)
+    contextual = contextual_matches(text, rules)
+    # Review terms can contain an authoring trigger. Mask that occurrence only,
+    # preserving separate instructions to create art in the same request.
+    creation = text
+    for phrase in sorted(rows.get("game-art-review", {}).get("triggers", []), key=len, reverse=True):
+        if contains(creation, phrase):
+            creation = creation.replace(normalized(phrase), " ")
+    # An icon of a card ability is not a full illustration. Keep other explicit pictures.
+    card_images = re.sub(r"卡牌技能圖[示標]", " ", creation)
     for id, row in rows.items():
         if id == "game-skill-router":
             continue
@@ -364,16 +409,29 @@ def route(request, engine=None, engine_version=None, phase=None, platform=None, 
             continue
         if id in excluded:
             continue
-        matched = [t for t in row["triggers"] + ZH_HINTS.get(id, []) if contains(text, t)]
+        subject = text
+        if id in {"game-combat-system", "game-inventory"}:
+            subject = rules
+        elif row["category"] == "art" and id != "game-art-review":
+            subject = card_images if id == "game-card-art" else creation
+        matched = [t for t in row["triggers"] + ZH_HINTS.get(id, []) if contains(subject, t)]
         if matched or id in contextual:
             generic.append((id, max(map(len, matched), default=1)))
+    # An explicit review-only request may name several kinds of source artwork.
+    if re.search(r"(?:只|僅)(?:做|要|需)?(?:檢查|比對|審查|驗收|美術驗收|美術審查)|\breview only\b", text):
+        if any(rows[i]["category"] == "art" for i,_ in generic) or "畫風" in text:
+            if "game-art-review" in rows and not any(contains(text, t) for t in rows["game-art-review"]["excludes"]):
+                return finish("ok", ["game-art-review"], warnings, engine)
     generic.sort(key=lambda x:(-x[1],x[0]))
     ids=[id for id,_ in generic[:6]]
     if len(generic)>6:warnings.append("More than six direct matches; route a bounded subtask at a time.")
     if not ids and not direct_engine:
         return finish("clarify",[],["No precise skill trigger; clarify goal without loading every skill."]+warnings,engine)
     ids+=direct_engine
-    if engine and any(id not in ("game-engine-selector","game-concept-design","game-release-management") for id in ids): ids+=engine_ids
+    # Pure artwork does not require engine API work, even in an engine-specific project.
+    if engine and any(rows[i]["category"] != "art" and i not in
+                      ("game-engine-selector","game-concept-design","game-release-management") for i in ids):
+        ids += engine_ids
     mobile = (normalized(platform) in (*MOBILE, "safari") if platform
               else any(contains(text, hint) for hint in MOBILE))
     if mobile and set(ids) & {"game-audio-system", "game-rendering-feedback",

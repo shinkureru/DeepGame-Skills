@@ -1,7 +1,12 @@
-# DeepGame Skills 1.0
-跨遊戲引擎、跨 AI 開發代理的專業技能庫。**36 個可獨立安裝 Skills**、離線 Skill Router、安全安裝器、研究及交叉審查證據。版本 1.0.1 修正候選版，來源已匯入 [Private GitHub Repository](https://github.com/shinkureru/DeepGame-Skills)。正式 GitHub Release 需以實際 tag / release 頁面為準；本文件不將來源整合視為已發布。
+# DeepGame Skills 1.1
 
-本次修正手機音訊、繁中口語、React 外殼、唯讀限制與引擎排除。參考[ChatGPT、Dot 與 Codex 使用指南](docs/usage/README.md)及[1.0.1 驗收紀錄](reports/validation/router-1.0.1.md)。
+**45 個可獨立安裝的遊戲開發技能**，含 9 個新美術技能。1.1.0 是私有開發候選版，承接 1.0.1 的路由修正。[使用指南](docs/usage/README.md)提供固定提交，已發行版本請查[正式發行頁](https://github.com/shinkureru/DeepGame-Skills/releases)。
+
+## 先看美術範例
+
+[![霧港掌燈人，八方向與兩個姿勢](examples/fog-harbor/keeper.png)](examples/fog-harbor/README.md)
+
+[製作與重建](examples/fog-harbor/README.md) · [自然語句與分工](docs/usage/art-1.1.md) · [研究與採用理由](research/art-animation-audio/visual-sources-1.1.md) · [本次驗證](reports/validation/art-1.1.md)
 
 ## 快速開始
 1. 取用指定提交的完整原始碼，核對 VERSION。若使用正式發行 ZIP，請核對該版本的 SHA256。使用 Python 3.10 以上，無須第三方套件。
@@ -14,7 +19,8 @@
 - 選型／架構：選型、核心架構、生命週期、存檔、多人同步。
 - 8 個引擎／框架專屬 adapters：React/TypeScript、Phaser、PixiJS、Three.js/R3F、Godot、Unity、Unreal、Bevy；其餘 13+ 方案在 [引擎對照](skills/game-engine-selector/references/engine-matrix.md)，不假裝已實機相容。
 - 玩法設計與系統：8 個，合併高度重疊主題，涵蓋概念、關卡、戰鬥、物品、平衡、程序化、敵人 AI、任務敘事。
-- 美術／動畫／音訊與呈現：8 個，素材管線至引擎、生命週期、手機效能及可及性。
+- 美術創作與審查共 9 個，涵蓋美術指導、角色、場景、道具、卡牌、像素、材質、主視覺與唯讀審查。
+- 素材／動畫／音訊與呈現共 8 個，素材管線至引擎、生命週期、手機效能及可及性。
 - 工程品質、測試、效能、協作及發行：6 個。
 - Router：1 個，獨立安裝或手動讀取；完整方案以 catalog 與 CLI 篩選。
 

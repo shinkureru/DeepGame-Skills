@@ -17,6 +17,12 @@ description: "Prepare, import, optimize, and verify 3D game assets from Blender 
 4. 以實測瓶頸調整：篩掉不使用的 channel／texture，減少 draw call 或改 instancing，必要時 LOD、texture/mesh 壓縮。保存預設與壓縮版本，檢查遠近過渡、視覺誤差、下載、decode、upload 時間與 GPU memory，不能只比較 GLB 檔案大小。
 5. 清楚記錄每個 loader、mixer、geometry、material、texture 的 ownership。場景離開要取消或無效化未完成載入，釋放自有 GPU／CPU 資源；共享引用按所有權釋放。用重複載入／卸載量測渲染器統計與 heap。
 
+## 從概念圖到離線轉繪
+
+先以頭、軀幹、四肢與主道具的大形搭建，套固定遊戲相機檢視剪影。對齊腳底、握點及角色朝向，在正面、側面、背面比對遮擋。輪廓確定後再分硬邊、倒角、UV 接縫與相近材質共用區。用格紋檢查拉伸，開關法線貼圖排查接縫。
+
+若只交 2.5D，鎖正交尺度、燈、曝光與地面，轉角色根節點，提燈等局部光隨道具移動。輸出透明 RGBA 與地面投影，交圖集流程。這條路徑免做未請求的即時模型匯入，實際模型預算與 GLB 驗證分開回報。
+
 ## 驗證與完成
 
 記錄 schema 結果、所需 extension 核對結果、目標宿主固定場景 readback、圖像比對、縮放／骨架動作、壓縮 A/B 與資源基準。未發生真正 GPU／引擎執行，不標明通過。有特定引擎或加速選項時讀 [相容性與代價](references/import-and-budget.md)。

@@ -1,13 +1,13 @@
 ---
 name: game-asset-pipeline
-description: "Plan and validate game art and asset delivery from authored, licensed, or AI-assisted sources. Use for art direction, provenance, asset approval, import handoff, and release attribution; not for engine-specific rendering."
+description: "Plan and validate game art and asset delivery from authored, licensed, or AI-assisted sources. Use for AI image production handoff, provenance, asset approval, import handoff, and release attribution; not for engine-specific rendering."
 ---
 
 # 遊戲素材製作與交付
 
 ## 適用與邊界
 
-適用於建立畫風契約、委製或採買素材、AI 輔助產圖／動畫／音效、接收第三方素材及建立素材清冊。不負責設計玩法，也不取代 Sprite、3D、動畫、音訊的專用匯入驗證。沒有使用權或平台授權時，不下載、不上傳、不嵌入。
+適用於執行已核准的畫風契約、委製或採買素材、AI 輔助產圖／動畫／音效、接收第三方素材及建立素材清冊。不負責設計玩法，也不取代 Sprite、3D、動畫、音訊的專用匯入驗證。沒有使用權或平台授權時，不下載、不上傳、不嵌入。
 
 ## 開始前
 
@@ -20,6 +20,12 @@ description: "Plan and validate game art and asset delivery from authored, licen
 3. **先通過一個代表樣本。** 封存可編輯來源，另存衍生檔。AI 輔助使用獲准的工具及有權參考素材，保存工作紀錄、來源、模型與核准人。不傳私密專案或未公開素材。核准依角色比例、輪廓與接縫等可視證據，種子不是結果必然重現的保證。
 4. **批次輸出及匯入。** 記錄工具／匯出設定版本、來源與衍生檔摘要，對同一 ID 管理格式及 LOD。不覆寫原檔；先在代表場景驗證對齊、色彩、透明邊、音量、載入及卸載，再批量替換。
 5. **驗收與發行。** 對實際建置清查使用中的素材及必要署名。檢查查重、路徑大小寫、孤兒素材、變更前後畫面與壓縮後差異，記錄不合格清單及回退方式。
+
+## AI 美術交接表
+
+每個樣本記錄素材 ID、已獲准的輸入及用途、製作工具與版本、畫布、透明度、遮罩、保留區、輸出路徑與人工修改。角色身份取自母圖，構圖取自草稿，姿勢取自骨架或指定參考。未授權的輸入與生產服務不納入。工作流檔先檢查自訂節點、網路、路徑與憑證，勿自動執行。
+
+例「只將提燈換成熄滅狀態」先標燈芯、透光與局部反射，保留握點、手套和背景。先驗遮罩外的差異，再核對反射是否跟著消失。只交規格時明列尚未生圖，別把提示詞當成圖檔。
 
 ## 驗證與完成
 

@@ -1,19 +1,19 @@
 {
-  "version":"1.0.1",
+  "version":"1.1.0",
   "policy":"Documentation-supported discovery does not prove host execution. Confirm installed version and project markers; no automatic installation or access expansion.",
   "engines":[
     {"id":"react-typescript","routerFamily":"React 18/19","hostStatus":"NOT RUN","evidence":"Node pure TypeScript rule fixture only; Vite/React runtime absent"},
     {"id":"phaser","routerFamily":"3.x; 4.x requires revalidation","hostStatus":"NOT RUN","evidence":"2D simulation, not Phaser runtime"},
     {"id":"pixijs","routerFamily":"8.x","hostStatus":"NOT RUN","evidence":"source/documentation only"},
     {"id":"threejs","routerFamily":"0.x; R3F pairing requires direct lockfile check","hostStatus":"NOT RUN","evidence":"abstract disposal model, not WebGL"},
-    {"id":"godot","routerFamily":"4.x","hostStatus":"PARTIAL","evidence":"Godot 4.8.stable.official.6b1d9928d native Linux headless scene-tree enter/exit only; editor, exports and physical GPU NOT RUN"},
+    {"id":"godot","routerFamily":"4.x","hostStatus":"PARTIAL","evidence":"Godot 4.8.stable.official.6b1d9928d native Linux headless scene-tree enter/exit, Image and SpriteFrames checks; editor, exports and physical GPU NOT RUN"},
     {"id":"unity","routerFamily":"Unity 6/6000.x","hostStatus":"NOT RUN","evidence":"commercial editor unavailable"},
     {"id":"unreal","routerFamily":"5.x","hostStatus":"NOT RUN","evidence":"commercial editor unavailable"},
     {"id":"bevy","routerFamily":"0.x; exact minor API verification required","hostStatus":"NOT RUN","evidence":"Rust toolchain/engine not tested"}
   ],
   "otherEngines":{"status":"REFERENCE","details":"skills/game-engine-selector/references/engine-matrix.md"},
   "agents":[
-    {"id":"codex","support":"Native Support","projectPath":".agents/skills","discovery":"PASS Linux Codex CLI 0.172.0-alpha.2, skills/list 36/36 repo","execution":"NOT RUN"},
+    {"id":"codex","support":"Native Support","projectPath":".agents/skills","discovery":"PASS Linux Codex CLI 0.172.0-alpha.2, skills/list 45/45 repo","execution":"NOT RUN"},
     {"id":"claude-code","support":"Native Support","projectPath":".claude/skills","execution":"NOT RUN"},
     {"id":"github-copilot","support":"Native Support (surface-dependent)","projectPath":".github/skills","execution":"NOT RUN"},
     {"id":"cursor","support":"Native Support (current docs; version-dependent)","projectPath":".cursor/skills","execution":"NOT RUN"},

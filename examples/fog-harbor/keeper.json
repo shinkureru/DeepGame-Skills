@@ -1,0 +1,269 @@
+{
+  "columns": [
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE",
+    "E",
+    "SE"
+  ],
+  "frames": [
+    {
+      "name": "rest-S",
+      "rect": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "visibleLocal": [
+        44,
+        27,
+        100,
+        141
+      ]
+    },
+    {
+      "name": "rest-SW",
+      "rect": [
+        192,
+        0,
+        192,
+        192
+      ],
+      "visibleLocal": [
+        31,
+        29,
+        118,
+        139
+      ]
+    },
+    {
+      "name": "rest-W",
+      "rect": [
+        384,
+        0,
+        192,
+        192
+      ],
+      "visibleLocal": [
+        50,
+        29,
+        89,
+        138
+      ]
+    },
+    {
+      "name": "rest-NW",
+      "rect": [
+        576,
+        0,
+        192,
+        192
+      ],
+      "visibleLocal": [
+        53,
+        29,
+        86,
+        137
+      ]
+    },
+    {
+      "name": "rest-N",
+      "rect": [
+        768,
+        0,
+        192,
+        192
+      ],
+      "visibleLocal": [
+        48,
+        28,
+        100,
+        134
+      ]
+    },
+    {
+      "name": "rest-NE",
+      "rect": [
+        960,
+        0,
+        192,
+        192
+      ],
+      "visibleLocal": [
+        43,
+        21,
+        118,
+        145
+      ]
+    },
+    {
+      "name": "rest-E",
+      "rect": [
+        1152,
+        0,
+        192,
+        192
+      ],
+      "visibleLocal": [
+        53,
+        21,
+        89,
+        149
+      ]
+    },
+    {
+      "name": "rest-SE",
+      "rect": [
+        1344,
+        0,
+        192,
+        192
+      ],
+      "visibleLocal": [
+        53,
+        21,
+        86,
+        155
+      ]
+    },
+    {
+      "name": "lift-S",
+      "rect": [
+        0,
+        192,
+        192,
+        192
+      ],
+      "visibleLocal": [
+        49,
+        27,
+        95,
+        139
+      ]
+    },
+    {
+      "name": "lift-SW",
+      "rect": [
+        192,
+        192,
+        192,
+        192
+      ],
+      "visibleLocal": [
+        34,
+        29,
+        115,
+        139
+      ]
+    },
+    {
+      "name": "lift-W",
+      "rect": [
+        384,
+        192,
+        192,
+        192
+      ],
+      "visibleLocal": [
+        49,
+        29,
+        90,
+        138
+      ]
+    },
+    {
+      "name": "lift-NW",
+      "rect": [
+        576,
+        192,
+        192,
+        192
+      ],
+      "visibleLocal": [
+        53,
+        29,
+        86,
+        137
+      ]
+    },
+    {
+      "name": "lift-N",
+      "rect": [
+        768,
+        192,
+        192,
+        192
+      ],
+      "visibleLocal": [
+        48,
+        28,
+        95,
+        134
+      ]
+    },
+    {
+      "name": "lift-NE",
+      "rect": [
+        960,
+        192,
+        192,
+        192
+      ],
+      "visibleLocal": [
+        43,
+        21,
+        115,
+        145
+      ]
+    },
+    {
+      "name": "lift-E",
+      "rect": [
+        1152,
+        192,
+        192,
+        192
+      ],
+      "visibleLocal": [
+        53,
+        21,
+        89,
+        147
+      ]
+    },
+    {
+      "name": "lift-SE",
+      "rect": [
+        1344,
+        192,
+        192,
+        192
+      ],
+      "visibleLocal": [
+        53,
+        21,
+        86,
+        147
+      ]
+    }
+  ],
+  "groundPivotLocal": [
+    96.0,
+    160.237
+  ],
+  "image": "keeper.png",
+  "minTransparentBorder": 16,
+  "origin": "top-left, +Y down, pixels",
+  "rows": [
+    "rest",
+    "lift"
+  ],
+  "size": [
+    1536,
+    384
+  ]
+}
