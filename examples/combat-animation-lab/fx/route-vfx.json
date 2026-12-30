@@ -1,0 +1,21 @@
+{
+  "status": "ok",
+  "skills": [
+    "game-rendering-feedback",
+    "game-sprite-pipeline",
+    "game-lifecycle"
+  ],
+  "warnings": [],
+  "missing": [],
+  "engine": null,
+  "engineVersion": null,
+  "host": null,
+  "hostVersion": null,
+  "restrictions": [],
+  "readOnlySkills": [],
+  "phase": "implementation",
+  "platform": "web",
+  "language": null,
+  "genre": null,
+  "scope": null
+}

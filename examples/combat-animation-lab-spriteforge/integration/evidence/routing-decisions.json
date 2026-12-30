@@ -1,0 +1,173 @@
+{
+  "art": {
+    "request": "角色原畫與場景美術；不部署",
+    "flags": [],
+    "result": {
+      "status": "ok",
+      "skills": [
+        "game-character-art",
+        "game-environment-art"
+      ],
+      "warnings": [
+        "No release action. Confirm local packaging separately if needed.",
+        "Respect restrictions even when consulting related skills."
+      ],
+      "missing": [],
+      "engine": null,
+      "engineVersion": null,
+      "host": null,
+      "hostVersion": null,
+      "restrictions": [
+        "不部署"
+      ],
+      "readOnlySkills": [],
+      "phase": null,
+      "platform": null,
+      "language": null,
+      "genre": null,
+      "scope": null
+    }
+  },
+  "sprite": {
+    "request": "逐幀動畫、角色圖集、素材管線；不部署",
+    "flags": [],
+    "result": {
+      "status": "ok",
+      "skills": [
+        "game-animation-pipeline",
+        "game-asset-pipeline",
+        "game-sprite-pipeline",
+        "game-lifecycle"
+      ],
+      "warnings": [
+        "No release action. Confirm local packaging separately if needed.",
+        "Respect restrictions even when consulting related skills."
+      ],
+      "missing": [],
+      "engine": null,
+      "engineVersion": null,
+      "host": null,
+      "hostVersion": null,
+      "restrictions": [
+        "不部署"
+      ],
+      "readOnlySkills": [],
+      "phase": null,
+      "platform": null,
+      "language": null,
+      "genre": null,
+      "scope": null
+    }
+  },
+  "vfx": {
+    "request": "戰鬥特效、著色器、粒子、手機效能、效能分析；不部署",
+    "flags": [
+      "--engine",
+      "pixijs",
+      "--engine-version",
+      "8",
+      "--platform",
+      "mobile"
+    ],
+    "result": {
+      "status": "ok",
+      "skills": [
+        "game-mobile-optimization",
+        "game-performance-profiling",
+        "game-rendering-feedback",
+        "game-pixijs",
+        "game-lifecycle"
+      ],
+      "warnings": [
+        "No release action. Confirm local packaging separately if needed.",
+        "Respect restrictions even when consulting related skills."
+      ],
+      "missing": [],
+      "engine": "pixijs",
+      "engineVersion": "8",
+      "host": null,
+      "hostVersion": null,
+      "restrictions": [
+        "不部署"
+      ],
+      "readOnlySkills": [],
+      "phase": null,
+      "platform": "mobile",
+      "language": null,
+      "genre": null,
+      "scope": null
+    }
+  },
+  "demo": {
+    "request": "PixiJS sprite animation, game audio system, mobile performance, UI; no deploy",
+    "flags": [
+      "--engine",
+      "pixijs",
+      "--engine-version",
+      "8",
+      "--platform",
+      "mobile"
+    ],
+    "result": {
+      "status": "ok",
+      "skills": [
+        "game-animation-pipeline",
+        "game-sprite-pipeline",
+        "game-audio-system",
+        "game-pixijs",
+        "game-mobile-optimization",
+        "game-lifecycle"
+      ],
+      "warnings": [
+        "No release action. Confirm local packaging separately if needed.",
+        "Respect restrictions even when consulting related skills."
+      ],
+      "missing": [],
+      "engine": "pixijs",
+      "engineVersion": "8",
+      "host": null,
+      "hostVersion": null,
+      "restrictions": [
+        "no deploy"
+      ],
+      "readOnlySkills": [],
+      "phase": null,
+      "platform": "mobile",
+      "language": null,
+      "genre": null,
+      "scope": null
+    }
+  },
+  "review": {
+    "request": "原畫審查、獨立審查、整合測試；不部署",
+    "flags": [
+      "--phase",
+      "qa"
+    ],
+    "result": {
+      "status": "ok",
+      "skills": [
+        "game-independent-audit",
+        "game-system-testing"
+      ],
+      "warnings": [
+        "No release action. Confirm local packaging separately if needed.",
+        "Respect restrictions even when consulting related skills."
+      ],
+      "missing": [],
+      "engine": null,
+      "engineVersion": null,
+      "host": null,
+      "hostVersion": null,
+      "restrictions": [
+        "不部署"
+      ],
+      "readOnlySkills": [],
+      "phase": "qa",
+      "platform": null,
+      "language": null,
+      "genre": null,
+      "scope": null
+    }
+  }
+}

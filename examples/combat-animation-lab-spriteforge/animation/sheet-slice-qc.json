@@ -1,0 +1,497 @@
+{
+  "upstream": "https://github.com/0x0funky/agent-sprite-forge",
+  "upstream_revision": "b04eff2879d7197150dc0cc62ced638d3f0ddeb8",
+  "raw_master_sha256": "6ae2841ff44aa7fa90afc578a839549dde037867be4f020a32d6257abc263932",
+  "source": "built-in ImageGen reference condition; raw PNGs preserved; no paid API",
+  "sheets": {
+    "A": {
+      "sheet_sha256": "691c255aa07d785b1e9c95585deb91753a589298ec7f24d9221f2c7e437d1060",
+      "frame_count": 9,
+      "slicing": {
+        "source": "grid",
+        "rows": 3,
+        "cols": 3,
+        "rounding": "exact",
+        "mode": "ownership",
+        "threshold": 16,
+        "min_area": 4,
+        "attach_radius": 6,
+        "connectivity": 8,
+        "canvas": [
+          425,
+          418
+        ],
+        "padding": [
+          7,
+          0,
+          0,
+          0
+        ],
+        "registration": "frame pixel (u, v) = sheet pixel (u - padding[0] + cell x0, v - padding[1] + cell y0)",
+        "attached_px": 124775,
+        "cell_fallback_px": 703781,
+        "dropped_px": 0,
+        "haze": "keep",
+        "hidden_rgb": "zeroed (only visible pixels are copied)",
+        "method": "forge_core.ownership_slice (D14): 8-connected components of alpha > threshold with at least min_area px go whole to the cell holding most of their pixels; fainter visible pixels join the owner they reach within attach_radius steps; haze keep/drop decides the rest; one shared padding keeps registration"
+      },
+      "spill": {
+        "threshold": 16,
+        "min_area": 4,
+        "connectivity": 8,
+        "components": 22,
+        "crossing": [
+          {
+            "label": 17,
+            "area": 40693,
+            "bbox": [
+              417,
+              964,
+              768,
+              1209
+            ],
+            "owner": 7,
+            "owner_id": "r2c1",
+            "pixels_over": 3,
+            "overhang_px": 1,
+            "pixels_per_box": {
+              "r2c0": 3,
+              "r2c1": 40690
+            },
+            "pixels_outside_every_box": 0
+          }
+        ],
+        "specks_crossing": 0,
+        "unboxed_components": 0,
+        "unboxed_px": 0,
+        "verdict": "spill",
+        "status": "resolved",
+        "background_share": 0.781123,
+        "note": "--slice ownership keeps each crossing component whole in its owner cell."
+      },
+      "quality": [
+        {
+          "id": "png_rgba_exact",
+          "status": "pass",
+          "value": true,
+          "threshold": null
+        },
+        {
+          "id": "atlas_rgba_exact",
+          "status": "pass",
+          "value": true,
+          "threshold": null
+        },
+        {
+          "id": "webp_timeline",
+          "status": "pass",
+          "value": 2250,
+          "threshold": null
+        },
+        {
+          "id": "cross_cell_spill",
+          "status": "pass",
+          "value": 3,
+          "threshold": 0
+        },
+        {
+          "id": "loop_seam",
+          "status": "needs-visual-review",
+          "value": 1.323632,
+          "threshold": null
+        }
+      ]
+    },
+    "B": {
+      "sheet_sha256": "b3eb9b0c119bca052aa176333906a90e5ca52e1fb39bc3f179f081090d0582e7",
+      "frame_count": 9,
+      "slicing": {
+        "source": "grid",
+        "rows": 3,
+        "cols": 3,
+        "rounding": "exact",
+        "mode": "ownership",
+        "threshold": 16,
+        "min_area": 4,
+        "attach_radius": 6,
+        "connectivity": 8,
+        "canvas": [
+          435,
+          418
+        ],
+        "padding": [
+          17,
+          0,
+          0,
+          0
+        ],
+        "registration": "frame pixel (u, v) = sheet pixel (u - padding[0] + cell x0, v - padding[1] + cell y0)",
+        "attached_px": 105306,
+        "cell_fallback_px": 415667,
+        "dropped_px": 0,
+        "haze": "keep",
+        "hidden_rgb": "zeroed (only visible pixels are copied)",
+        "method": "forge_core.ownership_slice (D14): 8-connected components of alpha > threshold with at least min_area px go whole to the cell holding most of their pixels; fainter visible pixels join the owner they reach within attach_radius steps; haze keep/drop decides the rest; one shared padding keeps registration"
+      },
+      "spill": {
+        "threshold": 16,
+        "min_area": 4,
+        "connectivity": 8,
+        "components": 19,
+        "crossing": [
+          {
+            "label": 2,
+            "area": 40312,
+            "bbox": [
+              407,
+              87,
+              820,
+              385
+            ],
+            "owner": 1,
+            "owner_id": "r0c1",
+            "pixels_over": 72,
+            "overhang_px": 11,
+            "pixels_per_box": {
+              "r0c0": 72,
+              "r0c1": 40240
+            },
+            "pixels_outside_every_box": 0
+          }
+        ],
+        "specks_crossing": 0,
+        "unboxed_components": 0,
+        "unboxed_px": 0,
+        "verdict": "spill",
+        "status": "resolved",
+        "background_share": 0.783543,
+        "note": "--slice ownership keeps each crossing component whole in its owner cell."
+      },
+      "quality": [
+        {
+          "id": "png_rgba_exact",
+          "status": "pass",
+          "value": true,
+          "threshold": null
+        },
+        {
+          "id": "atlas_rgba_exact",
+          "status": "pass",
+          "value": true,
+          "threshold": null
+        },
+        {
+          "id": "webp_timeline",
+          "status": "pass",
+          "value": 2250,
+          "threshold": null
+        },
+        {
+          "id": "cross_cell_spill",
+          "status": "pass",
+          "value": 72,
+          "threshold": 0
+        },
+        {
+          "id": "loop_seam",
+          "status": "needs-visual-review",
+          "value": 1.182468,
+          "threshold": null
+        }
+      ]
+    },
+    "C": {
+      "sheet_sha256": "17ed2177e88b45fd44078e03b2a3e798063ae8dfe41b2631d5368692f26ecc27",
+      "frame_count": 9,
+      "slicing": {
+        "source": "grid",
+        "rows": 3,
+        "cols": 3,
+        "rounding": "exact",
+        "mode": "ownership",
+        "threshold": 16,
+        "min_area": 4,
+        "attach_radius": 6,
+        "connectivity": 8,
+        "canvas": [
+          434,
+          418
+        ],
+        "padding": [
+          16,
+          0,
+          0,
+          0
+        ],
+        "registration": "frame pixel (u, v) = sheet pixel (u - padding[0] + cell x0, v - padding[1] + cell y0)",
+        "attached_px": 79967,
+        "cell_fallback_px": 55079,
+        "dropped_px": 0,
+        "haze": "keep",
+        "hidden_rgb": "zeroed (only visible pixels are copied)",
+        "method": "forge_core.ownership_slice (D14): 8-connected components of alpha > threshold with at least min_area px go whole to the cell holding most of their pixels; fainter visible pixels join the owner they reach within attach_radius steps; haze keep/drop decides the rest; one shared padding keeps registration"
+      },
+      "spill": {
+        "threshold": 16,
+        "min_area": 4,
+        "connectivity": 8,
+        "components": 20,
+        "crossing": [
+          {
+            "label": 4,
+            "area": 31243,
+            "bbox": [
+              826,
+              142,
+              1235,
+              388
+            ],
+            "owner": 2,
+            "owner_id": "r0c2",
+            "pixels_over": 244,
+            "overhang_px": 10,
+            "pixels_per_box": {
+              "r0c1": 244,
+              "r0c2": 30999
+            },
+            "pixels_outside_every_box": 0
+          },
+          {
+            "label": 18,
+            "area": 35196,
+            "bbox": [
+              834,
+              965,
+              1190,
+              1225
+            ],
+            "owner": 8,
+            "owner_id": "r2c2",
+            "pixels_over": 5,
+            "overhang_px": 2,
+            "pixels_per_box": {
+              "r2c1": 5,
+              "r2c2": 35191
+            },
+            "pixels_outside_every_box": 0
+          }
+        ],
+        "specks_crossing": 0,
+        "unboxed_components": 0,
+        "unboxed_px": 0,
+        "verdict": "spill",
+        "status": "resolved",
+        "background_share": 0.805614,
+        "note": "--slice ownership keeps each crossing component whole in its owner cell."
+      },
+      "quality": [
+        {
+          "id": "png_rgba_exact",
+          "status": "pass",
+          "value": true,
+          "threshold": null
+        },
+        {
+          "id": "atlas_rgba_exact",
+          "status": "pass",
+          "value": true,
+          "threshold": null
+        },
+        {
+          "id": "webp_timeline",
+          "status": "pass",
+          "value": 2250,
+          "threshold": null
+        },
+        {
+          "id": "cross_cell_spill",
+          "status": "pass",
+          "value": 249,
+          "threshold": 0
+        },
+        {
+          "id": "loop_seam",
+          "status": "needs-visual-review",
+          "value": 1.108887,
+          "threshold": null
+        }
+      ]
+    },
+    "D": {
+      "sheet_sha256": "799812953e323e5c14b0abffc7f6898a1140b376d2145c7640cc6fd931334744",
+      "frame_count": 9,
+      "slicing": {
+        "source": "grid",
+        "rows": 3,
+        "cols": 3,
+        "rounding": "exact",
+        "mode": "ownership",
+        "threshold": 16,
+        "min_area": 4,
+        "attach_radius": 6,
+        "connectivity": 8,
+        "canvas": [
+          418,
+          418
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "registration": "frame pixel (u, v) = sheet pixel (u - padding[0] + cell x0, v - padding[1] + cell y0)",
+        "attached_px": 90258,
+        "cell_fallback_px": 88826,
+        "dropped_px": 0,
+        "haze": "keep",
+        "hidden_rgb": "zeroed (only visible pixels are copied)",
+        "method": "forge_core.ownership_slice (D14): 8-connected components of alpha > threshold with at least min_area px go whole to the cell holding most of their pixels; fainter visible pixels join the owner they reach within attach_radius steps; haze keep/drop decides the rest; one shared padding keeps registration"
+      },
+      "spill": {
+        "threshold": 16,
+        "min_area": 4,
+        "connectivity": 8,
+        "components": 14,
+        "crossing": [],
+        "specks_crossing": 0,
+        "unboxed_components": 0,
+        "unboxed_px": 0,
+        "verdict": "clean",
+        "status": "clean",
+        "background_share": 0.77755,
+        "note": "--slice ownership keeps each crossing component whole in its owner cell."
+      },
+      "quality": [
+        {
+          "id": "png_rgba_exact",
+          "status": "pass",
+          "value": true,
+          "threshold": null
+        },
+        {
+          "id": "atlas_rgba_exact",
+          "status": "pass",
+          "value": true,
+          "threshold": null
+        },
+        {
+          "id": "webp_timeline",
+          "status": "pass",
+          "value": 2250,
+          "threshold": null
+        },
+        {
+          "id": "cross_cell_spill",
+          "status": "pass",
+          "value": 0,
+          "threshold": 0
+        },
+        {
+          "id": "loop_seam",
+          "status": "needs-visual-review",
+          "value": 0.995317,
+          "threshold": null
+        }
+      ]
+    },
+    "E": {
+      "sheet_sha256": "334f8d4b78517ef64377aaec99ad40cf4e0efbdc02c827f6729fde5dbb621e44",
+      "frame_count": 9,
+      "slicing": {
+        "source": "grid",
+        "rows": 3,
+        "cols": 3,
+        "rounding": "exact",
+        "mode": "ownership",
+        "threshold": 16,
+        "min_area": 4,
+        "attach_radius": 6,
+        "connectivity": 8,
+        "canvas": [
+          426,
+          418
+        ],
+        "padding": [
+          0,
+          0,
+          8,
+          0
+        ],
+        "registration": "frame pixel (u, v) = sheet pixel (u - padding[0] + cell x0, v - padding[1] + cell y0)",
+        "attached_px": 77677,
+        "cell_fallback_px": 52585,
+        "dropped_px": 0,
+        "haze": "keep",
+        "hidden_rgb": "zeroed (only visible pixels are copied)",
+        "method": "forge_core.ownership_slice (D14): 8-connected components of alpha > threshold with at least min_area px go whole to the cell holding most of their pixels; fainter visible pixels join the owner they reach within attach_radius steps; haze keep/drop decides the rest; one shared padding keeps registration"
+      },
+      "spill": {
+        "threshold": 16,
+        "min_area": 4,
+        "connectivity": 8,
+        "components": 14,
+        "crossing": [
+          {
+            "label": 8,
+            "area": 31552,
+            "bbox": [
+              7,
+              541,
+              420,
+              782
+            ],
+            "owner": 3,
+            "owner_id": "r1c0",
+            "pixels_over": 3,
+            "overhang_px": 2,
+            "pixels_per_box": {
+              "r1c0": 31549,
+              "r1c1": 3
+            },
+            "pixels_outside_every_box": 0
+          }
+        ],
+        "specks_crossing": 0,
+        "unboxed_components": 0,
+        "unboxed_px": 0,
+        "verdict": "spill",
+        "status": "resolved",
+        "background_share": 0.798759,
+        "note": "--slice ownership keeps each crossing component whole in its owner cell."
+      },
+      "quality": [
+        {
+          "id": "png_rgba_exact",
+          "status": "pass",
+          "value": true,
+          "threshold": null
+        },
+        {
+          "id": "atlas_rgba_exact",
+          "status": "pass",
+          "value": true,
+          "threshold": null
+        },
+        {
+          "id": "webp_timeline",
+          "status": "pass",
+          "value": 2250,
+          "threshold": null
+        },
+        {
+          "id": "cross_cell_spill",
+          "status": "pass",
+          "value": 3,
+          "threshold": 0
+        },
+        {
+          "id": "loop_seam",
+          "status": "needs-visual-review",
+          "value": 0.902729,
+          "threshold": null
+        }
+      ]
+    }
+  }
+}

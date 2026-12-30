@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "skills": [
+    "game-animation-pipeline",
+    "game-sprite-pipeline",
+    "game-audio-system",
+    "game-pixijs",
+    "game-mobile-optimization",
+    "game-lifecycle"
+  ],
+  "warnings": [
+    "No release action. Confirm local packaging separately if needed.",
+    "Respect restrictions even when consulting related skills."
+  ],
+  "missing": [],
+  "engine": "pixijs",
+  "engineVersion": "8",
+  "host": null,
+  "hostVersion": null,
+  "restrictions": [
+    "no deployment."
+  ],
+  "readOnlySkills": [],
+  "phase": null,
+  "platform": "mobile",
+  "language": null,
+  "genre": null,
+  "scope": null
+}

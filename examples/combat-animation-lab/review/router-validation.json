@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "count": 45,
+  "categories": {
+    "presentation": 8,
+    "collaboration": 1,
+    "architecture": 4,
+    "art": 9,
+    "qa": 3,
+    "gameplay": 6,
+    "engines": 8,
+    "design": 2,
+    "planning": 1,
+    "performance": 1,
+    "release": 1,
+    "routing": 1
+  }
+}

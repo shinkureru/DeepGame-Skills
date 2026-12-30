@@ -1,0 +1,34 @@
+[
+  {
+    "frame0": 0,
+    "pixelEqual": true
+  },
+  {
+    "frame0": 30,
+    "pixelEqual": true
+  },
+  {
+    "frame0": 45,
+    "pixelEqual": true
+  },
+  {
+    "frame0": 56,
+    "pixelEqual": true
+  },
+  {
+    "frame0": 69,
+    "pixelEqual": true
+  },
+  {
+    "frame0": 86,
+    "pixelEqual": true
+  },
+  {
+    "frame0": 119,
+    "pixelEqual": true
+  },
+  {
+    "frame0": 133,
+    "pixelEqual": true
+  }
+]

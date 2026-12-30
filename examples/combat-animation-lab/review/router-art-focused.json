@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "skills": [
+    "game-art-review"
+  ],
+  "warnings": [
+    "Scope is read-only. Do not modify files or deploy."
+  ],
+  "missing": [],
+  "engine": null,
+  "engineVersion": null,
+  "host": null,
+  "hostVersion": null,
+  "restrictions": [],
+  "readOnlySkills": [
+    "game-art-review"
+  ],
+  "phase": "review",
+  "platform": null,
+  "language": "zh-TW",
+  "genre": null,
+  "scope": "read-only"
+}

@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "browser": "159.0.8154.112",
+  "configuration": "Standalone file://, Chromium headless software-rendered, actual actor with FX and opt-in audio, 1280×900 viewport, 7.9 s",
+  "state": [
+    {
+      "clip": "idle",
+      "requested": "idle",
+      "before": "frames/idle_0.png",
+      "after": "frames/idle_1.png",
+      "reset": true
+    },
+    {
+      "clip": "charge",
+      "requested": "charge",
+      "before": "frames/charge_0.png",
+      "after": "frames/charge_1.png",
+      "reset": true
+    },
+    {
+      "clip": "dash",
+      "requested": "dash",
+      "before": "frames/dash_0.png",
+      "after": "frames/dash_1.png",
+      "reset": true
+    },
+    {
+      "clip": "attack",
+      "requested": "attack",
+      "before": "frames/attack_0.png",
+      "after": "frames/attack_1.png",
+      "reset": true
+    },
+    {
+      "clip": "combo",
+      "requested": "combo",
+      "before": "frames/attack_0.png",
+      "after": "frames/attack_1.png",
+      "reset": true
+    },
+    {
+      "clip": "jumpHeavy",
+      "requested": "jumpHeavy",
+      "before": "frames/jumpHeavy_0.png",
+      "after": "frames/jumpHeavy_1.png",
+      "reset": true
+    },
+    {
+      "clip": "ultimate",
+      "requested": "ultimate",
+      "before": "frames/ultimate_0.png",
+      "after": "frames/ultimate_1.png",
+      "reset": true
+    },
+    {
+      "clip": "recover",
+      "requested": "recover",
+      "before": "frames/recover_0.png",
+      "after": "frames/recover_1.png",
+      "reset": true
+    },
+    {
+      "clip": "backstep",
+      "requested": "backstep",
+      "before": "frames/backstep_0.png",
+      "after": "frames/backstep_1.png",
+      "reset": true
+    },
+    {
+      "clip": "hurt",
+      "requested": "hurt",
+      "before": "frames/hurt_0.png",
+      "after": "frames/hurt_1.png",
+      "reset": true
+    }
+  ],
+  "metrics": {
+    "meanFps": 39.58,
+    "p50ms": 16.7,
+    "p95ms": 66.6,
+    "p99ms": 150,
+    "maxMs": 333.3,
+    "samples": 312,
+    "actionsObserved": [
+      "idle",
+      "charge",
+      "dash",
+      "attack",
+      "combo",
+      "backstep",
+      "jumpHeavy",
+      "hurt",
+      "ultimate",
+      "recover"
+    ],
+    "renderer": "Canvas2D"
+  },
+  "sizes": [
+    {
+      "width": 1280,
+      "fits": true
+    },
+    {
+      "width": 390,
+      "fits": true
+    },
+    {
+      "width": 320,
+      "fits": true
+    }
+  ],
+  "errors": [],
+  "httpRequests": []
+}

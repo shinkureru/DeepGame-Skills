@@ -1,0 +1,19 @@
+{
+  "status": "clarify",
+  "skills": [],
+  "warnings": [
+    "No precise skill trigger; clarify goal without loading every skill."
+  ],
+  "missing": [],
+  "engine": null,
+  "engineVersion": null,
+  "host": null,
+  "hostVersion": null,
+  "restrictions": [],
+  "readOnlySkills": [],
+  "phase": "review",
+  "platform": "web",
+  "language": null,
+  "genre": null,
+  "scope": null
+}

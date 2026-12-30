@@ -1,0 +1,93 @@
+{
+  "source": "Built-in ImageGen; original assets generated for this project; no external paid image API",
+  "stageFootFraction": 0.8342189160467588,
+  "assets": [
+    {
+      "asset": "character-reference.png",
+      "role": "original protagonist reference, no rig/animation",
+      "format": "PNG",
+      "size": [
+        1230,
+        1278
+      ],
+      "mode": "RGBA",
+      "bytes": 827239,
+      "sha256": "6ae2841ff44aa7fa90afc578a839549dde037867be4f020a32d6257abc263932",
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "alphaBBox": [
+        0,
+        0,
+        1229,
+        1278
+      ],
+      "fullyTransparentPixels": 1183329
+    },
+    {
+      "asset": "stage.png",
+      "role": "original full stage matte",
+      "format": "PNG",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "bytes": 2028355,
+      "sha256": "5a58d72d5da46478a73802559b441b3ce19bfe10be1c254a317dda1e41fc0a15"
+    },
+    {
+      "asset": "stage.webp",
+      "role": "stage runtime derivative; WebP quality 93",
+      "format": "WEBP",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "bytes": 210420,
+      "sha256": "e88616f39355eb750f044ecd88e5b53a50fdb3b94a5ae0992face9bce76ffe30"
+    },
+    {
+      "asset": "sentinel.png",
+      "role": "original neutral stance RX training sentinel cutout; not animation",
+      "format": "PNG",
+      "size": [
+        1199,
+        1312
+      ],
+      "mode": "RGBA",
+      "bytes": 1736223,
+      "sha256": "cc4ae628f3670b21134e3457cb60d0a67e82c1eff92d3646a606dccf636cf384",
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "alphaBBox": [
+        58,
+        15,
+        1098,
+        1288
+      ],
+      "fullyTransparentPixels": 811884
+    },
+    {
+      "asset": "sentinel.webp",
+      "role": "runtime sentinel derivative; WebP quality 94; resized contain to 720",
+      "format": "WEBP",
+      "size": [
+        658,
+        720
+      ],
+      "mode": "RGBA",
+      "bytes": 120116,
+      "sha256": "048e9192dbd1197908f7d18f5c8ab1fb297fcf219e9b7bca22c295a6c586b9cd",
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "alphaBBox": [
+        32,
+        8,
+        553,
+        707
+      ],
+      "fullyTransparentPixels": 244085
+    }
+  ]
+}

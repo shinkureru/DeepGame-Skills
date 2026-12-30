@@ -1,0 +1,139 @@
+{
+  "trials": [
+    {
+      "kind": "charge",
+      "visible": 17479,
+      "opaque": 0,
+      "deterministic": true,
+      "animated": true,
+      "seeded": true,
+      "facingChanges": true,
+      "alphaReduction": 0.43608582744347035,
+      "noEffectAtEnd": true
+    },
+    {
+      "kind": "dash",
+      "visible": 23766,
+      "opaque": 1,
+      "deterministic": true,
+      "animated": true,
+      "seeded": true,
+      "facingChanges": true,
+      "alphaReduction": 0.5907165680875655,
+      "noEffectAtEnd": true
+    },
+    {
+      "kind": "slash",
+      "visible": 43839,
+      "opaque": 625,
+      "deterministic": true,
+      "animated": true,
+      "seeded": true,
+      "facingChanges": true,
+      "alphaReduction": 0.48015142066434224,
+      "noEffectAtEnd": true
+    },
+    {
+      "kind": "heavy",
+      "visible": 59117,
+      "opaque": 899,
+      "deterministic": true,
+      "animated": true,
+      "seeded": true,
+      "facingChanges": true,
+      "alphaReduction": 0.41335374585311,
+      "noEffectAtEnd": true
+    },
+    {
+      "kind": "ultimate",
+      "visible": 161926,
+      "opaque": 3301,
+      "deterministic": true,
+      "animated": true,
+      "seeded": true,
+      "facingChanges": true,
+      "alphaReduction": 0.3926812967630764,
+      "noEffectAtEnd": true
+    },
+    {
+      "kind": "impact",
+      "visible": 29240,
+      "opaque": 63,
+      "deterministic": true,
+      "animated": true,
+      "seeded": true,
+      "facingChanges": true,
+      "alphaReduction": 0.46107658471193447,
+      "noEffectAtEnd": true
+    },
+    {
+      "kind": "backstep",
+      "visible": 22238,
+      "opaque": 0,
+      "deterministic": true,
+      "animated": true,
+      "seeded": true,
+      "facingChanges": true,
+      "alphaReduction": 0.5777510772290355,
+      "noEffectAtEnd": true
+    },
+    {
+      "kind": "hurt",
+      "visible": 11660,
+      "opaque": 38,
+      "deterministic": true,
+      "animated": true,
+      "seeded": true,
+      "facingChanges": true,
+      "alphaReduction": 0.4567564630373079,
+      "noEffectAtEnd": true
+    },
+    {
+      "kind": "recovery",
+      "visible": 952,
+      "opaque": 0,
+      "deterministic": true,
+      "animated": true,
+      "seeded": true,
+      "facingChanges": true,
+      "alphaReduction": 0.6479381443298968,
+      "noEffectAtEnd": true
+    }
+  ],
+  "invalidIgnored": true,
+  "contextRestored": true,
+  "state": {
+    "alpha": 0.43,
+    "mode": "multiply",
+    "lineWidth": 3.0999999046325684,
+    "e": 3,
+    "f": 5
+  },
+  "bench": {
+    "high": {
+      "width": 1280,
+      "height": 720,
+      "samples": 88,
+      "p50Ms": 13.600000000093132,
+      "p95Ms": 28.699999999720603,
+      "maxMs": 39.60000000009313
+    },
+    "low": {
+      "width": 1280,
+      "height": 720,
+      "samples": 88,
+      "p50Ms": 11.5,
+      "p95Ms": 21.90000000037253,
+      "maxMs": 41.5
+    },
+    "lowOverlay625": {
+      "width": 800,
+      "height": 450,
+      "samples": 88,
+      "p50Ms": 7.7999999998137355,
+      "p95Ms": 13.5,
+      "maxMs": 115.3000000002794
+    }
+  },
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.112 Safari/537.36"
+}

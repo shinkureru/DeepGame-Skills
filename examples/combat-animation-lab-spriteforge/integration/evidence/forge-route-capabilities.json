@@ -1,0 +1,142 @@
+{
+  "tool": {
+    "name": "forge_doctor",
+    "version": "1.2.1"
+  },
+  "hostTools": [
+    "image_gen",
+    "image_edit"
+  ],
+  "checks": [
+    {
+      "id": "python.version",
+      "status": "OK",
+      "detail": "Python 3.12.16"
+    },
+    {
+      "id": "deps.numpy",
+      "status": "OK",
+      "detail": "2.3.5"
+    },
+    {
+      "id": "deps.Pillow",
+      "status": "OK",
+      "detail": "13.0.0"
+    },
+    {
+      "id": "deps.scipy",
+      "status": "OK",
+      "detail": "1.17.0"
+    },
+    {
+      "id": "deps.resvg-py",
+      "status": "MISSING",
+      "detail": "not installed; needed for codeart2d SVG rendering (PixelSpec needs only numpy and Pillow)"
+    },
+    {
+      "id": "encoding.stdout",
+      "status": "OK",
+      "detail": "stdout=utf-8"
+    },
+    {
+      "id": "skills.present",
+      "status": "OK",
+      "detail": "isolated CODEX_HOME/skills: all 5 skills"
+    },
+    {
+      "id": "skills.vendored",
+      "status": "OK",
+      "detail": "vendored shared files agree across skills"
+    },
+    {
+      "id": "skills.install",
+      "status": "OK",
+      "detail": "242 files match the install manifest (source b04eff2879d7)"
+    },
+    {
+      "id": "ffmpeg",
+      "status": "OK",
+      "detail": "7.1.6-0+deb13u1"
+    },
+    {
+      "id": "media.host-tools",
+      "status": "OK",
+      "detail": "declared: image_gen, image_edit"
+    },
+    {
+      "id": "media.config",
+      "status": "OK",
+      "detail": "no user config file at ~/.config/agent-sprite-forge/config.json (optional: API keys may also come from the environment)"
+    },
+    {
+      "id": "media.api.openai",
+      "status": "MISSING",
+      "detail": "OPENAI_API_KEY is not configured"
+    },
+    {
+      "id": "media.api.gemini",
+      "status": "MISSING",
+      "detail": "GOOGLE_API_KEY or GEMINI_API_KEY is not configured"
+    },
+    {
+      "id": "media.api.xai",
+      "status": "MISSING",
+      "detail": "XAI_API_KEY is not configured"
+    },
+    {
+      "id": "media.api.byteplus",
+      "status": "MISSING",
+      "detail": "ARK_API_KEY is not configured"
+    },
+    {
+      "id": "media.api.fal",
+      "status": "MISSING",
+      "detail": "FAL_KEY is not configured"
+    },
+    {
+      "id": "cli.codex",
+      "status": "OK",
+      "detail": "codex-cli 0.172.0-alpha.2"
+    },
+    {
+      "id": "cli.agy",
+      "status": "MISSING",
+      "detail": "Antigravity CLI not found on PATH"
+    },
+    {
+      "id": "cli.grok",
+      "status": "MISSING",
+      "detail": "Grok Build CLI not found on PATH or in $GROK_HOME/bin"
+    },
+    {
+      "id": "route.codex-cli:image_gen",
+      "status": "UNKNOWN",
+      "detail": "PRESENT: no proof for this version"
+    }
+  ],
+  "routeOrder": {
+    "image": [
+      "host_image",
+      "local:codex-cli",
+      "codeart2d"
+    ],
+    "image_edit": [
+      "host_image_edit",
+      "local:codex-cli",
+      "codeart2d"
+    ],
+    "video": [
+      "codeart2d"
+    ]
+  },
+  "apiKeys": {
+    "openai": false,
+    "gemini": false,
+    "xai": false,
+    "byteplus": false,
+    "fal": false
+  },
+  "videoRoute": "none",
+  "isolatedCodexLoginStatus": "Not logged in",
+  "actualArtSource": "Built-in ImageGen in current host; not shell Codex CLI; no API key calls"
+}

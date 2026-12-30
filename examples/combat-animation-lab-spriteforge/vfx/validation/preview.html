@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Storm blade effects / DeepGame</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;width:1360px;background:#080d1c;color:#ecf7ff;font:16px system-ui}
+main{padding:35px 43px 40px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;padding:0 2px 19px;margin-bottom:20px;border-bottom:1px solid #27415e}
+.eyebrow,.footer,.id{font:11px ui-monospace,monospace;letter-spacing:.2em;color:#97b5ce}
+.eyebrow{color:#84e6ff;font-weight:700;display:flex;gap:11px;align-items:center}
+.eyebrow::before{content:"";display:block;width:15px;height:1px;background:#9be9ff}
+h1{margin:6px 0 0;font-size:42px;font-weight:670;letter-spacing:-.06em}
+.top .footer{text-align:right;line-height:1.8}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:linear-gradient(152deg,#111f36,#0c1226 53%,#151d38);border:1px solid #293a57;position:relative;overflow:hidden;border-radius:12px}
+.card canvas{display:block;width:100%;height:auto}
+.legend{position:absolute;bottom:12px;left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.legend strong{font-size:14px;letter-spacing:.013em;font-weight:550}
+.legend .id{font-size:9px;color:#7f9fbf}
+#bars{margin-top:20px;display:flex;justify-content:space-between;color:#82a3c1}
+</style>
+<main><div class="top"><div><div class="eyebrow">DEEPGAME / COMBAT ANIMATION LAB</div><h1>Storm blade / effects plates</h1></div>
+<div class="footer">SEPARATE VFX PASS • ACTOR LAYER HIDDEN<br>PURE 2D / ORIGINAL PROCEDURAL EFFECTS</div></div>
+<div id="grid"></div><div id="bars" class="footer"><span>PALETTE / NIGHT INK · AZURE · ICE WHITE</span><span>09 CUES / FIXED SEED 0417</span></div></main>
+<script type="module">
+import {drawVfx,VFX_DURATION_MS} from './vfx.js'
+window.drawVfx=drawVfx; window.kinds=Object.keys(VFX_DURATION_MS)
+const names = [
+ ['charge','Blade charge',.56,105,90,.98], ['dash','Ground dash',.32,267,79,.84], ['slash','Iaijutsu arc',.34,122,105,.64],
+ ['heavy','Skyfall impact',.37,104,73,.61], ['ultimate','Rift severance',.39,91,110,.59], ['impact','Contact burst',.18,210,99,1.03],
+ ['backstep','Reverse dash',.37,127,86,.89], ['hurt','Glancing hit',.14,200,92,1.04], ['recovery','Residual discharge',.36,155,92,1.16],
+]
+names.forEach(([kind,label,progress,x,y,scale],i)=>{
+ const card=document.createElement('div'); card.className='card'
+ const cv=document.createElement('canvas'); cv.width=816;cv.height=396
+ const size=34
+ const c=cv.getContext('2d'); c.scale(2,2)
+ c.strokeStyle='#243a58'; c.lineWidth=.6
+ for(let j=0;j<13;j++){c.beginPath();c.moveTo(j*size,0);c.lineTo(j*size,198);c.stroke()}
+ for(let j=0;j<6;j++){c.beginPath();c.moveTo(0,j*size);c.lineTo(408,j*size);c.stroke()}
+ c.fillStyle='#6f9bbd'; c.fillRect(x-2,y-.5,4,1); c.fillRect(x-.5,y-2,1,4)
+ drawVfx(c,{kind,progress,x,y,scale,seed:417,variant:2})
+ const info=document.createElement('div');info.className='legend'
+ const display=document.createElement('strong');display.textContent=label
+ const id=document.createElement('span');id.className='id';id.textContent=`0${i+1} / ${Math.round(progress*100)}%`
+ info.append(display,id);card.append(cv,info);document.querySelector('#grid').append(card)
+})
+window.ready=true
+</script>

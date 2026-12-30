@@ -1,0 +1,14 @@
+✔ disabled, idle, return, invalid states do not touch Canvas (3.961897ms)
+✔ seek/replay is value-deterministic and input is read-only (21.489268ms)
+✔ ground effects stay under; contact before/on/after exact contact sample (11.662319ms)
+✔ only the six most recent valid samples draw, never full-stage vectors (1.239414ms)
+✔ reduced motion retains cues, not strokes or full particles (0.942713ms)
+✔ worst case at most 23 paints per scene frame, and state restored on exception (160.690387ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 754.298119

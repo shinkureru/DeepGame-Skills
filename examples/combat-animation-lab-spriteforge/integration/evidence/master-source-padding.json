@@ -1,0 +1,18 @@
+{
+  "schema": "deepgame.forge-master-input.v1",
+  "source": "../art/character-reference.png",
+  "sha256": "6ae2841ff44aa7fa90afc578a839549dde037867be4f020a32d6257abc263932",
+  "size": [
+    1230,
+    1278
+  ],
+  "padding_px": [
+    32,
+    32,
+    32,
+    32
+  ],
+  "padded_file": "character-reference-padded.png",
+  "padded_sha256": "06d390ee26d1929350ce6bf25bb4f1d0544935848c07685ed769187ce7a2f150",
+  "interior_equal": true
+}

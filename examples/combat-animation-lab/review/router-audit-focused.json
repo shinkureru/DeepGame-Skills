@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "skills": [
+    "game-performance-profiling",
+    "game-independent-audit",
+    "game-lifecycle",
+    "game-system-testing"
+  ],
+  "warnings": [
+    "Scope is read-only. Do not modify files or deploy."
+  ],
+  "missing": [],
+  "engine": null,
+  "engineVersion": null,
+  "host": null,
+  "hostVersion": null,
+  "restrictions": [],
+  "readOnlySkills": [
+    "game-independent-audit",
+    "game-lifecycle",
+    "game-performance-profiling",
+    "game-system-testing"
+  ],
+  "phase": "qa",
+  "platform": "web",
+  "language": null,
+  "genre": null,
+  "scope": "read-only"
+}

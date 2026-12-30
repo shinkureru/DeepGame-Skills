@@ -1,0 +1,132 @@
+$ cat VERSION
+1.1.0
+
+$ python3 scripts/deepgame.py validate
+{
+  "status": "PASS",
+  "count": 45,
+  "categories": {
+    "presentation": 8,
+    "collaboration": 1,
+    "architecture": 4,
+    "art": 9,
+    "qa": 3,
+    "gameplay": 6,
+    "engines": 8,
+    "design": 2,
+    "planning": 1,
+    "performance": 1,
+    "release": 1,
+    "routing": 1
+  }
+}
+
+$ python3 scripts/deepgame.py route --request "設定日系奇幻展示的視覺風格指南"
+{
+  "status": "ok",
+  "skills": [
+    "game-art-direction"
+  ],
+  "warnings": [],
+  "missing": [],
+  "engine": null,
+  "engineVersion": null,
+  "host": null,
+  "hostVersion": null,
+  "restrictions": [],
+  "readOnlySkills": [],
+  "phase": null,
+  "platform": null,
+  "language": null,
+  "genre": null,
+  "scope": null
+}
+
+$ python3 scripts/deepgame.py route --request "幫我設計一個俯視角 2.5D 遊戲角色"
+{
+  "status": "ok",
+  "skills": [
+    "game-character-art"
+  ],
+  "warnings": [],
+  "missing": [],
+  "engine": null,
+  "engineVersion": null,
+  "host": null,
+  "hostVersion": null,
+  "restrictions": [],
+  "readOnlySkills": [],
+  "phase": null,
+  "platform": null,
+  "language": null,
+  "genre": null,
+  "scope": null
+}
+
+$ python3 scripts/deepgame.py route --request "用 Blender 製作 3D 模型供離線轉繪"
+{
+  "status": "ok",
+  "skills": [
+    "game-3d-asset-pipeline",
+    "game-lifecycle"
+  ],
+  "warnings": [],
+  "missing": [],
+  "engine": null,
+  "engineVersion": null,
+  "host": null,
+  "hostVersion": null,
+  "restrictions": [],
+  "readOnlySkills": [],
+  "phase": null,
+  "platform": null,
+  "language": null,
+  "genre": null,
+  "scope": null
+}
+
+$ python3 scripts/deepgame.py route --request "Make a 3D rig-ready model of a Japanese fantasy swordsman in Blender, with mesh hierarchy and consistent orthographic projection."
+{
+  "status": "clarify",
+  "skills": [],
+  "warnings": [
+    "No precise skill trigger; clarify goal without loading every skill."
+  ],
+  "missing": [],
+  "engine": null,
+  "engineVersion": null,
+  "host": null,
+  "hostVersion": null,
+  "restrictions": [],
+  "readOnlySkills": [],
+  "phase": null,
+  "platform": null,
+  "language": null,
+  "genre": null,
+  "scope": null
+}
+
+$ python3 scripts/deepgame.py route --request "檢查畫風一致性" --scope read-only
+{
+  "status": "ok",
+  "skills": [
+    "game-art-review"
+  ],
+  "warnings": [
+    "Scope is read-only. Do not modify files or deploy."
+  ],
+  "missing": [],
+  "engine": null,
+  "engineVersion": null,
+  "host": null,
+  "hostVersion": null,
+  "restrictions": [],
+  "readOnlySkills": [
+    "game-art-review"
+  ],
+  "phase": null,
+  "platform": null,
+  "language": null,
+  "genre": null,
+  "scope": "read-only"
+}

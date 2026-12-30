@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "externalRequests": [],
+  "frameOn": {
+    "action": "ultimate",
+    "file": "frames/ultimate_5.png",
+    "time": 5120,
+    "duration": 6770
+  },
+  "fxPixelsOn": 101244,
+  "frameOff": {
+    "action": "ultimate",
+    "file": "frames/ultimate_5.png",
+    "time": 5120,
+    "duration": 6770
+  },
+  "fxPixelsOff": 0,
+  "loopWrapped": {
+    "action": "idle",
+    "file": "frames/idle_0.png",
+    "time": 158.4000000000001,
+    "duration": 6770
+  },
+  "loopOffStops": {
+    "action": "idle",
+    "file": "frames/idle_0.png",
+    "time": 6769.99,
+    "duration": 6770
+  }
+}

@@ -1,0 +1,341 @@
+{
+  "status": "PASS",
+  "scope": "Asset sampling/atlas integrity only; no claim of quality, independent acceptance or real-time FPS.",
+  "alphaChange": "Percent of cell pixels whose alpha changed by >= 32/255; RGBA and alpha uniqueness are separate. Low delta may be an intentional held pose.",
+  "manifest": "manifest.json",
+  "manifestSha256": "22449162594269c8ccf942cce30d0f71530864bfaaa2f5cd6677f53ad4b10f70",
+  "atlas": "atlas.png",
+  "atlasSha256": "edc2ff1cd81faac1ad5f44f06f7a1da5bbdda949e26891a0c8bdfed0237ca92f",
+  "atlasPx": [
+    3840,
+    3840
+  ],
+  "cellPx": [
+    320,
+    320
+  ],
+  "fps": 24,
+  "totalFrames": 136,
+  "gameplayTimebase": "No effect on gameplay events.",
+  "ground": [
+    160.0,
+    245.23
+  ],
+  "issues": [],
+  "trackingInvalid": [],
+  "clips": [
+    {
+      "action": "idle",
+      "start": 0,
+      "frames": 24,
+      "durationMs": 1000.0,
+      "uniqueRgba": 23,
+      "uniqueSilhouette": 23,
+      "duplicateRgbaLocalFrames": [],
+      "unchangedEdgeLocalFrames": [],
+      "minimumEdgeMarginsLTRB": [
+        123,
+        90,
+        94,
+        59
+      ],
+      "blankLocalFrames": [],
+      "croppedLocalFrames": [],
+      "medianAdjacentAlphaChangePct": 0.26,
+      "maxAdjacentAlphaChangePct": 0.36,
+      "firstToLastAlphaChangePct": 0.0,
+      "boundaryFromPreviousAlphaChangePct": null,
+      "contactLocalFrame": null,
+      "contactTimestampMs": null,
+      "contactTrack": null,
+      "maxTipStepPx": 0.64,
+      "nearContactTipStepPx": null
+    },
+    {
+      "action": "charge",
+      "start": 24,
+      "frames": 16,
+      "durationMs": 666.67,
+      "uniqueRgba": 15,
+      "uniqueSilhouette": 15,
+      "duplicateRgbaLocalFrames": [
+        15
+      ],
+      "unchangedEdgeLocalFrames": [
+        15
+      ],
+      "minimumEdgeMarginsLTRB": [
+        55,
+        92,
+        94,
+        59
+      ],
+      "blankLocalFrames": [],
+      "croppedLocalFrames": [],
+      "medianAdjacentAlphaChangePct": 0.55,
+      "maxAdjacentAlphaChangePct": 1.8,
+      "firstToLastAlphaChangePct": 3.94,
+      "boundaryFromPreviousAlphaChangePct": 0.0,
+      "contactLocalFrame": null,
+      "contactTimestampMs": null,
+      "contactTrack": null,
+      "maxTipStepPx": 51.26,
+      "nearContactTipStepPx": null
+    },
+    {
+      "action": "dash",
+      "start": 40,
+      "frames": 10,
+      "durationMs": 416.67,
+      "uniqueRgba": 10,
+      "uniqueSilhouette": 10,
+      "duplicateRgbaLocalFrames": [],
+      "unchangedEdgeLocalFrames": [],
+      "minimumEdgeMarginsLTRB": [
+        55,
+        96,
+        110,
+        57
+      ],
+      "blankLocalFrames": [],
+      "croppedLocalFrames": [],
+      "medianAdjacentAlphaChangePct": 2.06,
+      "maxAdjacentAlphaChangePct": 6.76,
+      "firstToLastAlphaChangePct": 5.83,
+      "boundaryFromPreviousAlphaChangePct": 0.0,
+      "contactLocalFrame": null,
+      "contactTimestampMs": null,
+      "contactTrack": null,
+      "maxTipStepPx": 16.79,
+      "nearContactTipStepPx": null
+    },
+    {
+      "action": "hit1",
+      "start": 50,
+      "frames": 14,
+      "durationMs": 583.33,
+      "uniqueRgba": 14,
+      "uniqueSilhouette": 14,
+      "duplicateRgbaLocalFrames": [],
+      "unchangedEdgeLocalFrames": [],
+      "minimumEdgeMarginsLTRB": [
+        77,
+        97,
+        46,
+        57
+      ],
+      "blankLocalFrames": [],
+      "croppedLocalFrames": [],
+      "medianAdjacentAlphaChangePct": 1.96,
+      "maxAdjacentAlphaChangePct": 4.31,
+      "firstToLastAlphaChangePct": 3.14,
+      "boundaryFromPreviousAlphaChangePct": 0.0,
+      "contactLocalFrame": 6,
+      "contactTimestampMs": 250.0,
+      "contactTrack": {
+        "guard": [
+          201.77,
+          169.12
+        ],
+        "tip": [
+          261.31,
+          178.8
+        ],
+        "footR": [
+          181.28,
+          257.67
+        ],
+        "footL": [
+          142.09,
+          233.04
+        ]
+      },
+      "maxTipStepPx": 119.08,
+      "nearContactTipStepPx": [
+        119.08,
+        51.43,
+        15.71,
+        6.2
+      ]
+    },
+    {
+      "action": "hit2",
+      "start": 64,
+      "frames": 14,
+      "durationMs": 583.33,
+      "uniqueRgba": 14,
+      "uniqueSilhouette": 14,
+      "duplicateRgbaLocalFrames": [],
+      "unchangedEdgeLocalFrames": [],
+      "minimumEdgeMarginsLTRB": [
+        102,
+        78,
+        49,
+        57
+      ],
+      "blankLocalFrames": [],
+      "croppedLocalFrames": [],
+      "medianAdjacentAlphaChangePct": 1.75,
+      "maxAdjacentAlphaChangePct": 3.04,
+      "firstToLastAlphaChangePct": 4.38,
+      "boundaryFromPreviousAlphaChangePct": 0.0,
+      "contactLocalFrame": 5,
+      "contactTimestampMs": 208.33,
+      "contactTrack": {
+        "guard": [
+          200.52,
+          160.04
+        ],
+        "tip": [
+          261.86,
+          159.37
+        ],
+        "footR": [
+          181.28,
+          257.67
+        ],
+        "footL": [
+          142.76,
+          232.11
+        ]
+      },
+      "maxTipStepPx": 57.43,
+      "nearContactTipStepPx": [
+        14.39,
+        17.42,
+        57.43,
+        37.73
+      ]
+    },
+    {
+      "action": "hit3",
+      "start": 78,
+      "frames": 18,
+      "durationMs": 750.0,
+      "uniqueRgba": 18,
+      "uniqueSilhouette": 18,
+      "duplicateRgbaLocalFrames": [],
+      "unchangedEdgeLocalFrames": [],
+      "minimumEdgeMarginsLTRB": [
+        75,
+        60,
+        61,
+        57
+      ],
+      "blankLocalFrames": [],
+      "croppedLocalFrames": [],
+      "medianAdjacentAlphaChangePct": 1.6,
+      "maxAdjacentAlphaChangePct": 4.45,
+      "firstToLastAlphaChangePct": 5.71,
+      "boundaryFromPreviousAlphaChangePct": 0.0,
+      "contactLocalFrame": 8,
+      "contactTimestampMs": 333.33,
+      "contactTrack": {
+        "guard": [
+          200.06,
+          183.8
+        ],
+        "tip": [
+          259.72,
+          215.94
+        ],
+        "footR": [
+          181.28,
+          257.67
+        ],
+        "footL": [
+          142.09,
+          233.04
+        ]
+      },
+      "maxTipStepPx": 96.13,
+      "nearContactTipStepPx": [
+        93.0,
+        96.13,
+        20.66,
+        12.75
+      ]
+    },
+    {
+      "action": "recover",
+      "start": 96,
+      "frames": 16,
+      "durationMs": 666.67,
+      "uniqueRgba": 16,
+      "uniqueSilhouette": 16,
+      "duplicateRgbaLocalFrames": [],
+      "unchangedEdgeLocalFrames": [],
+      "minimumEdgeMarginsLTRB": [
+        128,
+        95,
+        77,
+        57
+      ],
+      "blankLocalFrames": [],
+      "croppedLocalFrames": [],
+      "medianAdjacentAlphaChangePct": 1.23,
+      "maxAdjacentAlphaChangePct": 2.0,
+      "firstToLastAlphaChangePct": 5.16,
+      "boundaryFromPreviousAlphaChangePct": 0.0,
+      "contactLocalFrame": null,
+      "contactTimestampMs": null,
+      "contactTrack": null,
+      "maxTipStepPx": 14.94,
+      "nearContactTipStepPx": null
+    },
+    {
+      "action": "backstep",
+      "start": 112,
+      "frames": 12,
+      "durationMs": 500.0,
+      "uniqueRgba": 12,
+      "uniqueSilhouette": 12,
+      "duplicateRgbaLocalFrames": [],
+      "unchangedEdgeLocalFrames": [],
+      "minimumEdgeMarginsLTRB": [
+        109,
+        75,
+        91,
+        57
+      ],
+      "blankLocalFrames": [],
+      "croppedLocalFrames": [],
+      "medianAdjacentAlphaChangePct": 2.64,
+      "maxAdjacentAlphaChangePct": 5.58,
+      "firstToLastAlphaChangePct": 2.95,
+      "boundaryFromPreviousAlphaChangePct": 0.0,
+      "contactLocalFrame": null,
+      "contactTimestampMs": null,
+      "contactTrack": null,
+      "maxTipStepPx": 16.08,
+      "nearContactTipStepPx": null
+    },
+    {
+      "action": "return",
+      "start": 124,
+      "frames": 12,
+      "durationMs": 500.0,
+      "uniqueRgba": 12,
+      "uniqueSilhouette": 12,
+      "duplicateRgbaLocalFrames": [],
+      "unchangedEdgeLocalFrames": [],
+      "minimumEdgeMarginsLTRB": [
+        117,
+        92,
+        94,
+        58
+      ],
+      "blankLocalFrames": [],
+      "croppedLocalFrames": [],
+      "medianAdjacentAlphaChangePct": 0.71,
+      "maxAdjacentAlphaChangePct": 1.96,
+      "firstToLastAlphaChangePct": 2.99,
+      "boundaryFromPreviousAlphaChangePct": 0.0,
+      "contactLocalFrame": null,
+      "contactTimestampMs": null,
+      "contactTrack": null,
+      "maxTipStepPx": 7.27,
+      "nearContactTipStepPx": null
+    }
+  ]
+}

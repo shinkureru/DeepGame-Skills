@@ -1,0 +1,22 @@
+{
+  "schema": "generate2dsprite.master_spec.v1",
+  "name": "silver-tempest",
+  "subject": "an original white-haired male swordsman with a katana",
+  "identity": "White layered swept hair with a short low tie, dark navy high-collar coat with split gray-edged tails and deep gray layered trousers, pale white left shoulder mantle with a small brass clasp, two dark waist belts, turquoise twin cord at left hip, wrapped shin guards and dark boots, one silver katana with brass guard held in near hand. Crisp 2D anime cel shading.",
+  "pose": null,
+  "recap": "original white-haired male swordsman with a katana (White layered swept hair with a short low tie, dark navy high-collar coat with split gray-edged tails and deep gray layered trousers, pale white left shoulder mantle with a small brass clasp, two dark waist belts, turquoise twin cord at left hip, wrapped shin guards and dark boots, one silver katana with brass guard held in near hand. Crisp 2D anime cel shading)",
+  "facing": "right",
+  "facing_parts": null,
+  "view": null,
+  "class": "hero",
+  "finish": "hd",
+  "key": "#FF00FF",
+  "genre": "a pure side-view 2D fighting demo",
+  "pronoun": "they",
+  "identity_ref": null,
+  "style_ref": null,
+  "allowed_text": null,
+  "extra_bans": [],
+  "opaque_parts": null,
+  "extra": null
+}

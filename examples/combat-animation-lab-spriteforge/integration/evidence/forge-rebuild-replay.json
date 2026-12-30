@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "files_compared": 62,
+  "identical": 62,
+  "different": [],
+  "scope": "Two real local rebuilds from same registered inputs, Forge pin and toolchain; no claim across tool versions.",
+  "pinned_output_sha256": {
+    "aseprite/aseprite/silver-tempest.json": "b8bf37910f1c765ac26631233e718fbbc7773d8672c54a86f0ed2508f19b360a",
+    "aseprite/aseprite/silver-tempest.png": "78bf9b95828302ffd7db3c60224a5939fbd61da68274905dff80199152ad4315",
+    "clips/animation-clips.json": "7bc7f93416be1df47b1a6a6ec9ff88b72ade53afb505b472f2bb65108bcd0169"
+  }
+}

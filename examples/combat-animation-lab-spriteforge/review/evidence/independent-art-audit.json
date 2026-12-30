@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "clipCount": 10,
+  "decodeUnique": 45,
+  "playedPositions": 49,
+  "events": 13,
+  "alphaEdgeMinPixels": [
+    60,
+    54,
+    51,
+    71
+  ],
+  "groundPoseLowestPixelMinusPivotMinMax": [
+    0,
+    3
+  ],
+  "rawSheets": [
+    {
+      "name": "sheet-A.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha0": 399788,
+      "alpha255": 683,
+      "highAlpha249To255": 262396
+    },
+    {
+      "name": "sheet-B.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha0": 711175,
+      "alpha255": 2160,
+      "highAlpha249To255": 275983
+    },
+    {
+      "name": "sheet-C.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha0": 1131808,
+      "alpha255": 1918,
+      "highAlpha249To255": 246123
+    },
+    {
+      "name": "sheet-D.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha0": 1043631,
+      "alpha255": 1914,
+      "highAlpha249To255": 286772
+    },
+    {
+      "name": "sheet-E.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha0": 1125806,
+      "alpha255": 2550,
+      "highAlpha249To255": 258330
+    }
+  ],
+  "isolatedCodexSkillDefinitions": {
+    "deepgame": 45,
+    "forge": 5,
+    "recognized": 50
+  }
+}

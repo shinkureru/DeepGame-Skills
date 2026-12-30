@@ -1,0 +1,28 @@
+{
+  "character": "Tideglass Ronin / 潮璃",
+  "coordinates": {"up":"+Z","forward":"+X","right":"-Y","units":"metres","rotation":"local XYZ Euler radians; identity rest, rest local translations align to global axes"},
+  "camera": {"position":[4,-8,5.4],"target":[0,0,1.15],"orthographicScale":3.9},
+  "joints": {
+    "root":{"parent":null,"rest":[0,0,0]},
+    "pelvis":{"parent":"root","rest":[0,0,1.06]},
+    "spine":{"parent":"pelvis","rest":[0,0,1.245]},
+    "head":{"parent":"spine","rest":[0.013,0,1.724]},
+    "shoulder.R":{"parent":"spine","rest":[0,-0.243,1.578]},
+    "elbow.R":{"parent":"shoulder.R","rest":[0.020,-0.305,1.299]},
+    "wrist.R":{"parent":"elbow.R","rest":[0.040,-0.337,1.048]},
+    "shoulder.L":{"parent":"spine","rest":[0,0.243,1.578]},
+    "elbow.L":{"parent":"shoulder.L","rest":[0.020,0.305,1.299]},
+    "wrist.L":{"parent":"elbow.L","rest":[0.040,0.337,1.048]},
+    "hip.R":{"parent":"pelvis","rest":[0,-0.128,1.037]},
+    "knee.R":{"parent":"hip.R","rest":[0.033,-0.142,0.579]},
+    "ankle.R":{"parent":"knee.R","rest":[-0.009,-0.154,0.148]},
+    "hip.L":{"parent":"pelvis","rest":[0,0.128,1.037]},
+    "knee.L":{"parent":"hip.L","rest":[0.033,0.142,0.579]},
+    "ankle.L":{"parent":"knee.L","rest":[-0.009,0.154,0.148]},
+    "coat.R":{"parent":"pelvis","rest":[0.008,-0.153,1.129]},
+    "coat.L":{"parent":"pelvis","rest":[0.008,0.153,1.129]},
+    "scarf":{"parent":"spine","rest":[-0.107,0.06,1.680]}
+  },
+  "weapon":{"parent":"wrist.R","gripRestAxis":"+X","bladeTipFromPivot":[0.986,0,0.065],"bladeGuardFromPivot":[0.105,0,0.007],"gripPommelFromPivot":[-0.155,0,-0.010]},
+  "render":{"transparent":true,"resolution":[384,384],"groundOrigin":[0,0,0],"noBakedFX":true}
+}
