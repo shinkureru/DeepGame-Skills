@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "test": "real loopback Chromium Web Audio; silent before gesture, missing-file recovery, priority, mute, no backlog, 10 cycles, seek cancellation, dispose, data URI",
+  "browser": "158.0.8127.0",
+  "sampleRate": 44100,
+  "syntheticFirstNineClipActivationMs": 672,
+  "decodedPcmBytes": 608208,
+  "voicePeak": 4,
+  "physicalSpeakerOrMobile": "NOT RUN"
+}

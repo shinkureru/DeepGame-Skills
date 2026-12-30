@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "skills": [
+    "game-art-review",
+    "game-animation-pipeline",
+    "game-audio-system",
+    "game-combat-system",
+    "game-lifecycle",
+    "game-system-testing"
+  ],
+  "warnings": [
+    "Consult as read-only guidance only: game-art-review"
+  ],
+  "missing": [],
+  "engine": null,
+  "engineVersion": null,
+  "host": null,
+  "hostVersion": null,
+  "restrictions": [],
+  "readOnlySkills": [
+    "game-art-review"
+  ],
+  "phase": "production",
+  "platform": "web",
+  "language": null,
+  "genre": null,
+  "scope": null
+}

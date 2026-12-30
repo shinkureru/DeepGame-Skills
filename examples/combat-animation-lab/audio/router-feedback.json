@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "skills": [
+    "game-audio-system",
+    "game-rendering-feedback",
+    "game-lifecycle"
+  ],
+  "warnings": [
+    "Respect restrictions even when consulting related skills."
+  ],
+  "missing": [],
+  "engine": null,
+  "engineVersion": null,
+  "host": null,
+  "hostVersion": null,
+  "restrictions": [
+    "without modifying the renderer"
+  ],
+  "readOnlySkills": [],
+  "phase": "production",
+  "platform": "web",
+  "language": null,
+  "genre": null,
+  "scope": null
+}

@@ -1,0 +1,21 @@
+{
+  "status": "ok",
+  "skills": [
+    "game-sprite-pipeline",
+    "game-3d-asset-pipeline",
+    "game-lifecycle"
+  ],
+  "warnings": [],
+  "missing": [],
+  "engine": null,
+  "engineVersion": null,
+  "host": null,
+  "hostVersion": null,
+  "restrictions": [],
+  "readOnlySkills": [],
+  "phase": "production",
+  "platform": "web",
+  "language": null,
+  "genre": null,
+  "scope": null
+}

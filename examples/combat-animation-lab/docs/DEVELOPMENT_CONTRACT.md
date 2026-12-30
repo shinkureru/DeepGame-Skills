@@ -1,0 +1,8 @@
+# Combat Animation Lab 1.0 — development contract
+
+- Repo: `shinkureru/DeepGame-Skills`; parent `e49d16259b8b8d61570f8a7a6f3140eb6123020e` (`feat/v1.1.0-game-art`, PR #3). New isolated branch `demo/combat-animation-lab`; no main merge or deployment.
+- All source additions confined to `examples/combat-animation-lab/`. Existing Skills, games and historical files left unchanged. The fixed base has 45 skills; local Router/catalog/relevant skills/tests (99 file Git blob digests) exactly matched the recursive remote tree, validation PASS.
+- Five production agents: model and original art; articulated animation and render; separated VFX and sampling QA; browser state machine; original sound and timing. One independent quality agent only after integration. Configured GPT-6.2 Sol xhigh for all; backend telemetry unavailable.
+- Actual articulated Blender pose animation rendered to fixed-frame sprites; world position translation for locomotion separate from per-joint animation. Canvas animation sampling 24 fps, rAF display target 60 fps. VFX and sound can be toggled and are not a substitute for character pose motion. Original character, no proprietary character or copied asset.
+- User entry: local browser demo, no paid services, online calls, official deployment, or changes to existing games. Source and rendered assets included. Actual physical GPU/mobile tests only declared if run.
+- Each worker must produce CLI Router evidence and concrete artifact/test evidence. Router missed or conflicts are explicitly documented instead of falsely claiming it selected every relevant skill. Independent reviewer must evaluate actual visual frames, real browser interactions, assets, audio timing, performance, reproduction, and task limits.

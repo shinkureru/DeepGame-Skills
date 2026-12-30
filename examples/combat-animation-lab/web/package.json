@@ -1,0 +1,27 @@
+{
+  "name": "deepgame-combat-animation-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build && node scripts/copy-assets.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/timeline.test.mjs",
+    "portable": "npm run build && node scripts/portable.mjs",
+    "build:qa": "tsc --noEmit && vite build --mode qa --outDir dist-qa && node scripts/copy-assets.mjs dist-qa"
+  },
+  "dependencies": {
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "@types/react-dom": "19.1.6",
+    "typescript": "5.8.3",
+    "vite": "6.3.5"
+  }
+}

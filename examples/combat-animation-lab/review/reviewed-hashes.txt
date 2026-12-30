@@ -1,0 +1,7 @@
+be9cee4a57d89d4dba463bda4afcbcb6d017ed842d14b9f40b47e74e0b123424  Combat-Animation-Lab-1.0-Demo.mp4
+7752a175ff603979bbb5dab797419b3f1928d23a9fc52b65a3572659e621ac7f  web/dist/Combat-Animation-Lab-1.0.html
+cd0522d5c7b3c4287bb935eebc128045328ee1bc734a0247a210111bf7deb785  web/dist-qa/Combat-Animation-Lab-1.0.html
+edc2ff1cd81faac1ad5f44f06f7a1da5bbdda949e26891a0c8bdfed0237ca92f  web/assets/character/atlas.png
+22449162594269c8ccf942cce30d0f71530864bfaaa2f5cd6677f53ad4b10f70  web/assets/character/manifest.json
+5f7272717e1393f5edbbf3752a3786c846a24e5008f4371f17d0ee19f0fe784f  anim/character-animated.blend
+2abd41dcfc2ceb2329edf59c5429930ce2f69febf008c3317dd12e3fa9a6661f  art/character.blend

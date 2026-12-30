@@ -1,0 +1,13 @@
+{
+  "frames": 160,
+  "prelude": 24,
+  "comboFrames": 136,
+  "fps": 24,
+  "wallMs": 28367,
+  "errors": [],
+  "canvas": {
+    "width": 960,
+    "height": 540
+  },
+  "note": "Deterministic seek screenshots; capture elapsed time is not playback FPS."
+}

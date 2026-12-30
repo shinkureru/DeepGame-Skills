@@ -1,0 +1,50 @@
+{
+  "mode": "final project atlas",
+  "url": "file://<QA single-file build>?lab=qa",
+  "results": [
+    {
+      "check": "desktop start",
+      "status": "PASS",
+      "detail": "136 source samples; 9 clips; 24 fps raster sampling"
+    },
+    {
+      "check": "single clips and frame stepping",
+      "status": "PASS",
+      "detail": "Each of the 9 action buttons and next/previous frame verified"
+    },
+    {
+      "check": "impact timing and separate FX",
+      "status": "PASS",
+      "detail": "hits 32/45/62; disabling overlay changes pixels, not frame or Hit count"
+    },
+    {
+      "check": "transport controls",
+      "status": "PASS",
+      "detail": "2×, combo play, pause, first frame and keyboard arrows/Space"
+    },
+    {
+      "check": "loop",
+      "status": "PASS",
+      "detail": "Short Idle clip wraps without switching actions"
+    },
+    {
+      "check": "runtime and audio",
+      "status": "PASS",
+      "detail": "Actual Chromium playback ~55 RAF fps and 7.64 ms mean Canvas dispatch; RAF P50/P95 16.7/33.3 ms; dispatch P50/P95 6.30/13.70 ms; Web Audio decoded"
+    },
+    {
+      "check": "responsive 390 px",
+      "status": "PASS",
+      "detail": "Actual Chromium portrait viewport no horizontal overflow"
+    },
+    {
+      "check": "isolation",
+      "status": "PASS",
+      "detail": "No external requests or page errors"
+    }
+  ],
+  "browser": "158.0.8127.0",
+  "viewport": "1440×940 + 390×844",
+  "productionSmoke": "Chromium 158.0.8127.0: exact production file:// with all final art, completes 136 frames and 3 hits; no QA bridge even with ?lab=qa, no external requests, original dependency notices embedded.",
+  "performanceScope": "One shared headless Chromium executor run; software rendering and other concurrent capture. 60 FPS/P95 16.7 ms target not achieved or guaranteed. Real GPU, Safari/WebKit/Firefox and physical devices NOT RUN."
+}

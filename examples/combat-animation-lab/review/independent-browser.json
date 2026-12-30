@@ -1,0 +1,49 @@
+{
+  "browser": "158.0.8127.0",
+  "checks": [
+    {
+      "name": "Offline portable bootstrap",
+      "detail": "Loaded from file:// in offline context; no QA hook even with query; default muted."
+    },
+    {
+      "name": "All nine actions",
+      "detail": "Selection/step/last-frame seek/reset via user controls had expected frame counts."
+    },
+    {
+      "name": "Contacts and layer isolation",
+      "detail": "Hit count steps at 32/45/62 of the 136-frame combo. User FX toggle changes pixels but not frame/marker."
+    },
+    {
+      "name": "Play/stop/loop/speeds/audio",
+      "detail": "Real gesture decoded and scheduled 19 source starts; mute prevented new starts. Frame-10-to-80 wall times 1464ms (2×) / 2944ms (1×)."
+    },
+    {
+      "name": "Navigation keyboard",
+      "detail": "Home, arrows and Space work without stealing focused native controls."
+    },
+    {
+      "name": "390×844 viewport",
+      "detail": "No horizontal overflow, combo button reachable. Physical devices not tested."
+    }
+  ],
+  "requests": [],
+  "errors": [],
+  "stats": {
+    "withFx": {
+      "rate": 57.74,
+      "rafP50": 16.7,
+      "rafP95": 16.8,
+      "frameChanges": 84,
+      "intervals": 204,
+      "uiFps": "60"
+    },
+    "withoutFx": {
+      "rate": 55.74,
+      "rafP50": 16.7,
+      "rafP95": 16.8,
+      "frameChanges": 83,
+      "intervals": 196,
+      "uiFps": "55"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "status": "ok",
+  "skills": [
+    "game-combat-system",
+    "game-system-testing"
+  ],
+  "warnings": [],
+  "missing": [],
+  "engine": null,
+  "engineVersion": null,
+  "host": null,
+  "hostVersion": null,
+  "restrictions": [],
+  "readOnlySkills": [],
+  "phase": "implementation",
+  "platform": "web",
+  "language": "zh-TW",
+  "genre": null,
+  "scope": null
+}

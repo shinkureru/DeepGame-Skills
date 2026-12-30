@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "skills": [
+    "game-animation-pipeline",
+    "game-combat-system",
+    "game-lifecycle",
+    "game-system-testing"
+  ],
+  "warnings": [],
+  "missing": [],
+  "engine": null,
+  "engineVersion": null,
+  "host": null,
+  "hostVersion": null,
+  "restrictions": [],
+  "readOnlySkills": [],
+  "phase": "implementation",
+  "platform": "web",
+  "language": "zh-TW",
+  "genre": null,
+  "scope": null
+}

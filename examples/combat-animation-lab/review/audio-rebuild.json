@@ -1,0 +1,84 @@
+{
+  "fps": 24,
+  "frames": 136,
+  "speed": 1.0,
+  "startLeadMs": 1000.0,
+  "selection": "combo",
+  "seconds": 6.666666666666667,
+  "sampleRate": 48000,
+  "events": [
+    {
+      "frame": 0,
+      "name": "charge",
+      "hit": false,
+      "offsetSamples": 48000,
+      "offsetSec": 1.0
+    },
+    {
+      "frame": 16,
+      "name": "dash",
+      "hit": false,
+      "offsetSamples": 80000,
+      "offsetSec": 1.666667
+    },
+    {
+      "frame": 28,
+      "name": "swing1",
+      "hit": false,
+      "offsetSamples": 104000,
+      "offsetSec": 2.166667
+    },
+    {
+      "frame": 32,
+      "name": "impact1",
+      "hit": true,
+      "offsetSamples": 112000,
+      "offsetSec": 2.333333
+    },
+    {
+      "frame": 41,
+      "name": "swing2",
+      "hit": false,
+      "offsetSamples": 130000,
+      "offsetSec": 2.708333
+    },
+    {
+      "frame": 45,
+      "name": "impact2",
+      "hit": true,
+      "offsetSamples": 138000,
+      "offsetSec": 2.875
+    },
+    {
+      "frame": 58,
+      "name": "swing3",
+      "hit": false,
+      "offsetSamples": 164000,
+      "offsetSec": 3.416667
+    },
+    {
+      "frame": 62,
+      "name": "impact3",
+      "hit": true,
+      "offsetSamples": 172000,
+      "offsetSec": 3.583333
+    },
+    {
+      "frame": 72,
+      "name": "recover",
+      "hit": false,
+      "offsetSamples": 192000,
+      "offsetSec": 4.0
+    },
+    {
+      "frame": 88,
+      "name": "backstep",
+      "hit": false,
+      "offsetSamples": 224000,
+      "offsetSec": 4.666667
+    }
+  ],
+  "peakDbFS": -6.84,
+  "clippedSamples": 0,
+  "sha256": "bb4d4a32c9544390e1045a494a1579b6cfb40a0710eae4c7b23965118402063c"
+}

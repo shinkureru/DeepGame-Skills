@@ -1,0 +1,137 @@
+{
+  "sampleRate": 48000,
+  "channels": 1,
+  "encoding": "PCM16LE",
+  "files": {
+    "charge": {
+      "samples": 31440,
+      "lengthSec": 0.655,
+      "peakDbFS": -10.17,
+      "rmsDbFS": -21.1,
+      "clippedSamples": 0,
+      "startEndSamples": [
+        0,
+        0
+      ],
+      "bytes": 62924,
+      "sha256": "3335760606d159addae61f501c95c1a49cb5c89fe2565dca1a064975e6d22f66"
+    },
+    "dash": {
+      "samples": 11616,
+      "lengthSec": 0.242,
+      "peakDbFS": -9.12,
+      "rmsDbFS": -20.4,
+      "clippedSamples": 0,
+      "startEndSamples": [
+        0,
+        0
+      ],
+      "bytes": 23276,
+      "sha256": "6058fbc177ca4fbc9f2eb4e917837230c9cbb3cd1c0d933fc824f0d2dc3fafdf"
+    },
+    "swing1": {
+      "samples": 12816,
+      "lengthSec": 0.267,
+      "peakDbFS": -9.9,
+      "rmsDbFS": -19.71,
+      "clippedSamples": 0,
+      "startEndSamples": [
+        0,
+        0
+      ],
+      "bytes": 25676,
+      "sha256": "5442963fffc2b56c1fe52b794a53a007f393b2ed32ae0303d847a81f93ca1ca7"
+    },
+    "swing2": {
+      "samples": 14496,
+      "lengthSec": 0.302,
+      "peakDbFS": -8.4,
+      "rmsDbFS": -18.32,
+      "clippedSamples": 0,
+      "startEndSamples": [
+        0,
+        0
+      ],
+      "bytes": 29036,
+      "sha256": "77303ec03db758a64c94d10b04ae441a31899bb2cea9e6d7850ca56bd3351bd1"
+    },
+    "swing3": {
+      "samples": 18048,
+      "lengthSec": 0.376,
+      "peakDbFS": -7.74,
+      "rmsDbFS": -17.66,
+      "clippedSamples": 0,
+      "startEndSamples": [
+        0,
+        0
+      ],
+      "bytes": 36140,
+      "sha256": "5ba5c301d30b69302b2de433085a7763f6d92e40c7681664e10c070ab800b2a1"
+    },
+    "impact1": {
+      "samples": 11904,
+      "lengthSec": 0.248,
+      "peakDbFS": -5.19,
+      "rmsDbFS": -19.16,
+      "clippedSamples": 0,
+      "startEndSamples": [
+        0,
+        0
+      ],
+      "bytes": 23852,
+      "sha256": "41173685c96b07ac47128316b2be691c1c0246eb4d2f6ec3ed794a4a075c3484"
+    },
+    "impact2": {
+      "samples": 14736,
+      "lengthSec": 0.307,
+      "peakDbFS": -3.88,
+      "rmsDbFS": -18.13,
+      "clippedSamples": 0,
+      "startEndSamples": [
+        0,
+        0
+      ],
+      "bytes": 29516,
+      "sha256": "ae20067f89210e7c9b87382136ed29e29077e45ba53b58740e70f7be1117733a"
+    },
+    "impact3": {
+      "samples": 22320,
+      "lengthSec": 0.465,
+      "peakDbFS": -2.73,
+      "rmsDbFS": -17.19,
+      "clippedSamples": 0,
+      "startEndSamples": [
+        0,
+        0
+      ],
+      "bytes": 44684,
+      "sha256": "1f97b70cad15f6e6971ffcb01c29d7797a815c595c746744a94744799bead0b8"
+    },
+    "recover": {
+      "samples": 15408,
+      "lengthSec": 0.321,
+      "peakDbFS": -12.4,
+      "rmsDbFS": -27.67,
+      "clippedSamples": 0,
+      "startEndSamples": [
+        0,
+        0
+      ],
+      "bytes": 30860,
+      "sha256": "da2ef1fa11e0397c073431b094b24ca33cb654b6fea5bf817c2b24616d1904b0"
+    },
+    "backstep": {
+      "samples": 12720,
+      "lengthSec": 0.265,
+      "peakDbFS": -10.46,
+      "rmsDbFS": -23.14,
+      "clippedSamples": 0,
+      "startEndSamples": [
+        0,
+        0
+      ],
+      "bytes": 25484,
+      "sha256": "b06fcfbb660a999aff592de9104718b64d859f8ce1b372d3d9bcfea6d20d4ebb"
+    }
+  }
+}

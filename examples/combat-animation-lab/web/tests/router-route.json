@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "skills": [
+    "game-performance-profiling",
+    "game-automated-playtest",
+    "game-ui-ux",
+    "game-react-typescript",
+    "game-lifecycle"
+  ],
+  "warnings": [],
+  "missing": [],
+  "engine": "react-typescript",
+  "engineVersion": "19.1.0",
+  "host": null,
+  "hostVersion": null,
+  "restrictions": [],
+  "readOnlySkills": [],
+  "phase": "implementation",
+  "platform": "web",
+  "language": null,
+  "genre": null,
+  "scope": null
+}

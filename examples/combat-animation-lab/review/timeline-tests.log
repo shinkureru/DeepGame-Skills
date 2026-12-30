@@ -1,0 +1,21 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> deepgame-combat-animation-lab@1.0.0 test
+> node --test tests/timeline.test.mjs
+
+✔ manifest has all nine clips and exact local hit indices (7.633162ms)
+✔ complete sequence includes one idle and all requested clips (0.721484ms)
+✔ exact three impact and swing cue frames across full combo (1.47144ms)
+✔ frame stepping samples proper pose index and clamps (0.777768ms)
+✔ each single action remains in its clip; timeline is data-dependent (1.39087ms)
+✔ playing crosses cues once, seeking is pure and frame-reset is independent (0.398803ms)
+✔ loop wraps and fires the next charge; non-loop ends last frame (0.237143ms)
+✔ bad atlas, overlapping clips and missing impact metadata reject (3.940325ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 453.668995

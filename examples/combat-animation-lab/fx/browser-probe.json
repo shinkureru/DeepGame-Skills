@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "scope": "Real headless Chromium Canvas test fixture, not full demo/GPU/FPS",
+  "off": {
+    "count": 0,
+    "bounds": [],
+    "checksum": 0
+  },
+  "before": {
+    "count": 0,
+    "bounds": [],
+    "checksum": 0
+  },
+  "under": {
+    "count": 2641,
+    "bounds": [
+      653,
+      272,
+      727,
+      379
+    ],
+    "checksum": 3660749642
+  },
+  "contact": {
+    "count": 261,
+    "bounds": [
+      714,
+      369,
+      742,
+      390
+    ],
+    "checksum": 3221058019
+  },
+  "reduced": {
+    "count": 184,
+    "bounds": [
+      717,
+      369,
+      740,
+      390
+    ],
+    "checksum": 224028651
+  },
+  "replay": {
+    "count": 261,
+    "bounds": [
+      714,
+      369,
+      742,
+      390
+    ],
+    "checksum": 3221058019
+  },
+  "restored": true,
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+}
