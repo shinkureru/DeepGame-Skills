@@ -1,12 +1,14 @@
-# DeepGame Skills 1.0.1 使用指南
+# DeepGame Skills 1.1.0 使用指南
+
+[美術用法與衝突處理](art-1.1.md) · [八方向素材](../../examples/fog-harbor/README.md)
 
 ## ChatGPT 或 Dot 經 GitHub 讀取
 
-在有權讀取私有庫的會話中，把下段放進任務說明或單一遊戲專案的 `AGENTS.md`。以下固定在本次修正的功能提交。這種方式不需安裝，也不會啟用全域外掛或自動同步。
+在有權讀取私有庫的會話中，把下段放進任務說明或單一遊戲專案的 `AGENTS.md`。以下固定在本次美術版的功能提交。這種方式不需安裝，也不會啟用全域外掛或自動同步。
 
 ```text
 遊戲開發需要參考 DeepGame Skills 時，只讀 shinkureru/DeepGame-Skills
-固定提交 25b0f92c7a513a75d4b2a0a0394c0a70a7cf29ec。
+固定提交 f2325abcd815bdfddabe6a96de4445172fd8a1e2。
 先核對遊戲專案的引擎、鎖檔與任務限制，再依 catalog/skills-index.json 選最少的相關技能和必要依賴。
 按需讀取同一提交的 skills/<id>/SKILL.md 與必要 references，回報選用理由。
 禁止修改的模組僅可參考，禁止讀取的技能不得載入。遇到必要依賴衝突先停止。
@@ -38,7 +40,7 @@ python3 scripts/deepgame.py measure --request "Phaser enemy AI" --engine phaser 
 以下預覽 Phaser 敵人 AI 所需的四個技能及 Router。先把目標換成獲授權的遊戲專案絕對路徑，勿含 `..`。
 
 ```sh
-python3 scripts/deepgame.py install --skill game-skill-router --skill game-enemy-ai --engine-collection phaser --target /path/to/my-game/.agents/skills --version 1.0.1 --dry-run
+python3 scripts/deepgame.py install --skill game-skill-router --skill game-enemy-ai --engine-collection phaser --target /path/to/my-game/.agents/skills --version 1.1.0 --dry-run
 ```
 
-確認清單後，依[安裝與移除](../installation/README.md)改用 `--apply`。只裝 Router 時不含 CLI。升級舊專案請使用完整 1.0.1 原始碼，指定原有的技能與目標，先預覽再更新。有本機修改就先保留並核對，勿強制覆蓋。
+確認清單後，依[安裝與移除](../installation/README.md)改用 `--apply`。只裝 Router 時不含 CLI。升級舊專案請使用完整 1.1.0 原始碼，指定原有的技能與目標，先預覽再更新。有本機修改就先保留並核對，勿強制覆蓋。
