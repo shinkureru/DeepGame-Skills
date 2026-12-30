@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "skills": [
+    "game-art-direction",
+    "game-asset-pipeline",
+    "game-character-art"
+  ],
+  "warnings": [
+    "No release action. Confirm local packaging separately if needed.",
+    "Respect restrictions even when consulting related skills."
+  ],
+  "missing": [],
+  "engine": null,
+  "engineVersion": null,
+  "host": null,
+  "hostVersion": null,
+  "restrictions": [
+    "不部署"
+  ],
+  "readOnlySkills": [],
+  "phase": null,
+  "platform": null,
+  "language": null,
+  "genre": null,
+  "scope": null
+}

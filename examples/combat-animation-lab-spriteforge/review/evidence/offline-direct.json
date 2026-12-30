@@ -1,0 +1,49 @@
+{
+  "version": "159.0.8154.112",
+  "widths": [
+    {
+      "width": 390,
+      "content": 390,
+      "renderer": "Canvas2D"
+    },
+    {
+      "width": 1280,
+      "content": 1280,
+      "renderer": "Canvas2D"
+    }
+  ],
+  "requests": [],
+  "errors": [],
+  "actions": [
+    "待機／Idle",
+    "蓄力／Charge",
+    "突進／Dash",
+    "普攻／Strike",
+    "連擊／Combo",
+    "跳躍重擊／Aerial",
+    "必殺技／Rupture",
+    "收招／Recover",
+    "後跳／Retreat",
+    "受傷／Recoil"
+  ],
+  "sequence": {
+    "list": [
+      "受傷",
+      "待機",
+      "蓄力",
+      "突進",
+      "普攻",
+      "連擊",
+      "後跳",
+      "跳躍重擊",
+      "受傷",
+      "必殺技",
+      "收招",
+      "後跳",
+      "待機"
+    ],
+    "frames": 146,
+    "meanFps": 38.42206373851944
+  },
+  "status": "PASS"
+}

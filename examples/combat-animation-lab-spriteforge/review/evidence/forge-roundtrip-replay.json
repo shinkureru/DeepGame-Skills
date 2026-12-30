@@ -1,0 +1,25 @@
+{
+  "status": "pass",
+  "clips": 10,
+  "timeline_frames": 49,
+  "events": 13,
+  "unique_decoded_source_frames": 45,
+  "byte_identical_built_pngs": 45,
+  "anchor_px": [
+    256,
+    437
+  ],
+  "checked": [
+    "decoded atlas RGBA including hidden RGB",
+    "duration edges at 60 Hz",
+    "loop flags",
+    "event frames/times",
+    "anchor",
+    "file digests"
+  ],
+  "not_proven": [
+    "animation quality",
+    "actual editor import",
+    "render FPS"
+  ]
+}

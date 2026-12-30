@@ -1,0 +1,30 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> deepgame-sprite-forge-combat-lab@1.0.0 check
+> tsc --noEmit
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> deepgame-sprite-forge-combat-lab@1.0.0 test
+> node --experimental-strip-types --test tests/*.test.mts
+
+✔ ten actions exist and all source frames can be inspected (3.34753ms)
+✔ film frames honor variable exposure ticks instead of synthesizing pose changes (0.416297ms)
+✔ full sequence stages all ten clips and returns to its idle position (1.14083ms)
+✔ source asset parser refuses path traversal, foreign urls and out-of-range frame events (0.821888ms)
+✔ authored event is sorted once and replaces duplicate fallback impact on the same shot (2.52395ms)
+✔ reduced motion suppresses cinematography shake and zoom independently of source frame (0.384459ms)
+✔ exact per-pose milliseconds from Sprite Forge manifest are the first timing authority (0.173107ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 281.075182

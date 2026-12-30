@@ -1,0 +1,312 @@
+{
+  "schema": "generate2dsprite.animation_clips.v2",
+  "frames": [
+    "frames/idle_0.png",
+    "frames/idle_1.png",
+    "frames/idle_2.png",
+    "frames/idle_3.png",
+    "frames/charge_0.png",
+    "frames/charge_1.png",
+    "frames/charge_2.png",
+    "frames/charge_3.png",
+    "frames/charge_4.png",
+    "frames/dash_0.png",
+    "frames/dash_1.png",
+    "frames/dash_2.png",
+    "frames/dash_3.png",
+    "frames/dash_4.png",
+    "frames/backstep_0.png",
+    "frames/backstep_1.png",
+    "frames/backstep_2.png",
+    "frames/backstep_3.png",
+    "frames/attack_0.png",
+    "frames/attack_1.png",
+    "frames/attack_2.png",
+    "frames/attack_3.png",
+    "frames/combo_0.png",
+    "frames/combo_1.png",
+    "frames/combo_2.png",
+    "frames/combo_3.png",
+    "frames/combo_4.png",
+    "frames/jumpHeavy_0.png",
+    "frames/jumpHeavy_1.png",
+    "frames/jumpHeavy_2.png",
+    "frames/jumpHeavy_3.png",
+    "frames/jumpHeavy_4.png",
+    "frames/hurt_0.png",
+    "frames/hurt_1.png",
+    "frames/hurt_2.png",
+    "frames/hurt_3.png",
+    "frames/ultimate_0.png",
+    "frames/ultimate_1.png",
+    "frames/ultimate_2.png",
+    "frames/ultimate_3.png",
+    "frames/ultimate_4.png",
+    "frames/ultimate_5.png",
+    "frames/recover_0.png",
+    "frames/recover_1.png",
+    "frames/recover_2.png"
+  ],
+  "anchor_px": [
+    256,
+    437
+  ],
+  "clips": {
+    "idle": {
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ticks": [
+        12,
+        8,
+        12,
+        8
+      ],
+      "loop_policy": "cycle",
+      "role": "player",
+      "events": []
+    },
+    "charge": {
+      "frames": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "ticks": [
+        7,
+        5,
+        6,
+        8,
+        12
+      ],
+      "loop_policy": "oneshot",
+      "role": "player",
+      "events": [
+        {
+          "at": 2,
+          "name": "tell"
+        }
+      ]
+    },
+    "dash": {
+      "frames": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "ticks": [
+        5,
+        3,
+        4,
+        4,
+        6
+      ],
+      "loop_policy": "oneshot",
+      "role": "player",
+      "events": []
+    },
+    "attack": {
+      "frames": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "ticks": [
+        7,
+        4,
+        4,
+        8
+      ],
+      "loop_policy": "oneshot",
+      "role": "player",
+      "events": [
+        {
+          "at": 1,
+          "name": "hit"
+        },
+        {
+          "at": 2,
+          "name": "impact"
+        }
+      ]
+    },
+    "combo": {
+      "frames": [
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "ticks": [
+        7,
+        3,
+        4,
+        5,
+        3,
+        4,
+        3,
+        8
+      ],
+      "loop_policy": "oneshot",
+      "role": "player",
+      "events": [
+        {
+          "at": 2,
+          "name": "impact"
+        },
+        {
+          "at": 4,
+          "name": "impact"
+        },
+        {
+          "at": 6,
+          "name": "impact"
+        }
+      ]
+    },
+    "jumpHeavy": {
+      "frames": [
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "ticks": [
+        6,
+        6,
+        9,
+        4,
+        10
+      ],
+      "loop_policy": "oneshot",
+      "role": "player",
+      "events": [
+        {
+          "at": 3,
+          "name": "hit"
+        },
+        {
+          "at": 4,
+          "name": "impact"
+        }
+      ]
+    },
+    "ultimate": {
+      "frames": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "ticks": [
+        8,
+        10,
+        6,
+        4,
+        6,
+        12
+      ],
+      "loop_policy": "oneshot",
+      "role": "player",
+      "events": [
+        {
+          "at": 1,
+          "name": "tell"
+        },
+        {
+          "at": 3,
+          "name": "hit"
+        },
+        {
+          "at": 4,
+          "name": "impact"
+        }
+      ]
+    },
+    "recover": {
+      "frames": [
+        42,
+        43,
+        44,
+        0
+      ],
+      "ticks": [
+        9,
+        7,
+        7,
+        9
+      ],
+      "loop_policy": "oneshot",
+      "role": "player",
+      "events": [
+        {
+          "at": 3,
+          "name": "custom:recover"
+        }
+      ]
+    },
+    "backstep": {
+      "frames": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "ticks": [
+        6,
+        4,
+        5,
+        7
+      ],
+      "loop_policy": "oneshot",
+      "role": "player",
+      "events": []
+    },
+    "hurt": {
+      "frames": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "ticks": [
+        4,
+        7,
+        7,
+        9
+      ],
+      "loop_policy": "oneshot",
+      "role": "player",
+      "events": [
+        {
+          "at": 0,
+          "name": "impact"
+        }
+      ]
+    }
+  },
+  "sampling": "linear",
+  "pixel_art": false,
+  "art_source": "host_image",
+  "placeholder": false,
+  "states": {
+    "idle": "idle",
+    "moving": "dash",
+    "attack": "attack"
+  }
+}

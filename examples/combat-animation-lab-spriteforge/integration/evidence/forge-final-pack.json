@@ -1,0 +1,45 @@
+{
+  "upstream_commit": "b04eff2879d7197150dc0cc62ced638d3f0ddeb8",
+  "upstream": "Agent Sprite Forge v1.2.1; trusted checkout pin is verified separately",
+  "input_contract_sha256": "99d6b5be2add20f6b1027dbd0964e616f090c48748ac2ed231df34bf1ef363ec",
+  "builder_tools_sha256": {
+    "build_animation_clips.py": "5655629f9c42ff8b1ed3be54fceae638a9e5ee3f8c7e04e92b19043284d62c66",
+    "export_engine.py": "a62530f3f538f2c45721ea501f36ca7ce55afee263b67b8b715d01747392e436"
+  },
+  "frame_size": [
+    512,
+    512
+  ],
+  "anchor_px": [
+    256,
+    437
+  ],
+  "source_frames": 45,
+  "clips": [
+    "idle",
+    "charge",
+    "dash",
+    "attack",
+    "combo",
+    "jumpHeavy",
+    "ultimate",
+    "recover",
+    "backstep",
+    "hurt"
+  ],
+  "clip_qa": "needs-visual-review",
+  "clip_qa_not_proven": [
+    "animation quality, gait, anatomy or identity",
+    "physical root stability or foot contact (anchor_px is declared, not measured)",
+    "runtime playback on a device (previews are verified files, not a game loop)",
+    "that near-duplicate thresholds suit every art style (heuristic)"
+  ],
+  "lint": [],
+  "clip_metadata_sha256": "7bc7f93416be1df47b1a6a6ec9ff88b72ade53afb505b472f2bb65108bcd0169",
+  "aseprite_files": {
+    "aseprite/aseprite/silver-tempest.json": "b8bf37910f1c765ac26631233e718fbbc7773d8672c54a86f0ed2508f19b360a",
+    "aseprite/aseprite/silver-tempest.png": "78bf9b95828302ffd7db3c60224a5939fbd61da68274905dff80199152ad4315",
+    "aseprite/engine-export.json": "bd6506257ad06582bcbfbdc7ce31f7ce13811853ccdb21ca7559171827071f77"
+  },
+  "scope": "Numeric/export validation, not host-engine import or human visual approval."
+}

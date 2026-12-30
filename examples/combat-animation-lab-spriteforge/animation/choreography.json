@@ -1,0 +1,21 @@
+{
+  "sheets": {
+    "A": ["idle_0","idle_1","idle_2","idle_3","charge_0","charge_1","charge_2","charge_3","charge_4"],
+    "B": ["dash_0","dash_1","dash_2","dash_3","dash_4","backstep_0","backstep_1","backstep_2","backstep_3"],
+    "C": ["attack_0","attack_1","attack_2","attack_3","combo_0","combo_1","combo_2","combo_3","combo_4"],
+    "D": ["jumpHeavy_0","jumpHeavy_1","jumpHeavy_2","jumpHeavy_3","jumpHeavy_4","hurt_0","hurt_1","hurt_2","hurt_3"],
+    "E": ["ultimate_0","ultimate_1","ultimate_2","ultimate_3","ultimate_4","ultimate_5","recover_0","recover_1","recover_2"]
+  },
+  "clips": {
+    "idle": {"fps": 6, "loop": true, "frames": ["idle_0","idle_1","idle_2","idle_3"],"ticks":[12,8,12,8],"events":[]},
+    "charge": {"fps": 10, "loop": false, "frames": ["charge_0","charge_1","charge_2","charge_3","charge_4"],"ticks":[7,5,6,8,12],"events":[{"frame":2,"type":"tell"}]},
+    "dash": {"fps": 15, "loop": false, "frames": ["dash_0","dash_1","dash_2","dash_3","dash_4"],"ticks":[5,3,4,4,6],"events":[]},
+    "attack": {"fps": 12, "loop": false, "frames": ["attack_0","attack_1","attack_2","attack_3"],"ticks":[7,4,4,8],"events":[{"frame":1,"type":"strike"},{"frame":2,"type":"impact"}]},
+    "combo": {"fps": 14, "loop": false, "frames": ["attack_0","attack_1","attack_2","combo_0","combo_1","combo_2","combo_3","combo_4"],"ticks":[7,3,4,5,3,4,3,8],"events":[{"frame":2,"type":"impact"},{"frame":4,"type":"impact"},{"frame":6,"type":"impact"}]},
+    "jumpHeavy": {"fps": 12, "loop": false, "frames": ["jumpHeavy_0","jumpHeavy_1","jumpHeavy_2","jumpHeavy_3","jumpHeavy_4"],"ticks":[6,6,9,4,10],"events":[{"frame":3,"type":"strike"},{"frame":4,"type":"impact"}]},
+    "ultimate": {"fps": 12, "loop": false, "frames": ["ultimate_0","ultimate_1","ultimate_2","ultimate_3","ultimate_4","ultimate_5"],"ticks":[8,10,6,4,6,12],"events":[{"frame":1,"type":"tell"},{"frame":3,"type":"strike"},{"frame":4,"type":"impact"}]},
+    "recover": {"fps": 8, "loop": false, "frames": ["recover_0","recover_1","recover_2","idle_0"],"ticks":[9,7,7,9],"events":[{"frame":3,"type":"recover"}]},
+    "backstep": {"fps": 12, "loop": false, "frames": ["backstep_0","backstep_1","backstep_2","backstep_3"],"ticks":[6,4,5,7],"events":[]},
+    "hurt": {"fps": 10, "loop": false, "frames": ["hurt_0","hurt_1","hurt_2","hurt_3"],"ticks":[4,7,7,9],"events":[{"frame":0,"type":"impact"}]}
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.2.1"
+  },
+  "created": "2026-12-30T15:06:37.215Z",
+  "name": "silver-tempest",
+  "subject": "an original white-haired male swordsman with a katana",
+  "identity_recap": "original white-haired male swordsman with a katana (White layered swept hair with a short low tie, dark navy high-collar coat with split gray-edged tails and deep gray layered trousers, pale white left shoulder mantle with a small brass clasp, two dark waist belts, turquoise twin cord at left hip, wrapped shin guards and dark boots, one silver katana with brass guard held in near hand. Crisp 2D anime cel shading)",
+  "facing": "right",
+  "view": "side view (profile to three-quarter)",
+  "finish": "hd",
+  "class": "hero",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 788,
+    "top_margin_px": 138,
+    "lead_px": 0,
+    "preset": "hero",
+    "subject_bbox": [
+      134,
+      138,
+      890,
+      926
+    ],
+    "anchor": [
+      492.5,
+      926.0
+    ],
+    "opaque_area_px": 135567,
+    "width_limited": false
+  },
+  "key": "#FF00FF",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "51af08dca86d279b754ae0d39ccfdcca4b742e3ecfd48a18b412ad06c9f22fae",
+      "bytes": 278268,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "b00144f96ec6c6e6916eb18ac44c46fb53f7c5c2432c0f7a63a4094168ebdc2f",
+      "bytes": 333458,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.png",
+      "sha256": "06d390ee26d1929350ce6bf25bb4f1d0544935848c07685ed769187ce7a2f150",
+      "bytes": 785874,
+      "size": [
+        1294,
+        1342
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "a558d66ae1569e04768995ac5e8549ea3497e06e4b78c88c9840e5fab289d4ca",
+      "bytes": 1294
+    },
+    "prompt": null
+  },
+  "references": [],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      1294,
+      1342
+    ],
+    "source_subject_bbox": [
+      39,
+      36,
+      1256,
+      1304
+    ],
+    "crop_box": [
+      33,
+      30,
+      1262,
+      1310
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.6214511041009464,
+    "offset": [
+      109.61041009463719,
+      115.62776025236593
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "lanczos",
+    "premultiplied": true,
+    "alpha_floor_px": 9059,
+    "subject_parts": 1,
+    "ignored_parts": 2,
+    "ignored_px": 2,
+    "source_touches": [],
+    "key_rgb": [
+      255,
+      0,
+      255
+    ]
+  },
+  "route": "host-image_gen",
+  "provenance": {
+    "command": "external",
+    "run": null,
+    "take": null,
+    "source_name": "character-reference-padded.png",
+    "source_sha256": "06d390ee26d1929350ce6bf25bb4f1d0544935848c07685ed769187ce7a2f150",
+    "media": null,
+    "media_cli_source": null,
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        255.0,
+        0.0,
+        255.0
+      ],
+      "source": "native_alpha",
+      "valid": false,
+      "ring_share": 0.0,
+      "coverage": 0.0,
+      "distance_from_declared": 0.0
+    },
+    "quality": "native_alpha",
+    "qa": {
+      "key": [
+        255.0,
+        0.0,
+        255.0
+      ],
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.00911854103343465,
+      "semitransparent_fraction": 0.9972260177915705,
+      "enclosed_key_pockets": 1,
+      "key_hued_px": 0,
+      "visible_px": 388611,
+      "outer_ring_px": 20069,
+      "thresholds": {
+        "key_tolerance": 48.0,
+        "spill_threshold": 20.0,
+        "min_pocket_area": 16,
+        "opaque_alpha": 128,
+        "spill_hue_balance": 0.5
+      },
+      "method": "forge_matte.matte_qa v1: straight-colour key distance and dominance on the keyed image; two-channel keys count spill only where the key channels are balanced"
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

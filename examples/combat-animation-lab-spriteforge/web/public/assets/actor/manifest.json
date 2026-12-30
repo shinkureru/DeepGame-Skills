@@ -1,0 +1,340 @@
+{
+  "schema": "deepgame.spriteforge.animation.v1",
+  "width": 512,
+  "height": 512,
+  "pivot": [
+    256,
+    437
+  ],
+  "facing": "right",
+  "artSource": "ImageGen reference-conditioned original drawn cells + Agent Sprite Forge native-alpha ownership slicing",
+  "uniqueDrawnFrames": 45,
+  "clips": {
+    "idle": {
+      "fps": 6,
+      "loop": true,
+      "frames": [
+        "frames/idle_0.png",
+        "frames/idle_1.png",
+        "frames/idle_2.png",
+        "frames/idle_3.png"
+      ],
+      "ticks": [
+        12,
+        8,
+        12,
+        8
+      ],
+      "durationsMs": [
+        200,
+        133,
+        200,
+        134
+      ],
+      "durationMs": 667,
+      "events": []
+    },
+    "charge": {
+      "fps": 10,
+      "loop": false,
+      "frames": [
+        "frames/charge_0.png",
+        "frames/charge_1.png",
+        "frames/charge_2.png",
+        "frames/charge_3.png",
+        "frames/charge_4.png"
+      ],
+      "ticks": [
+        7,
+        5,
+        6,
+        8,
+        12
+      ],
+      "durationsMs": [
+        117,
+        83,
+        100,
+        133,
+        200
+      ],
+      "durationMs": 633,
+      "events": [
+        {
+          "frame": 2,
+          "type": "tell"
+        }
+      ]
+    },
+    "dash": {
+      "fps": 15,
+      "loop": false,
+      "frames": [
+        "frames/dash_0.png",
+        "frames/dash_1.png",
+        "frames/dash_2.png",
+        "frames/dash_3.png",
+        "frames/dash_4.png"
+      ],
+      "ticks": [
+        5,
+        3,
+        4,
+        4,
+        6
+      ],
+      "durationsMs": [
+        83,
+        50,
+        67,
+        67,
+        100
+      ],
+      "durationMs": 367,
+      "events": []
+    },
+    "attack": {
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        "frames/attack_0.png",
+        "frames/attack_1.png",
+        "frames/attack_2.png",
+        "frames/attack_3.png"
+      ],
+      "ticks": [
+        7,
+        4,
+        4,
+        8
+      ],
+      "durationsMs": [
+        117,
+        66,
+        67,
+        133
+      ],
+      "durationMs": 383,
+      "events": [
+        {
+          "frame": 1,
+          "type": "strike"
+        },
+        {
+          "frame": 2,
+          "type": "impact"
+        }
+      ]
+    },
+    "combo": {
+      "fps": 14,
+      "loop": false,
+      "frames": [
+        "frames/attack_0.png",
+        "frames/attack_1.png",
+        "frames/attack_2.png",
+        "frames/combo_0.png",
+        "frames/combo_1.png",
+        "frames/combo_2.png",
+        "frames/combo_3.png",
+        "frames/combo_4.png"
+      ],
+      "ticks": [
+        7,
+        3,
+        4,
+        5,
+        3,
+        4,
+        3,
+        8
+      ],
+      "durationsMs": [
+        117,
+        50,
+        66,
+        84,
+        50,
+        66,
+        50,
+        134
+      ],
+      "durationMs": 617,
+      "events": [
+        {
+          "frame": 2,
+          "type": "impact"
+        },
+        {
+          "frame": 4,
+          "type": "impact"
+        },
+        {
+          "frame": 6,
+          "type": "impact"
+        }
+      ]
+    },
+    "jumpHeavy": {
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        "frames/jumpHeavy_0.png",
+        "frames/jumpHeavy_1.png",
+        "frames/jumpHeavy_2.png",
+        "frames/jumpHeavy_3.png",
+        "frames/jumpHeavy_4.png"
+      ],
+      "ticks": [
+        6,
+        6,
+        9,
+        4,
+        10
+      ],
+      "durationsMs": [
+        100,
+        100,
+        150,
+        67,
+        166
+      ],
+      "durationMs": 583,
+      "events": [
+        {
+          "frame": 3,
+          "type": "strike"
+        },
+        {
+          "frame": 4,
+          "type": "impact"
+        }
+      ]
+    },
+    "ultimate": {
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        "frames/ultimate_0.png",
+        "frames/ultimate_1.png",
+        "frames/ultimate_2.png",
+        "frames/ultimate_3.png",
+        "frames/ultimate_4.png",
+        "frames/ultimate_5.png"
+      ],
+      "ticks": [
+        8,
+        10,
+        6,
+        4,
+        6,
+        12
+      ],
+      "durationsMs": [
+        133,
+        167,
+        100,
+        67,
+        100,
+        200
+      ],
+      "durationMs": 767,
+      "events": [
+        {
+          "frame": 1,
+          "type": "tell"
+        },
+        {
+          "frame": 3,
+          "type": "strike"
+        },
+        {
+          "frame": 4,
+          "type": "impact"
+        }
+      ]
+    },
+    "recover": {
+      "fps": 8,
+      "loop": false,
+      "frames": [
+        "frames/recover_0.png",
+        "frames/recover_1.png",
+        "frames/recover_2.png",
+        "frames/idle_0.png"
+      ],
+      "ticks": [
+        9,
+        7,
+        7,
+        9
+      ],
+      "durationsMs": [
+        150,
+        117,
+        116,
+        150
+      ],
+      "durationMs": 533,
+      "events": [
+        {
+          "frame": 3,
+          "type": "recover"
+        }
+      ]
+    },
+    "backstep": {
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        "frames/backstep_0.png",
+        "frames/backstep_1.png",
+        "frames/backstep_2.png",
+        "frames/backstep_3.png"
+      ],
+      "ticks": [
+        6,
+        4,
+        5,
+        7
+      ],
+      "durationsMs": [
+        100,
+        67,
+        83,
+        117
+      ],
+      "durationMs": 367,
+      "events": []
+    },
+    "hurt": {
+      "fps": 10,
+      "loop": false,
+      "frames": [
+        "frames/hurt_0.png",
+        "frames/hurt_1.png",
+        "frames/hurt_2.png",
+        "frames/hurt_3.png"
+      ],
+      "ticks": [
+        4,
+        7,
+        7,
+        9
+      ],
+      "durationsMs": [
+        67,
+        116,
+        117,
+        150
+      ],
+      "durationMs": 450,
+      "events": [
+        {
+          "frame": 0,
+          "type": "impact"
+        }
+      ]
+    }
+  }
+}

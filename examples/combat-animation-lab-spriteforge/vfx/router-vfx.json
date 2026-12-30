@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "skills": [
+    "game-mobile-optimization",
+    "game-performance-profiling",
+    "game-rendering-feedback",
+    "game-pixijs",
+    "game-lifecycle"
+  ],
+  "warnings": [
+    "No release action. Confirm local packaging separately if needed.",
+    "Respect restrictions even when consulting related skills."
+  ],
+  "missing": [],
+  "engine": "pixijs",
+  "engineVersion": "8",
+  "host": null,
+  "hostVersion": null,
+  "restrictions": [
+    "不部署"
+  ],
+  "readOnlySkills": [],
+  "phase": null,
+  "platform": "mobile",
+  "language": null,
+  "genre": null,
+  "scope": null
+}

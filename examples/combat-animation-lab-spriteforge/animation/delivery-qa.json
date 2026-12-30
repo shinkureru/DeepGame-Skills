@@ -1,0 +1,166 @@
+{
+  "status": "pass",
+  "native_sheet_count": 5,
+  "decoded_unique_rgba_frames": 45,
+  "canvas": [
+    512,
+    512
+  ],
+  "anchor": [
+    256,
+    437
+  ],
+  "visibility": "RGBA pixel exact uniqueness, fully opaque coverage, true alpha, no boundary clipping, timeline/event bounds",
+  "clips": [
+    {
+      "clip": "idle",
+      "played_positions": 4,
+      "unique_frames": 4,
+      "duration_ms": 667,
+      "adjacent_premultiplied_rgb_mae_min_nonzero": 3.3829,
+      "adjacent_premultiplied_rgb_mae_max": 5.713,
+      "events": []
+    },
+    {
+      "clip": "charge",
+      "played_positions": 5,
+      "unique_frames": 5,
+      "duration_ms": 633,
+      "adjacent_premultiplied_rgb_mae_min_nonzero": 8.0698,
+      "adjacent_premultiplied_rgb_mae_max": 12.0742,
+      "events": [
+        {
+          "frame": 2,
+          "type": "tell"
+        }
+      ]
+    },
+    {
+      "clip": "dash",
+      "played_positions": 5,
+      "unique_frames": 5,
+      "duration_ms": 367,
+      "adjacent_premultiplied_rgb_mae_min_nonzero": 10.3393,
+      "adjacent_premultiplied_rgb_mae_max": 13.1317,
+      "events": []
+    },
+    {
+      "clip": "attack",
+      "played_positions": 4,
+      "unique_frames": 4,
+      "duration_ms": 383,
+      "adjacent_premultiplied_rgb_mae_min_nonzero": 7.7909,
+      "adjacent_premultiplied_rgb_mae_max": 9.2357,
+      "events": [
+        {
+          "frame": 1,
+          "type": "strike"
+        },
+        {
+          "frame": 2,
+          "type": "impact"
+        }
+      ]
+    },
+    {
+      "clip": "combo",
+      "played_positions": 8,
+      "unique_frames": 8,
+      "duration_ms": 617,
+      "adjacent_premultiplied_rgb_mae_min_nonzero": 6.6597,
+      "adjacent_premultiplied_rgb_mae_max": 10.7207,
+      "events": [
+        {
+          "frame": 2,
+          "type": "impact"
+        },
+        {
+          "frame": 4,
+          "type": "impact"
+        },
+        {
+          "frame": 6,
+          "type": "impact"
+        }
+      ]
+    },
+    {
+      "clip": "jumpHeavy",
+      "played_positions": 5,
+      "unique_frames": 5,
+      "duration_ms": 583,
+      "adjacent_premultiplied_rgb_mae_min_nonzero": 9.6017,
+      "adjacent_premultiplied_rgb_mae_max": 15.3767,
+      "events": [
+        {
+          "frame": 3,
+          "type": "strike"
+        },
+        {
+          "frame": 4,
+          "type": "impact"
+        }
+      ]
+    },
+    {
+      "clip": "ultimate",
+      "played_positions": 6,
+      "unique_frames": 6,
+      "duration_ms": 767,
+      "adjacent_premultiplied_rgb_mae_min_nonzero": 8.0791,
+      "adjacent_premultiplied_rgb_mae_max": 10.9741,
+      "events": [
+        {
+          "frame": 1,
+          "type": "tell"
+        },
+        {
+          "frame": 3,
+          "type": "strike"
+        },
+        {
+          "frame": 4,
+          "type": "impact"
+        }
+      ]
+    },
+    {
+      "clip": "recover",
+      "played_positions": 4,
+      "unique_frames": 4,
+      "duration_ms": 533,
+      "adjacent_premultiplied_rgb_mae_min_nonzero": 8.9209,
+      "adjacent_premultiplied_rgb_mae_max": 10.3326,
+      "events": [
+        {
+          "frame": 3,
+          "type": "recover"
+        }
+      ]
+    },
+    {
+      "clip": "backstep",
+      "played_positions": 4,
+      "unique_frames": 4,
+      "duration_ms": 367,
+      "adjacent_premultiplied_rgb_mae_min_nonzero": 5.877,
+      "adjacent_premultiplied_rgb_mae_max": 11.5452,
+      "events": []
+    },
+    {
+      "clip": "hurt",
+      "played_positions": 4,
+      "unique_frames": 4,
+      "duration_ms": 450,
+      "adjacent_premultiplied_rgb_mae_min_nonzero": 9.7318,
+      "adjacent_premultiplied_rgb_mae_max": 11.9601,
+      "events": [
+        {
+          "frame": 0,
+          "type": "impact"
+        }
+      ]
+    }
+  ],
+  "limit": "Difference statistics do not prove ideal drawing anatomy, smoothness or exact identity. Visual check per clip required."
+}
